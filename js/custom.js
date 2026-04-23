@@ -1,6 +1,8 @@
 jQuery(document).ready(function($){
 	"use strict";
 	var loaded = false;
+	var ajaxUrl = ( window.timelinerData && window.timelinerData.ajaxUrl ) ? window.timelinerData.ajaxUrl : '';
+	var ajaxNonce = ( window.timelinerData && window.timelinerData.nonce ) ? window.timelinerData.nonce : '';
 	
 	function hide_loader(){
 		if( !loaded ){
@@ -13,7 +15,7 @@ jQuery(document).ready(function($){
 		}
 	}
 	
-	$(window).load( function(){
+	$(window).on('load', function(){
 		hide_loader();
 	});	
 	
@@ -167,11 +169,12 @@ jQuery(document).ready(function($){
 		var $parent = $this.parents('.subscribe-form');		
 		
 		$.ajax({
-			url: ajaxurl,
+			url: ajaxUrl,
 			method: "POST",
 			data: {
 				action: 'subscribe',
-				email: $parent.find( '.email' ).val()
+				email: $parent.find( '.email' ).val(),
+				nonce: ajaxNonce
 			},
 			dataType: "JSON",
 			success: function( response ){
@@ -193,12 +196,13 @@ jQuery(document).ready(function($){
 		var post_id = $this.data('post_id');
 		
 		$.ajax({
-			url: ajaxurl,
+			url: ajaxUrl,
 			method: "POST",
 			dataType: "JSON",
 			data: {
 				action: 'likes',
-				post_id: post_id
+				post_id: post_id,
+				nonce: ajaxNonce
 			},
 			success: function( response ){
 				if( !response.error ){
@@ -216,14 +220,15 @@ jQuery(document).ready(function($){
 		e.preventDefault();
 		
 		$.ajax({
-			url: ajaxurl,
+			url: ajaxUrl,
 			method: "POST",
 			data: {
 				action: 'contact',
 				name: $('.name').val(),
 				email: $('.email').val(),
 				subject: $('.subject').val(),
-				message: $('.message').val()
+				message: $('.message').val(),
+				nonce: ajaxNonce
 			},
 			dataType: "JSON",
 			success: function( response ){

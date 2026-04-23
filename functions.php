@@ -400,9 +400,15 @@ function timeliner_get_option($id){
 function timeliner_setup(){
 	load_theme_textdomain('timeliner', get_template_directory() . '/languages');
 	add_theme_support('automatic-feed-links');
+	add_theme_support('title-tag');
 	add_theme_support('html5', array(
+		'search-form',
 		'comment-form',
-		'comment-list'
+		'comment-list',
+		'gallery',
+		'caption',
+		'style',
+		'script'
 	));
 	register_nav_menu('top-navigation', __('Top Navigation', 'timeliner'));
 	
@@ -416,43 +422,141 @@ function timeliner_setup(){
 		add_image_size( 'full-width', 1100 );
 		add_image_size( 'widget-thumbnail', 200, 150, true );
 	}
-	add_editor_style();
+	add_editor_style( 'style.css' );
 }
 add_action('after_setup_theme', 'timeliner_setup');
+
+function timeliner_asset_version( $relative_path ) {
+	$file_path = get_template_directory() . '/' . ltrim( $relative_path, '/' );
+	if ( file_exists( $file_path ) ) {
+		return (string) filemtime( $file_path );
+	}
+
+	return null;
+}
+
+function timeliner_google_font_url( $family ) {
+	$family = trim( (string) $family );
+	if ( '' === $family ) {
+		return '';
+	}
+
+	return add_query_arg(
+		array(
+			'family'  => $family . ':300,400,700',
+			'display' => 'swap',
+		),
+		'https://fonts.googleapis.com/css'
+	);
+}
+
+function timeliner_verify_ajax_nonce() {
+	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
+	if ( ! wp_verify_nonce( $nonce, 'timeliner_ajax' ) ) {
+		wp_send_json(
+			array(
+				'error' => __( 'Security check failed. Please refresh and try again.', 'timeliner' ),
+			)
+		);
+	}
+}
 
 
 /* setup neccessary styles and scripts */
 function timeliner_scripts_styles(){
-	wp_enqueue_style( 'timeliner-bootstrap', get_template_directory_uri() . '/css/bootstrap.min.css' );
-	wp_enqueue_style( 'timeliner-awesome', get_template_directory_uri() . '/css/font-awesome.min.css' );
-	wp_enqueue_style( 'timeliner-magnific-css', get_template_directory_uri() . '/css/magnific-popup.css' );
+	wp_enqueue_style(
+		'timeliner-bootstrap',
+		get_template_directory_uri() . '/css/bootstrap.min.css',
+		array(),
+		timeliner_asset_version( 'css/bootstrap.min.css' )
+	);
+	wp_enqueue_style(
+		'timeliner-awesome',
+		get_template_directory_uri() . '/css/font-awesome.min.css',
+		array(),
+		timeliner_asset_version( 'css/font-awesome.min.css' )
+	);
+	wp_enqueue_style(
+		'timeliner-magnific-css',
+		get_template_directory_uri() . '/css/magnific-popup.css',
+		array(),
+		timeliner_asset_version( 'css/magnific-popup.css' )
+	);
 
 	/*load selecte fonts*/
-	$protocol = is_ssl() ? 'https' : 'http';
-	wp_enqueue_style('timeliner-title-font', $protocol.'://fonts.googleapis.com/css?family='.timeliner_get_option( 'title_font' ).':400,300,700');
-	wp_enqueue_style('timeliner-text-font', $protocol.'://fonts.googleapis.com/css?family='.timeliner_get_option( 'text_font' ).':400,300,700');
+	$title_font_url = timeliner_google_font_url( timeliner_get_option( 'title_font' ) );
+	if ( ! empty( $title_font_url ) ) {
+		wp_enqueue_style( 'timeliner-title-font', $title_font_url, array(), null );
+	}
+
+	$text_font_url = timeliner_google_font_url( timeliner_get_option( 'text_font' ) );
+	if ( ! empty( $text_font_url ) ) {
+		wp_enqueue_style( 'timeliner-text-font', $text_font_url, array(), null );
+	}
 	
 	
 	if (is_singular() && comments_open() && get_option('thread_comments')){
 		wp_enqueue_script('comment-reply');
 	}
 
-	wp_enqueue_script('jquery');	
 	/* bootstrap */
-	wp_enqueue_script('timeliner-bootstrap', get_template_directory_uri() . '/js/bootstrap.min.js', false, false, true);
+	wp_enqueue_script(
+		'timeliner-bootstrap',
+		get_template_directory_uri() . '/js/bootstrap.min.js',
+		array( 'jquery' ),
+		timeliner_asset_version( 'js/bootstrap.min.js' ),
+		true
+	);
 	/* responsiveslides */
-	wp_enqueue_script( 'timeliner-responsiveslides',  get_template_directory_uri() . '/js/responsiveslides.min.js', false, false, true);
-	wp_enqueue_script( 'timeliner-modernizr',  get_template_directory_uri() . '/js/modernizr.js', false, false, true);
+	wp_enqueue_script(
+		'timeliner-responsiveslides',
+		get_template_directory_uri() . '/js/responsiveslides.min.js',
+		array( 'jquery' ),
+		timeliner_asset_version( 'js/responsiveslides.min.js' ),
+		true
+	);
+	wp_enqueue_script(
+		'timeliner-modernizr',
+		get_template_directory_uri() . '/js/modernizr.js',
+		array(),
+		timeliner_asset_version( 'js/modernizr.js' ),
+		false
+	);
 
 	/* custom */
-	wp_enqueue_script('timeliner-magnific', get_template_directory_uri() . '/js/jquery.magnific-popup.min.js', false, false, true);
-	wp_enqueue_script('timeliner-custom', get_template_directory_uri() . '/js/custom.js', false, false, true);
+	wp_enqueue_script(
+		'timeliner-magnific',
+		get_template_directory_uri() . '/js/jquery.magnific-popup.min.js',
+		array( 'jquery' ),
+		timeliner_asset_version( 'js/jquery.magnific-popup.min.js' ),
+		true
+	);
+	wp_enqueue_script(
+		'timeliner-custom',
+		get_template_directory_uri() . '/js/custom.js',
+		array( 'jquery', 'timeliner-bootstrap', 'timeliner-responsiveslides', 'timeliner-magnific' ),
+		timeliner_asset_version( 'js/custom.js' ),
+		true
+	);
+	wp_localize_script(
+		'timeliner-custom',
+		'timelinerData',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			'nonce'   => wp_create_nonce( 'timeliner_ajax' ),
+		)
+	);
 
 }
 add_action('wp_enqueue_scripts', 'timeliner_scripts_styles', 2);
 
 function timeliner_add_main_style(){
-	wp_enqueue_style('timeliner-style', get_stylesheet_uri() , array('dashicons'));
+	wp_enqueue_style(
+		'timeliner-style',
+		get_stylesheet_uri(),
+		array( 'timeliner-bootstrap', 'timeliner-awesome', 'timeliner-magnific-css' ),
+		timeliner_asset_version( 'style.css' )
+	);
 	ob_start();
 	include( locate_template( 'css/main-color.css.php' ) );
 	$custom_css = ob_get_contents();
@@ -468,12 +572,6 @@ function dynaminc_css() {
 }
 add_action('wp_ajax_dynamic_css', 'dynaminc_css');
 add_action('wp_ajax_nopriv_dynamic_css', 'dynaminc_css');
-
-/* add admin-ajax */
-function timeliner_custom_head(){
-	echo '<script type="text/javascript">var ajaxurl = \'' . admin_url('admin-ajax.php') . '\';</script>';
-}
-add_action('wp_head', 'timeliner_custom_head');
 
 function timeliner_smeta_images( $meta_key, $post_id, $default ){
 	if(class_exists('SM_Frontend')){
@@ -1022,53 +1120,69 @@ function timeliner_format_pagination( $page_links ){
 
 /*======================CONTACT FUNCTIONS==============*/
 function timeliner_send_contact(){
-	$errors = array();
-	$name = esc_sql( $_POST['name'] );	
-	$email = esc_sql( $_POST['email'] );
-	$subject = esc_sql( $_POST['subject'] );
-	$message = esc_sql( $_POST['message'] );
+	timeliner_verify_ajax_nonce();
+
+	$name = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+	$email = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+	$subject = isset( $_POST['subject'] ) ? sanitize_text_field( wp_unslash( $_POST['subject'] ) ) : '';
+	$message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
+
 	if( empty( $name ) || empty( $subject ) || empty( $email ) || empty( $message ) ){
-		$response = array(
-			'error' => __( 'All fields are required.', 'timeliner' ),
+		wp_send_json(
+			array(
+				'error' => __( 'All fields are required.', 'timeliner' ),
+			)
 		);
 	}
 	else if( !filter_var( $email, FILTER_VALIDATE_EMAIL ) ) {
-		$response = array(
-			'error' => __( 'E-mail address is not valid.', 'timeliner' ),
-		);	
+		wp_send_json(
+			array(
+				'error' => __( 'E-mail address is not valid.', 'timeliner' ),
+			)
+		);
 	}
 	else{
 		$email_to = timeliner_get_option( 'contact_form_email' );
+		if ( empty( $email_to ) || ! is_email( $email_to ) ) {
+			$email_to = get_option( 'admin_email' );
+		}
+
 		$message = "
 			".__( 'Name: ', 'timeliner' )." {$name} \n			
 			".__( 'Email: ', 'timeliner' )." {$email} \n
 			".__( 'Message: ', 'timeliner' )."\n {$message} \n
 		";
 		
-		$info = @wp_mail( $email_to, $subject, $message );
+		$info = wp_mail( $email_to, $subject, $message );
 		if( $info ){
-			$response = array(
-				'success' => __( 'Your message was successfully submitted.', 'timeliner' ),
+			wp_send_json(
+				array(
+					'success' => __( 'Your message was successfully submitted.', 'timeliner' ),
+				)
 			);
 		}
 		else{
-			$response = array(
-				'success' => __( 'Unexpected error while attempting to send e-mail.', 'timeliner' ),
+			wp_send_json(
+				array(
+					'error' => __( 'Unexpected error while attempting to send e-mail.', 'timeliner' ),
+				)
 			);
 		}
 		
 	}
-	
-	echo json_encode( $response );
-	die();	
 }
 add_action('wp_ajax_contact', 'timeliner_send_contact');
 add_action('wp_ajax_nopriv_contact', 'timeliner_send_contact');
 
 /* =======================================================SUBSCRIPTION FUNCTIONS */
 function timeliner_send_subscription( $email = '' ){
-	$email = !empty( $email ) ? $email : $_POST["email"];
-	$response = array();	
+	timeliner_verify_ajax_nonce();
+
+	if ( empty( $email ) && isset( $_POST['email'] ) ) {
+		$email = wp_unslash( $_POST['email'] );
+	}
+	$email = sanitize_email( $email );
+
 	if( filter_var( $email, FILTER_VALIDATE_EMAIL ) ){
 		require_once( locate_template( 'includes/mailchimp.php' ) );
 		$chimp_api = timeliner_get_option("mail_chimp_api");
@@ -1081,26 +1195,43 @@ function timeliner_send_subscription( $email = '' ){
 			));
 			
 			if( $result === false) {
-				$response['error'] = __( 'There was an error contacting the API, please try again.', 'timeliner' );
+				wp_send_json(
+					array(
+						'error' => __( 'There was an error contacting the API, please try again.', 'timeliner' ),
+					)
+				);
 			}
 			else if( isset($result['status']) && $result['status'] == 'error' ){
-				$response['error'] = json_encode($result);
+				wp_send_json(
+					array(
+						'error' => wp_json_encode( $result ),
+					)
+				);
 			}
 			else{
-				$response['success'] = __( 'You have successuffly subscribed to the newsletter.', 'timeliner' );
+				wp_send_json(
+					array(
+						'success' => __( 'You have successuffly subscribed to the newsletter.', 'timeliner' ),
+					)
+				);
 			}
 			
 		}
 		else{
-			$response['error'] = __( 'API data are not yet set.', 'timeliner' );
+			wp_send_json(
+				array(
+					'error' => __( 'API data are not yet set.', 'timeliner' ),
+				)
+			);
 		}
 	}
 	else{
-		$response['error'] = __( 'Email is empty or invalid.', 'timeliner' );
+		wp_send_json(
+			array(
+				'error' => __( 'Email is empty or invalid.', 'timeliner' ),
+			)
+		);
 	}
-	
-	echo json_encode( $response );
-	die();
 }
 add_action('wp_ajax_subscribe', 'timeliner_send_subscription');
 add_action('wp_ajax_nopriv_subscribe', 'timeliner_send_subscription');
@@ -1272,18 +1403,28 @@ function timeliner_count_post_extra( $meta_key = '', $post_id = '' ){
 	$echo = false;
 	/* if it is ajax it means that it is likes */
 	if( empty( $meta_key ) ){
-		global $wpdb;
-		$post_id = $_POST['post_id'];
+		timeliner_verify_ajax_nonce();
+
+		$post_id = isset( $_POST['post_id'] ) ? absint( wp_unslash( $_POST['post_id'] ) ) : 0;
 		$meta_key = 'likes';
-		$ip_address = $_SERVER['REMOTE_ADDR'];
-		$post_meta = get_post_meta( $post_id, 'ip_likes' );
-		$query = $wpdb->get_results( "SELECT * FROM {$wpdb->prefix}postmeta AS postmeta WHERE meta_value='{$ip_address}' AND post_id='{$post_id}'" );
-		if( !empty( $query ) ){			
+		$ip_address = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$ip_hash = wp_hash( $ip_address );
+
+		if ( empty( $post_id ) ) {
+			wp_send_json(
+				array(
+					'error' => __( 'Invalid post.', 'timeliner' ),
+				)
+			);
+		}
+
+		$ip_meta = get_post_meta( $post_id, 'ip_likes', false );
+		if( in_array( $ip_address, $ip_meta, true ) || in_array( $ip_hash, $ip_meta, true ) ){
 			$can_increment = false;
 		}
 		else{
 			$echo = true;
-			update_post_meta( $post_id, 'ip_likes', $ip_address );
+			add_post_meta( $post_id, 'ip_likes', $ip_hash, false );
 		}
 	}
 	else if( empty( $post_id ) ){
@@ -1301,20 +1442,22 @@ function timeliner_count_post_extra( $meta_key = '', $post_id = '' ){
 		update_post_meta( $post_id, $meta_key, $extra_count );
 		
 		if( $echo ){
-			echo json_encode(array(
-				"count" => $extra_count
-			));
-			die();
+			wp_send_json(
+				array(
+					"count" => $extra_count
+				)
+			);
 		}
 		else{
 			return $extra_count;
 		}
 	}
 	else{
-		echo json_encode(array(
-			"error" => __( 'You have already liked this post', 'timeliner' ),
-		));
-		die();
+		wp_send_json(
+			array(
+				"error" => __( 'You have already liked this post', 'timeliner' ),
+			)
+		);
 	}
 }
 add_action('wp_ajax_likes', 'timeliner_count_post_extra');

@@ -178,12 +178,14 @@ $pagination = timeliner_format_pagination( $page_links );
 					}
 					if( !empty( $pagination ) ){
 						$next = get_next_posts_link();
-						$temp = explode( "href=\"", $next );
-						$temp2 = explode( "\"", $temp[1] );
+						$next_link = '';
+						if ( ! empty( $next ) && preg_match( '/href="([^"]+)"/', $next, $matches ) ) {
+							$next_link = $matches[1];
+						}
 						?> 
 						<div class="cd-timeline-block load-more-block">
 							<div class="cd-timeline-year">
-								<h2><a href="javascript:;" class="load-more" data-next_link="<?php echo $temp2[0] ?>"><i class="fa fa-angle-double-down"></i></a></h2>
+								<h2><a href="javascript:;" class="load-more" data-next_link="<?php echo esc_url( $next_link ); ?>"><i class="fa fa-angle-double-down"></i></a></h2>
 							</div> <!-- cd-timeline-img -->
 						</div> <!-- cd-timeline-block -->
 						<?php
@@ -219,5 +221,4 @@ $pagination = timeliner_format_pagination( $page_links );
 	</div>
 </section>
 <!-- .pagination -->
-<?php wp_reset_query(); ?>
 <?php get_footer(); ?>

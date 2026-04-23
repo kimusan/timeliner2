@@ -6,29 +6,6 @@
     <meta name="description" content="<?php echo esc_attr( timeliner_get_option( 'seo_description' ) ) ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 
-    <!-- Title -->
-	<title><?php
-	/*
-	 * Print the <title> tag based on what is being viewed.
-	 */
-	global $page, $paged;
-
-	wp_title( '|', true, 'right' );
-
-	// Add the blog name.
-	bloginfo( 'name' );
-
-	// Add the blog description for the home/front page.
-	$site_description = get_bloginfo( 'description', 'display' );
-	if ( $site_description && ( is_home() || is_front_page() ) )
-		echo " | $site_description";
-
-	// Add a page number if necessary:
-	if ( $paged >= 2 || $page >= 2 )
-		echo ' | ' . sprintf( __( 'Page %s', 'timeliner' ), max( $paged, $page ) );
-
-	?></title>
-
     <!-- Favicon -->
 	<?php 
 		$favicon = timeliner_get_option( 'site_favicon' );
@@ -48,6 +25,7 @@
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>
+<?php wp_body_open(); ?>
 <div class="spinner-wrap">
 	<div class="leftside"></div>
 	<div class="rightside"></div>
@@ -65,6 +43,7 @@ TOP BAR
 
 <?php
 $site_header_inner = timeliner_get_option( 'site_header_inner' );
+$site_description = get_bloginfo( 'description', 'display' );
 $style = '';
 if( $site_header_inner == 'featured' ){
 	if( is_page() || is_single() && has_post_thumbnail() ){
@@ -146,7 +125,7 @@ if( $site_header_inner == 'featured' ){
 						echo __('Search results for: ', 'timeliner').' '. get_search_query();
 					}
 					else if( is_home() ){
-						echo bloginfo( 'name' );
+						echo get_bloginfo( 'name' );
 					}
 					else{
 						the_title();

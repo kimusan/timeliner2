@@ -98,9 +98,9 @@ timeliner_increase_views();
 						<hr />
 						<div class="post-share">
 							<a href="https://www.facebook.com/sharer/sharer.php?u=<?php echo rawurlencode( get_permalink() ); ?>" class="share facebook" target="_blank" title="<?php esc_attr_e( 'Share on Facebook', 'timeliner' ); ?>"><i class="fa fa-facebook"></i></a>
-							<a href="http://twitter.com/intent/tweet?source=<?php echo esc_url( bloginfo( 'name' ) ); ?>&amp;text=<?php echo rawurlencode( get_the_excerpt() ); ?>&amp;url=<?php echo rawurlencode( get_permalink() ); ?>" class="share twitter" target="_blank" title="<?php esc_attr_e( 'Share on Twitter', 'timeliner' ); ?>"><i class="fa fa-twitter"></i></a>
+							<a href="http://twitter.com/intent/tweet?source=<?php echo rawurlencode( get_bloginfo( 'name' ) ); ?>&amp;text=<?php echo rawurlencode( get_the_excerpt() ); ?>&amp;url=<?php echo rawurlencode( get_permalink() ); ?>" class="share twitter" target="_blank" title="<?php esc_attr_e( 'Share on Twitter', 'timeliner' ); ?>"><i class="fa fa-twitter"></i></a>
 							<a href="https://plus.google.com/share?url=<?php echo rawurlencode( get_permalink() ); ?>" class="share google" target="_blank" title="<?php esc_attr_e( 'Share on Google+', 'timeliner' ); ?>"><i class="fa fa-google"></i></a>
-							<a href="http://www.linkedin.com/shareArticle?mini=true&amp;url=<?php echo rawurlencode( get_permalink() ); ?>&amp;title=<?php echo rawurlencode( get_the_title() ); ?>&amp;summary=<?php echo rawurlencode( get_the_excerpt() ); ?>&amp;source=<?php echo esc_url( bloginfo( 'name' ) ); ?>" class="share linkedin" target="_blank" title="<?php esc_attr_e( 'Share on LinkedIn', 'timeliner' ); ?>"><i class="fa fa-linkedin"></i></a>
+							<a href="http://www.linkedin.com/shareArticle?mini=true&amp;url=<?php echo rawurlencode( get_permalink() ); ?>&amp;title=<?php echo rawurlencode( get_the_title() ); ?>&amp;summary=<?php echo rawurlencode( get_the_excerpt() ); ?>&amp;source=<?php echo rawurlencode( get_bloginfo( 'name' ) ); ?>" class="share linkedin" target="_blank" title="<?php esc_attr_e( 'Share on LinkedIn', 'timeliner' ); ?>"><i class="fa fa-linkedin"></i></a>
 							<a href="http://www.tumblr.com/share/link?url=<?php echo rawurlencode( get_permalink() ); ?>&amp;name=<?php echo rawurlencode( get_the_title() ); ?>&amp;description=<?php echo rawurlencode( get_the_excerpt() ); ?>" class="share tumblr" target="_blank" title="<?php esc_attr_e( 'Share on Tumblr', 'timeliner' ); ?>"><i class="fa fa-tumblr"></i></a>
 						</div>
 					</div>
@@ -126,44 +126,22 @@ timeliner_increase_views();
 							<div class="col-md-6 left-text">
 								<?php
 								if( !empty( $prev_post ) ){
-									$prev_query = new WP_Query( array( 
-										'post_type' => 'post',
-										'post__in' => array( $prev_post->ID ),
-										'posts_per_page' => 1,
-										'ignore_sticky_posts' => true
-									) );
-									if( $prev_query->have_posts() ){
-										while( $prev_query->have_posts() ){
-											$prev_query->the_post();
-											?>
-											<a href="<?php the_permalink() ?>" class="btn">
-												&laquo; <?php the_title() ?>
-											</a>
-											<?php
-										}
-									}
-									wp_reset_query();
+									?>
+									<a href="<?php echo esc_url( get_permalink( $prev_post ) ); ?>" class="btn">
+										&laquo; <?php echo esc_html( get_the_title( $prev_post ) ); ?>
+									</a>
+									<?php
 								}
 								?>
 							</div>
 							<div class="col-md-6 right-text">
 								<?php
 								if( !empty( $next_post ) ){
-									$next_query = new WP_Query( array( 
-										'post_type' => 'post',
-										'post__in' => array( $next_post->ID ),
-										'posts_per_page' => 1,
-										'ignore_sticky_posts' => true
-									) );
-									while( $next_query->have_posts() ){
-										$next_query->the_post();
-										?>
-										<a href="<?php the_permalink() ?>" class="btn">
-											<?php the_title() ?> &raquo;
-										</a>
-										<?php
-									}
-									wp_reset_query();
+									?>
+									<a href="<?php echo esc_url( get_permalink( $next_post ) ); ?>" class="btn">
+										<?php echo esc_html( get_the_title( $next_post ) ); ?> &raquo;
+									</a>
+									<?php
 								}
 								?>
 							</div>

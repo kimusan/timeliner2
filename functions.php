@@ -414,6 +414,7 @@ function timeliner_setup(){
 	
 	add_theme_support('post-thumbnails');
 	add_theme_support('post-formats',array( 'gallery', 'link', 'image', 'quote', 'status', 'video', 'audio' ));
+	add_theme_support('editor-styles');
 	
 	set_post_thumbnail_size(800, 450, true);
 	if (function_exists('add_image_size')){

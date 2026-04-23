@@ -6,82 +6,10 @@
 	**********************************************************************/
 
 
-require_once( locate_template( 'includes/class-tgm-plugin-activation.php' ) );
 require_once( locate_template( 'includes/widgets.php' ) );
 require_once( locate_template( 'includes/fonts.php' ) );
 require_once( locate_template( 'includes/gallery.php' ) );
 require_once( locate_template( 'includes/radium-one-click-demo-install/init.php' ) );
-
-add_action( 'tgmpa_register', 'timeliner_requred_plugins' );
-
-if( !function_exists('timeliner_check_plugins') ){
-function timeliner_check_plugins() {
-	if( function_exists('sm_init') ):
-		$smeta_data = get_plugins( '/smeta' );
-	    if( $smeta_data['smeta.php']['Version'] != '1.1' ):
-		    ?>
-		    <div class="notice notice-success is-dismissible error">
-		        <p><?php esc_html_e( 'Reinstall Smeta plugin ( Delete it and theme will offer you to install it again )', 'boston' ); ?></p>
-		    </div>
-		    <?php
-	    endif;
-	endif;
-}
-add_action( 'admin_notices', 'timeliner_check_plugins' );
-}
-
-function timeliner_requred_plugins(){
-	$plugins = array(
-		array(
-				'name'                 => 'NHP Options',
-				'slug'                 => 'nhpoptions',
-				'source'               => get_template_directory() . '/lib/plugins/nhpoptions.zip',
-				'required'             => true,
-				'version'              => '',
-				'force_activation'     => false,
-				'force_deactivation'   => false,
-				'external_url'         => '',
-		),		
-		array(
-				'name'                 => 'Smeta',
-				'slug'                 => 'smeta',
-				'source'               => get_template_directory() . '/lib/plugins/smeta.zip',
-				'required'             => true,
-				'version'              => '',
-				'force_activation'     => false,
-				'force_deactivation'   => false,
-				'external_url'         => '',
-		),
-		array(
-				'name'                 => 'User Avatar',
-				'slug'                 => 'wp-user-avatar',
-				'source'               => get_template_directory() . '/lib/plugins/wp-user-avatar.zip',
-				'required'             => true,
-				'version'              => '',
-				'force_activation'     => false,
-				'force_deactivation'   => false,
-				'external_url'         => '',
-		),
-	);
-
-	/**
-	 * Array of configuration settings. Amend each line as needed.
-	 * If you want the default strings to be available under your own theme domain,
-	 * leave the strings uncommented.
-	 * Some of the strings are added into a sprintf, so see the comments at the
-	 * end of each line for what each argument will be.
-	 */
-	$config = array(
-			'domain'           => 'timeliner',
-			'default_path'     => '',
-			'menu'             => 'install-required-plugins',
-			'has_notices'      => true,
-			'is_automatic'     => false,
-			'message'          => '',
-	);
-
-	tgmpa( $plugins, $config );
-}
 
 if (!isset($content_width))
 	{
@@ -305,9 +233,7 @@ function timeliner_options(){
 	
 	$timeliner_opts = new NHP_Options($sections, $args, $tabs);
 	}
-if (class_exists('NHP_Options')){
-	add_action('init', 'timeliner_options', 10);
-}
+/* Legacy NHP options bootstrap intentionally disabled in favor of native Settings API. */
 /* do shortcodes in the excerpt */
 add_filter('the_excerpt', 'do_shortcode');
 	
@@ -348,8 +274,8 @@ function timeliner_widgets_init(){
 add_action('widgets_init', 'timeliner_widgets_init');
 
 /* total_defaults */
-function timeliner_defaults( $id ){	
-	$defaults = array(
+function timeliner_default_options(){
+	return array(
 		'site_logo' => '',
 		'site_header' => 'text',
 		'site_header_inner' => 'main',
@@ -369,7 +295,11 @@ function timeliner_defaults( $id ){
 		'maincolor_btn_font_clr' => '#FFFFFF',
 		'contact_form_email' => ''
 	);
-	
+}
+
+function timeliner_defaults( $id ){	
+	$defaults = timeliner_default_options();
+
 	if( isset( $defaults[$id] ) ){
 		return $defaults[$id];
 	}
@@ -379,21 +309,168 @@ function timeliner_defaults( $id ){
 	}
 }
 
+function timeliner_get_options(){
+	$defaults = timeliner_default_options();
+	$saved = get_option( 'timeliner', array() );
+	if ( ! is_array( $saved ) ) {
+		$saved = array();
+	}
+
+	return wp_parse_args( $saved, $defaults );
+}
+
+function timeliner_sanitize_options( $input ){
+	if ( ! is_array( $input ) ) {
+		$input = array();
+	}
+
+	$defaults = timeliner_default_options();
+	$output = timeliner_get_options();
+
+	foreach ( $defaults as $key => $default_value ) {
+		if ( ! array_key_exists( $key, $input ) ) {
+			continue;
+		}
+
+		$value = $input[ $key ];
+		switch ( $key ) {
+			case 'site_header':
+				$output[ $key ] = in_array( $value, array( 'text', 'logo', 'logo_text' ), true ) ? $value : 'text';
+				break;
+			case 'site_header_inner':
+				$output[ $key ] = in_array( $value, array( 'main', 'featured' ), true ) ? $value : 'main';
+				break;
+			case 'header_bg_color':
+			case 'body_bg_color':
+			case 'main_color':
+			case 'maincolor_btn_font_clr':
+				$sanitized_color = sanitize_hex_color( $value );
+				$output[ $key ] = $sanitized_color ? $sanitized_color : $default_value;
+				break;
+			case 'contact_form_email':
+				$output[ $key ] = sanitize_email( $value );
+				break;
+			case 'site_logo':
+			case 'site_favicon':
+			case 'header_bg_image':
+			case 'body_bg_image':
+				$output[ $key ] = esc_url_raw( $value );
+				break;
+			case 'title_font':
+			case 'text_font':
+				$fonts = timeliner_all_google_fonts();
+				$output[ $key ] = isset( $fonts[ $value ] ) ? $value : $default_value;
+				break;
+			default:
+				$output[ $key ] = sanitize_text_field( $value );
+				break;
+		}
+	}
+
+	return $output;
+}
+
+function timeliner_register_native_settings(){
+	register_setting( 'timeliner_options_group', 'timeliner', 'timeliner_sanitize_options' );
+}
+add_action( 'admin_init', 'timeliner_register_native_settings' );
+
+function timeliner_add_options_page(){
+	add_theme_page(
+		__( 'Timeliner Settings', 'timeliner' ),
+		__( 'Timeliner Settings', 'timeliner' ),
+		'manage_options',
+		'timeliner_theme_options',
+		'timeliner_render_options_page'
+	);
+}
+add_action( 'admin_menu', 'timeliner_add_options_page' );
+
+function timeliner_render_option_field( $id, $label, $type = 'text', $args = array() ){
+	$options = timeliner_get_options();
+	$value = isset( $options[ $id ] ) ? $options[ $id ] : '';
+	$name = 'timeliner[' . $id . ']';
+
+	echo '<tr>';
+	echo '<th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . '</label></th>';
+	echo '<td>';
+
+	if ( 'select' === $type ) {
+		echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
+		foreach ( (array) $args['options'] as $option_value => $option_label ) {
+			echo '<option value="' . esc_attr( $option_value ) . '" ' . selected( $value, $option_value, false ) . '>' . esc_html( $option_label ) . '</option>';
+		}
+		echo '</select>';
+	} elseif ( 'textarea' === $type ) {
+		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
+	} else {
+		$input_type = in_array( $type, array( 'text', 'email', 'url' ), true ) ? $type : 'text';
+		echo '<input type="' . esc_attr( $input_type ) . '" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
+	}
+
+	if ( ! empty( $args['description'] ) ) {
+		echo '<p class="description">' . esc_html( $args['description'] ) . '</p>';
+	}
+
+	echo '</td>';
+	echo '</tr>';
+}
+
+function timeliner_render_options_page(){
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	echo '<div class="wrap">';
+	echo '<h1>' . esc_html__( 'Timeliner Settings', 'timeliner' ) . '</h1>';
+	echo '<form method="post" action="options.php">';
+
+	settings_fields( 'timeliner_options_group' );
+	echo '<table class="form-table" role="presentation">';
+
+	timeliner_render_option_field( 'site_logo', __( 'Site Logo URL', 'timeliner' ), 'url' );
+	timeliner_render_option_field( 'site_header', __( 'Header Info', 'timeliner' ), 'select', array(
+		'options' => array(
+			'text' => __( 'Only Text', 'timeliner' ),
+			'logo' => __( 'Only Logo', 'timeliner' ),
+			'logo_text' => __( 'Logo And Text', 'timeliner' ),
+		),
+	) );
+	timeliner_render_option_field( 'site_header_inner', __( 'Inner Header', 'timeliner' ), 'select', array(
+		'options' => array(
+			'main' => __( 'Main Image', 'timeliner' ),
+			'featured' => __( 'Featured Image', 'timeliner' ),
+		),
+	) );
+	timeliner_render_option_field( 'site_favicon', __( 'Favicon URL', 'timeliner' ), 'url' );
+	timeliner_render_option_field( 'seo_keywords', __( 'SEO Keywords', 'timeliner' ), 'text' );
+	timeliner_render_option_field( 'seo_description', __( 'SEO Description', 'timeliner' ), 'textarea' );
+	timeliner_render_option_field( 'mail_chimp_api', __( 'Mailchimp API Key', 'timeliner' ), 'text' );
+	timeliner_render_option_field( 'mail_chimp_list_id', __( 'Mailchimp List ID', 'timeliner' ), 'text' );
+	timeliner_render_option_field( 'header_bg_image', __( 'Header Background Image URL', 'timeliner' ), 'url' );
+	timeliner_render_option_field( 'header_bg_color', __( 'Header Background Color', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
+	timeliner_render_option_field( 'title_font', __( 'Title Font', 'timeliner' ), 'select', array( 'options' => timeliner_all_google_fonts() ) );
+	timeliner_render_option_field( 'text_font', __( 'Text Font', 'timeliner' ), 'select', array( 'options' => timeliner_all_google_fonts() ) );
+	timeliner_render_option_field( 'body_bg_image', __( 'Body Background Image URL', 'timeliner' ), 'url' );
+	timeliner_render_option_field( 'body_bg_color', __( 'Body Background Color', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
+	timeliner_render_option_field( 'main_color', __( 'Main Color', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
+	timeliner_render_option_field( 'maincolor_btn_font_clr', __( 'Main Color Button Font', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
+	timeliner_render_option_field( 'contact_form_email', __( 'Contact Form Email', 'timeliner' ), 'email' );
+
+	echo '</table>';
+	submit_button();
+	echo '</form>';
+	echo '</div>';
+}
+
 /* get option from theme options */
 function timeliner_get_option($id){
-	global $timeliner_opts;
-	if( isset( $timeliner_opts ) ){
-		$value = $timeliner_opts->get($id);
-		if( isset( $value ) ){
-			return $value;
-		}
-		else{
-			return '';
-		}
+	$options = timeliner_get_options();
+	if ( isset( $options[ $id ] ) ) {
+		return $options[ $id ];
 	}
-	else{
-		return timeliner_defaults( $id );
-	}
+
+	return timeliner_defaults( $id );
 }
 
 	/* setup neccessary theme support, add image sizes */
@@ -579,137 +656,206 @@ function timeliner_smeta_images( $meta_key, $post_id, $default ){
 		global $sm;
 		return $result = $sm->sm_get_meta($meta_key, $post_id);
 	}
-	else{		
+	else{
+		$images = get_post_meta( $post_id, $meta_key, true );
+		if ( is_string( $images ) ) {
+			$images = array_filter( array_map( 'absint', array_map( 'trim', explode( ',', $images ) ) ) );
+		}
+		if ( ! is_array( $images ) ) {
+			$images = get_post_meta( $post_id, $meta_key, false );
+		}
+		$images = array_filter( array_map( 'absint', (array) $images ) );
+		if ( ! empty( $images ) ) {
+			return $images;
+		}
+
 		return $default;
 	}
 }
 
 /* check if smeta plugin is installed */
 function timeliner_get_smeta( $meta_key, $post_data = '', $default ){
-	if( !empty( $post_data[$meta_key] ) ){
+	if( is_array( $post_data ) && !empty( $post_data[$meta_key] ) ){
 		return $post_data[$meta_key][0];
 	}
-	else{
-		return $default;
+
+	$meta_value = get_post_meta( get_the_ID(), $meta_key, true );
+	if ( '' !== $meta_value && null !== $meta_value ) {
+		return $meta_value;
 	}
+
+	return $default;
 }	
-/* add custom meta fields using smeta to post types. */
-function timeliner_custom_meta(){
 
-	$post_meta_standard = array(
-		array(
-			'id' => 'iframe_standard',
-			'name' => __( 'Input url to be embeded', 'timeliner' ),
-			'type' => 'text',
-		),
-	);
-	
-	$meta_boxes[] = array(
-		'title' => __( 'Standard Post Information', 'timeliner' ),
-		'pages' => 'post',
-		'fields' => $post_meta_standard,
-	);	
-	
-	$post_meta_gallery = array(
-		array(
-			'id' => 'gallery_images',
-			'name' => __( 'Add images for the gallery', 'timeliner' ),
-			'type' => 'image',
-			'repeatable' => 1
-		)
+function timeliner_register_post_meta_fields(){
+	$fields = array(
+		'iframe_standard',
+		'iframe_audio',
+		'audio_type',
+		'video',
+		'video_type',
+		'blockquote',
+		'cite',
+		'link',
 	);
 
-	$meta_boxes[] = array(
-		'title' => __( 'Gallery Post Information', 'timeliner' ),
-		'pages' => 'post',
-		'fields' => $post_meta_gallery,
-	);	
-	
-	
-	$post_meta_audio = array(
-		array(
-			'id' => 'iframe_audio',
-			'name' => __( 'Input URL for the audio', 'timeliner' ),
-			'type' => 'text',
-		),
-		
-		array(
-			'id' => 'audio_type',
-			'name' => __( 'Select type of the audio', 'timeliner' ),
-			'type' => 'select',
-			'options' => array(
-				'embed' => __( 'Embed', 'timeliner' ),
-				'direct' => __( 'Direct Link', 'timeliner' )
-			)
-		),
-	);
-	
-	$meta_boxes[] = array(
-		'title' => __( 'Audio Post Information', 'timeliner' ),
-		'pages' => 'post',
-		'fields' => $post_meta_audio,
-	);
-	
-	$post_meta_video = array(
-		array(
-			'id' => 'video',
-			'name' => __( 'Input video URL', 'timeliner' ),
-			'type' => 'text',
-		),
-		array(
-			'id' => 'video_type',
-			'name' => __( 'Select video type', 'timeliner' ),
-			'type' => 'select',
-			'options' => array(
-				'self' => __( 'Self Hosted', 'timeliner' ),
-				'remote' => __( 'Embed', 'timeliner' ),
-			)
-		),
-	);
-	
-	$meta_boxes[] = array(
-		'title' => __( 'Video Post Information', 'timeliner' ),
-		'pages' => 'post',
-		'fields' => $post_meta_video,
-	);
-	
-	$post_meta_quote = array(
-		array(
-			'id' => 'blockquote',
-			'name' => __( 'Input the quotation', 'timeliner' ),
-			'type' => 'textarea',
-		),
-		array(
-			'id' => 'cite',
-			'name' => __( 'Input the quoted person\'s name', 'timeliner' ),
-			'type' => 'text',
-		),
-	);
-	
-	$meta_boxes[] = array(
-		'title' => __( 'Quote Post Information', 'timeliner' ),
-		'pages' => 'post',
-		'fields' => $post_meta_quote,
-	);	
+	foreach ( $fields as $field ) {
+		register_post_meta( 'post', $field, array(
+			'type' => 'string',
+			'single' => true,
+			'show_in_rest' => true,
+			'sanitize_callback' => 'sanitize_text_field',
+			'auth_callback' => function() {
+				return current_user_can( 'edit_posts' );
+			},
+		) );
+	}
 
-	$post_meta_link = array(
-		array(
-			'id' => 'link',
-			'name' => __( 'Input link', 'timeliner' ),
-			'type' => 'text',
+	register_post_meta( 'post', 'gallery_images', array(
+		'type' => 'array',
+		'single' => true,
+		'show_in_rest' => array(
+			'schema' => array(
+				'type' => 'array',
+				'items' => array(
+					'type' => 'integer',
+				),
+			),
 		),
+		'sanitize_callback' => function( $value ) {
+			if ( is_string( $value ) ) {
+				$value = explode( ',', $value );
+			}
+			return array_values( array_filter( array_map( 'absint', (array) $value ) ) );
+		},
+		'auth_callback' => function() {
+			return current_user_can( 'edit_posts' );
+		},
+	) );
+}
+add_action( 'init', 'timeliner_register_post_meta_fields' );
+
+function timeliner_add_native_meta_box(){
+	add_meta_box(
+		'timeliner-native-meta',
+		__( 'Timeliner Post Format Data', 'timeliner' ),
+		'timeliner_render_native_meta_box',
+		'post',
+		'normal',
+		'default'
 	);
-	
-	$meta_boxes[] = array(
-		'title' => __( 'Link Post Information', 'timeliner' ),
-		'pages' => 'post',
-		'fields' => $post_meta_link,
+}
+add_action( 'add_meta_boxes', 'timeliner_add_native_meta_box' );
+
+function timeliner_render_native_meta_box( $post ){
+	wp_nonce_field( 'timeliner_save_post_meta', 'timeliner_post_meta_nonce' );
+
+	$field_labels = array(
+		'iframe_standard' => __( 'Standard Embed URL', 'timeliner' ),
+		'iframe_audio' => __( 'Audio URL', 'timeliner' ),
+		'audio_type' => __( 'Audio Type', 'timeliner' ),
+		'video' => __( 'Video URL', 'timeliner' ),
+		'video_type' => __( 'Video Type', 'timeliner' ),
+		'blockquote' => __( 'Quote Text', 'timeliner' ),
+		'cite' => __( 'Quote Author', 'timeliner' ),
+		'link' => __( 'Link URL', 'timeliner' ),
+		'gallery_images' => __( 'Gallery Image IDs', 'timeliner' ),
 	);
-	
-	return $meta_boxes;
+
+	foreach ( $field_labels as $field => $label ) {
+		$value = get_post_meta( $post->ID, $field, true );
+		if ( 'gallery_images' === $field ) {
+			$value = implode( ',', array_filter( array_map( 'absint', (array) $value ) ) );
+		}
+
+		echo '<p>';
+		echo '<label for="' . esc_attr( $field ) . '"><strong>' . esc_html( $label ) . '</strong></label><br />';
+
+		if ( 'blockquote' === $field ) {
+			echo '<textarea class="widefat" rows="4" id="' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '">' . esc_textarea( $value ) . '</textarea>';
+		} elseif ( 'audio_type' === $field ) {
+			echo '<select id="audio_type" name="audio_type">';
+			echo '<option value="embed" ' . selected( $value, 'embed', false ) . '>' . esc_html__( 'Embed', 'timeliner' ) . '</option>';
+			echo '<option value="direct" ' . selected( $value, 'direct', false ) . '>' . esc_html__( 'Direct Link', 'timeliner' ) . '</option>';
+			echo '</select>';
+		} elseif ( 'video_type' === $field ) {
+			echo '<select id="video_type" name="video_type">';
+			echo '<option value="remote" ' . selected( $value, 'remote', false ) . '>' . esc_html__( 'Embed', 'timeliner' ) . '</option>';
+			echo '<option value="self" ' . selected( $value, 'self', false ) . '>' . esc_html__( 'Self Hosted', 'timeliner' ) . '</option>';
+			echo '</select>';
+		} else {
+			echo '<input type="text" class="widefat" id="' . esc_attr( $field ) . '" name="' . esc_attr( $field ) . '" value="' . esc_attr( $value ) . '" />';
+		}
+
+		if ( 'gallery_images' === $field ) {
+			echo '<small>' . esc_html__( 'Comma-separated attachment IDs.', 'timeliner' ) . '</small>';
+		}
+		echo '</p>';
+	}
 }
 
-add_filter('sm_meta_boxes', 'timeliner_custom_meta');
+function timeliner_save_native_post_meta( $post_id ){
+	if ( ! isset( $_POST['timeliner_post_meta_nonce'] ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $_POST['timeliner_post_meta_nonce'] ) ), 'timeliner_save_post_meta' ) ) {
+		return;
+	}
+
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$fields = array(
+		'iframe_standard' => 'url',
+		'iframe_audio' => 'url',
+		'audio_type' => 'select_audio',
+		'video' => 'url',
+		'video_type' => 'select_video',
+		'blockquote' => 'textarea',
+		'cite' => 'text',
+		'link' => 'url',
+		'gallery_images' => 'ids',
+	);
+
+	foreach ( $fields as $field => $type ) {
+		if ( ! isset( $_POST[ $field ] ) ) {
+			delete_post_meta( $post_id, $field );
+			continue;
+		}
+
+		$raw = wp_unslash( $_POST[ $field ] );
+
+		switch ( $type ) {
+			case 'url':
+				$value = esc_url_raw( $raw );
+				break;
+			case 'textarea':
+				$value = sanitize_textarea_field( $raw );
+				break;
+			case 'select_audio':
+				$value = in_array( $raw, array( 'embed', 'direct' ), true ) ? $raw : 'embed';
+				break;
+			case 'select_video':
+				$value = in_array( $raw, array( 'remote', 'self' ), true ) ? $raw : 'remote';
+				break;
+			case 'ids':
+				$value = array_values( array_filter( array_map( 'absint', array_map( 'trim', explode( ',', (string) $raw ) ) ) ) );
+				break;
+			default:
+				$value = sanitize_text_field( $raw );
+				break;
+		}
+
+		if ( empty( $value ) ) {
+			delete_post_meta( $post_id, $field );
+		} else {
+			update_post_meta( $post_id, $field, $value );
+		}
+	}
+}
+add_action( 'save_post', 'timeliner_save_native_post_meta' );
 
 
 /* get data of the attached image */

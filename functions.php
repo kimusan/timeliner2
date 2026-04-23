@@ -950,7 +950,7 @@ function timeliner_random_string( $length = 10 ) {
 	$characters = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
 	$random = '';
 	for ($i = 0; $i < $length; $i++) {
-		$random .= $characters[rand(0, strlen($characters) - 1)];
+		$random .= $characters[ wp_rand( 0, strlen( $characters ) - 1 ) ];
 	}
 	return $random;
 }
@@ -1246,11 +1246,12 @@ function timeliner_hex2rgb( $hex ){
 }
 
 function timeliner_get_avatar_url($get_avatar){
-    preg_match("/src='(.*?)'/i", $get_avatar, $matches);
+	$matches = array();
+	preg_match("/src='(.*?)'/i", $get_avatar, $matches);
 	if( empty( $matches[1] ) ){
 		preg_match("/src=\"(.*?)\"/i", $get_avatar, $matches);
 	}
-    return $matches[1];
+	return isset( $matches[1] ) ? $matches[1] : '';
 }
 
 function timeliner_comments( $comment, $args, $depth ) {

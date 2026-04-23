@@ -3,7 +3,7 @@
 		<a href="<?php the_permalink(); ?>">
 			<?php
 			if( has_post_thumbnail() ){
-				the_post_thumbnail();
+				the_post_thumbnail( 'widget-thumbnail' );
 			}else{
 				$post_format = get_post_format();
 				?>
@@ -16,7 +16,7 @@
 		</a>
 	</div>
 	<div class="widget-text">
-		<a href="<?php the_permalink(); ?>"><?php get_the_title() ? the_title() : the_ID(); ?></a>
+		<a href="<?php the_permalink(); ?>"><?php echo get_the_title() ? esc_html( get_the_title() ) : esc_html( get_the_ID() ); ?></a>
 		<small><?php comments_number( __( '0 comments', 'timeliner'), __( '1 comment', 'timeliner'), __( '% comments', 'timeliner') ); ?></small>
 	</div>
 	<div class="clearfix"></div>

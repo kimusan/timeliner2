@@ -81,14 +81,18 @@ class Custom_Widget_Posts extends WP_Widget {
 				<?php
 				$r = new WP_Query( array(
 					'posts_per_page'      => $number,
+					'no_found_rows'       => true,
 					'post_status'         => 'publish',
 					'ignore_sticky_posts' => true,
 					'orderby'			  => 'meta_value_num',
 					'meta_key'			  => 'likes',
 					'order'				  => 'DESC',
 					'meta_query'		  => array(
-						'key' => 'likes',
-						'value'    => 'EXISTS'
+						array(
+							'key'     => 'likes',
+							'compare' => 'EXISTS',
+							'type'    => 'NUMERIC'
+						)
 					)
 				));
 
@@ -118,14 +122,18 @@ class Custom_Widget_Posts extends WP_Widget {
 				<?php
 				$r = new WP_Query( array(
 					'posts_per_page'      => $number,
+					'no_found_rows'       => true,
 					'post_status'         => 'publish',
 					'ignore_sticky_posts' => true,
 					'orderby'			  => 'meta_value_num',
 					'meta_key'			  => 'views',
 					'order'				  => 'DESC',
 					'meta_query'		  => array(
-						'key' => 'views',
-						'value'    => 'EXISTS'
+						array(
+							'key'     => 'views',
+							'compare' => 'EXISTS',
+							'type'    => 'NUMERIC'
+						)
 					)
 				));
 
@@ -156,8 +164,7 @@ class Custom_Widget_Posts extends WP_Widget {
 		$instance = $old_instance;
 		$instance['title'] = strip_tags($new_instance['title']);
 		$instance['number'] = (int) $new_instance['number'];
-		var_dump( $new_instance['title'] );
-		$instance['show'] = $new_instance['show'];
+		$instance['show'] = isset( $new_instance['show'] ) ? array_map( 'sanitize_text_field', (array) $new_instance['show'] ) : array( 'recent' );
 
 		return $instance;
 	}
@@ -224,7 +231,7 @@ class Custom_Widget_Recent_Comments extends WP_Widget {
 				
 				$output .=  '<li>
 								<div class="widget-image-thumb">
-									<img src="'.$url.'" class="img-responsive" width="60" height="60" alt=""/>
+									<img src="'.esc_url( $url ).'" class="img-responsive" width="60" height="60" alt=""/>
 								</div>
 								
 								<div class="widget-text">
@@ -268,24 +275,30 @@ class Custom_Top_Authors extends WP_Widget{
 	function widget($args, $instance) {
 		global $wpdb;
 		/** This filter is documented in wp-includes/default-widgets.php */
-		$instance['title'] = apply_filters( 'widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base );
-		$instance['count'] = apply_filters( 'widget_title', empty( $instance['count'] ) ? '5' : $instance['count'], $instance, $this->id_base );
+			$instance['title'] = apply_filters( 'widget_title', empty( $instance['title'] ) ? '' : $instance['title'], $instance, $this->id_base );
+			$instance['count'] = apply_filters( 'widget_title', empty( $instance['count'] ) ? '5' : $instance['count'], $instance, $this->id_base );
+			$count = max( 1, absint( $instance['count'] ) );
 
-		echo $args['before_widget'];
-		
-		$authors = $wpdb->get_results( "SELECT users.ID, COUNT( posts.ID ) AS post_count FROM {$wpdb->users} AS users RIGHT JOIN {$wpdb->posts} AS posts ON posts.post_author = users.ID WHERE posts.post_type='post' AND posts.post_status='publish' GROUP BY users.ID ORDER BY post_count DESC LIMIT {$instance['count']}" );
+			echo $args['before_widget'];
+			
+			$authors = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT users.ID, COUNT( posts.ID ) AS post_count FROM {$wpdb->users} AS users RIGHT JOIN {$wpdb->posts} AS posts ON posts.post_author = users.ID WHERE posts.post_type='post' AND posts.post_status='publish' GROUP BY users.ID ORDER BY post_count DESC LIMIT %d",
+					$count
+				)
+			);
 		
 		if ( !empty($instance['title']) ){
 			echo $args['before_title'] . $instance['title'] . $args['after_title'];
 		}
 		if( !empty( $authors ) ){
 			echo '<ul class="list-unstyled no-top-padding">';
-			foreach( $authors as $author ){
-				$url = timeliner_get_avatar_url( get_avatar( $author->ID, 60 ) );
-				echo    '<li class="top-authors">
-							<div class="widget-image-thumb">
-								<img src="'.$url.'" class="img-responsive" width="60" height="60" alt=""/>
-							</div>
+				foreach( $authors as $author ){
+					$url = timeliner_get_avatar_url( get_avatar( $author->ID, 60 ) );
+					echo    '<li class="top-authors">
+								<div class="widget-image-thumb">
+									<img src="'.esc_url( $url ).'" class="img-responsive" width="60" height="60" alt=""/>
+								</div>
 							
 							<div class="widget-text">
 								<a href="'.get_author_posts_url( $author->ID ).'">

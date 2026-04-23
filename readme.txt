@@ -1,2 +1,2 @@
-timeliner2 premium WP blogging theme - by DJMiMi
-http://themeforest.net/user/DJMiMi
+timeliner2 premium WP blogging theme - maintained by Kim Schulz <kim@schulz.dk>
+Original work by DJMiMi: http://themeforest.net/user/DJMiMi

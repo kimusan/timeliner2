@@ -868,6 +868,29 @@ table td{
 	border-bottom: 4px solid #ffffff;
 }
 
+.timeliner-top-menu-widget{
+	float: right;
+	margin-top: 8px;
+	max-width: 320px;
+}
+
+.timeliner-top-menu-widget .top-menu-widget-item{
+	margin-bottom: 0px;
+}
+
+.timeliner-top-menu-widget .searchform{
+	margin: 0px;
+}
+
+.timeliner-top-menu-widget .timeliner-form input{
+	height: 38px;
+}
+
+.timeliner-top-menu-widget .timeliner-form .btn{
+	min-width: 42px;
+	padding: 0px 10px;
+}
+
 #navigation .nav.navbar-nav > li.open > a,
 #navigation .nav.navbar-nav > li > a:hover,
 #navigation .nav.navbar-nav > li > a:focus ,
@@ -939,6 +962,11 @@ table td{
 	}
 	#navigation .navbar-nav li a{
 		text-align: center;
+	}
+	.timeliner-top-menu-widget{
+		float: none;
+		margin: 10px auto 0px;
+		max-width: 100%;
 	}
 }
 

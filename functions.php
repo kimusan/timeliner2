@@ -111,6 +111,16 @@ function timeliner_widgets_init(){
 		'before_title' => '<div class="widget-title-wrap"><h6 class="widget-title">',
 		'after_title' => '</h6></div>',
 		'description' => __('Appears on the right side of the page.', 'timeliner')
+	));
+
+	register_sidebar(array(
+		'name' => __('Top Menu Right', 'timeliner') ,
+		'id' => 'top-menu-right',
+		'before_widget' => '<div class="top-menu-widget-item %2$s" >',
+		'after_widget' => '</div>',
+		'before_title' => '<span class="screen-reader-text">',
+		'after_title' => '</span>',
+		'description' => __('Appears on the right side of the top menu bar.', 'timeliner')
 	));			
 }
 

@@ -75,6 +75,12 @@ if( $site_header_inner == 'featured' ){
 									'walker' 			=> new timeliner_walker
 								) );
 							}
+
+							if ( is_active_sidebar( 'top-menu-right' ) ) {
+								echo '<div class="timeliner-top-menu-widget">';
+								dynamic_sidebar( 'top-menu-right' );
+								echo '</div>';
+							}
 							?>
 						</div>
 					</div>

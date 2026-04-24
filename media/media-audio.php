@@ -22,7 +22,7 @@
 					the_post_thumbnail( $image_size );
 					?>
 					<div class="post-audio-absolute">
-						<?php echo do_shortcode( '[audio mp3="'.$iframe_audio.'"]' ); ?>
+						<?php echo do_shortcode( '[audio mp3="' . esc_url( $iframe_audio ) . '"]' ); ?>
 					</div>
 				</div>
 				<?php
@@ -30,7 +30,7 @@
 			else{
 			?>
 				<div class="post-audio">
-					<?php echo do_shortcode( '[audio mp3="'.$iframe_audio.'"]' ); ?>
+					<?php echo do_shortcode( '[audio mp3="' . esc_url( $iframe_audio ) . '"]' ); ?>
 				</div>			
 			<?php
 			}

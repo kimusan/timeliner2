@@ -5,12 +5,12 @@ $cite = timeliner_get_smeta( 'cite', $post_meta, '' );
 ?>
 <?php if( !empty( $blockquote ) ): ?>
 	<blockquote>
-		<h2><?php echo $blockquote ?></h2>
+		<h2><?php echo esc_html( $blockquote ); ?></h2>
 	</blockquote>
 <?php endif; ?>
 <?php if( !empty( $cite ) ): ?>
 	<cite class="pull-right">
-		<?php echo $cite; ?>
+		<?php echo esc_html( $cite ); ?>
 	</cite>
 	<div class="clearfix"></div>
 <?php endif; ?>

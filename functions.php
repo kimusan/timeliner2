@@ -11,7 +11,67 @@ require_once( locate_template( 'includes/fonts.php' ) );
 require_once( locate_template( 'includes/gallery.php' ) );
 require_once( locate_template( 'includes/native-options.php' ) );
 require_once( locate_template( 'includes/native-post-meta.php' ) );
-require_once( locate_template( 'includes/radium-one-click-demo-install/init.php' ) );
+
+function timeliner_register_optional_component_status( $component_key, $loaded, $reason = '' ) {
+	global $timeliner_optional_components;
+	if ( ! isset( $timeliner_optional_components ) || ! is_array( $timeliner_optional_components ) ) {
+		$timeliner_optional_components = array();
+	}
+
+	$timeliner_optional_components[ $component_key ] = array(
+		'loaded' => (bool) $loaded,
+		'reason' => (string) $reason,
+	);
+}
+
+function timeliner_bootstrap_optional_components() {
+	if ( ! is_admin() ) {
+		return;
+	}
+
+	$demo_importer_init = locate_template( 'includes/radium-one-click-demo-install/init.php', false, false );
+	$demo_importer_core = locate_template( 'includes/radium-one-click-demo-install/importer/radium-importer.php', false, false );
+
+	if ( empty( $demo_importer_init ) || ! file_exists( $demo_importer_init ) || empty( $demo_importer_core ) || ! file_exists( $demo_importer_core ) ) {
+		timeliner_register_optional_component_status(
+			'demo_importer',
+			false,
+			__( 'One-click demo importer is disabled because required importer files are missing.', 'timeliner' )
+		);
+		return;
+	}
+
+	require_once $demo_importer_init;
+	timeliner_register_optional_component_status( 'demo_importer', true );
+}
+add_action( 'after_setup_theme', 'timeliner_bootstrap_optional_components', 20 );
+
+function timeliner_optional_components_admin_notice() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+
+	global $timeliner_optional_components;
+	if ( empty( $timeliner_optional_components ) || ! is_array( $timeliner_optional_components ) ) {
+		return;
+	}
+
+	$messages = array();
+	foreach ( $timeliner_optional_components as $component ) {
+		if ( empty( $component['loaded'] ) && ! empty( $component['reason'] ) ) {
+			$messages[] = $component['reason'];
+		}
+	}
+
+	if ( empty( $messages ) ) {
+		return;
+	}
+
+	echo '<div class="notice notice-warning is-dismissible"><p>';
+	echo esc_html( implode( ' ', $messages ) );
+	echo '</p></div>';
+}
+add_action( 'admin_notices', 'timeliner_optional_components_admin_notice' );
 
 if ( ! isset( $content_width ) ) {
 	$content_width = 1920;
@@ -708,7 +768,24 @@ function timeliner_send_subscription( $email = '' ){
 	$email = sanitize_email( $email );
 
 	if( filter_var( $email, FILTER_VALIDATE_EMAIL ) ){
-		require_once( locate_template( 'includes/mailchimp.php' ) );
+		$mailchimp_library = locate_template( 'includes/mailchimp.php', false, false );
+		if ( empty( $mailchimp_library ) || ! file_exists( $mailchimp_library ) ) {
+			wp_send_json(
+				array(
+					'error' => __( 'Newsletter subscription is currently unavailable.', 'timeliner' ),
+				)
+			);
+		}
+
+		require_once $mailchimp_library;
+		if ( ! class_exists( 'MailChimp' ) ) {
+			wp_send_json(
+				array(
+					'error' => __( 'Newsletter subscription is currently unavailable.', 'timeliner' ),
+				)
+			);
+		}
+
 		$chimp_api = timeliner_get_option("mail_chimp_api");
 		$chimp_list_id = timeliner_get_option("mail_chimp_list_id");
 		if( !empty( $chimp_api ) && !empty( $chimp_list_id ) ){

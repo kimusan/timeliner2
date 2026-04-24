@@ -182,6 +182,43 @@ function timeliner_verify_ajax_nonce() {
 	}
 }
 
+function timeliner_build_contact_mail_headers( $reply_to_email = '', $reply_to_name = '' ) {
+	$site_name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+	$from_email = get_option( 'admin_email' );
+	$headers = array(
+		'Content-Type: text/plain; charset=UTF-8',
+		'From: ' . $site_name . ' <' . $from_email . '>',
+	);
+
+	if ( is_email( $reply_to_email ) ) {
+		$reply_to_name = sanitize_text_field( $reply_to_name );
+		if ( '' === $reply_to_name ) {
+			$reply_to_name = $reply_to_email;
+		}
+		$headers[] = 'Reply-To: ' . $reply_to_name . ' <' . $reply_to_email . '>';
+	}
+
+	return $headers;
+}
+
+function timeliner_log_mail_failure( $wp_error ) {
+	if ( ! ( $wp_error instanceof WP_Error ) ) {
+		return;
+	}
+	if ( ! defined( 'WP_DEBUG' ) || ! WP_DEBUG ) {
+		return;
+	}
+
+	$error_payload = array(
+		'code' => $wp_error->get_error_code(),
+		'message' => $wp_error->get_error_message(),
+		'data' => $wp_error->get_error_data(),
+	);
+
+	error_log( 'timeliner mail failure: ' . wp_json_encode( $error_payload ) );
+}
+add_action( 'wp_mail_failed', 'timeliner_log_mail_failure' );
+
 
 /* setup neccessary styles and scripts */
 function timeliner_scripts_styles(){
@@ -731,13 +768,17 @@ function timeliner_send_contact(){
 			$email_to = get_option( 'admin_email' );
 		}
 
+		$site_name = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$subject = '[' . $site_name . '] ' . $subject;
+
 		$message = "
 			".__( 'Name: ', 'timeliner' )." {$name} \n			
 			".__( 'Email: ', 'timeliner' )." {$email} \n
 			".__( 'Message: ', 'timeliner' )."\n {$message} \n
 		";
+		$headers = timeliner_build_contact_mail_headers( $email, $name );
 		
-		$info = wp_mail( $email_to, $subject, $message );
+		$info = wp_mail( $email_to, $subject, $message, $headers );
 		if( $info ){
 			wp_send_json(
 				array(

@@ -74,6 +74,10 @@ function timeliner_sanitize_options( $input ) {
 			case 'contact_form_email':
 				$output[ $key ] = sanitize_email( $value );
 				break;
+			case 'seo_description':
+			case 'footer_copyrights':
+				$output[ $key ] = sanitize_textarea_field( $value );
+				break;
 			case 'site_logo':
 			case 'site_favicon':
 			case 'header_bg_image':
@@ -110,8 +114,176 @@ function timeliner_add_options_page() {
 }
 add_action( 'admin_menu', 'timeliner_add_options_page' );
 
-function timeliner_render_option_field( $id, $label, $type = 'text', $args = array() ) {
+function timeliner_option_tabs() {
+	return array(
+		'branding' => array(
+			'title' => __( 'Branding', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'site_logo',
+					'label' => __( 'Site Logo', 'timeliner' ),
+					'type' => 'media',
+					'description' => __( 'Used for the main site logo.', 'timeliner' ),
+				),
+				array(
+					'id' => 'site_favicon',
+					'label' => __( 'Favicon', 'timeliner' ),
+					'type' => 'media',
+					'description' => __( 'Upload or select a site icon image.', 'timeliner' ),
+				),
+				array(
+					'id' => 'site_header',
+					'label' => __( 'Header Info', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'text' => __( 'Only Text', 'timeliner' ),
+						'logo' => __( 'Only Logo', 'timeliner' ),
+						'logo_text' => __( 'Logo And Text', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'site_header_inner',
+					'label' => __( 'Inner Header', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'main' => __( 'Main Image', 'timeliner' ),
+						'featured' => __( 'Featured Image', 'timeliner' ),
+					),
+				),
+			),
+		),
+		'appearance' => array(
+			'title' => __( 'Appearance', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'header_bg_image',
+					'label' => __( 'Header Background Image', 'timeliner' ),
+					'type' => 'media',
+				),
+				array(
+					'id' => 'header_bg_color',
+					'label' => __( 'Header Background Color', 'timeliner' ),
+					'type' => 'color',
+				),
+				array(
+					'id' => 'body_bg_image',
+					'label' => __( 'Body Background Image', 'timeliner' ),
+					'type' => 'media',
+				),
+				array(
+					'id' => 'body_bg_color',
+					'label' => __( 'Body Background Color', 'timeliner' ),
+					'type' => 'color',
+				),
+				array(
+					'id' => 'main_color',
+					'label' => __( 'Main Color', 'timeliner' ),
+					'type' => 'color',
+				),
+				array(
+					'id' => 'maincolor_btn_font_clr',
+					'label' => __( 'Main Color Button Font', 'timeliner' ),
+					'type' => 'color',
+				),
+			),
+		),
+		'typography' => array(
+			'title' => __( 'Typography', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'title_font',
+					'label' => __( 'Title Font', 'timeliner' ),
+					'type' => 'select',
+					'options' => timeliner_all_google_fonts(),
+				),
+				array(
+					'id' => 'text_font',
+					'label' => __( 'Text Font', 'timeliner' ),
+					'type' => 'select',
+					'options' => timeliner_all_google_fonts(),
+				),
+			),
+		),
+		'seo' => array(
+			'title' => __( 'SEO', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'seo_keywords',
+					'label' => __( 'SEO Keywords', 'timeliner' ),
+					'type' => 'text',
+				),
+				array(
+					'id' => 'seo_description',
+					'label' => __( 'SEO Description', 'timeliner' ),
+					'type' => 'textarea',
+				),
+			),
+		),
+		'integrations' => array(
+			'title' => __( 'Integrations', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'mail_chimp_api',
+					'label' => __( 'Mailchimp API Key', 'timeliner' ),
+					'type' => 'text',
+				),
+				array(
+					'id' => 'mail_chimp_list_id',
+					'label' => __( 'Mailchimp List ID', 'timeliner' ),
+					'type' => 'text',
+				),
+			),
+		),
+		'contact' => array(
+			'title' => __( 'Contact', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'contact_form_email',
+					'label' => __( 'Contact Form Email', 'timeliner' ),
+					'type' => 'email',
+				),
+			),
+		),
+	);
+}
+
+function timeliner_enqueue_options_assets( $hook_suffix ) {
+	if ( 'appearance_page_timeliner_theme_options' !== $hook_suffix ) {
+		return;
+	}
+
+	wp_enqueue_media();
+	wp_enqueue_style( 'wp-color-picker' );
+	wp_enqueue_style(
+		'timeliner-options-admin',
+		get_template_directory_uri() . '/css/admin-options.css',
+		array( 'wp-color-picker' ),
+		timeliner_asset_version( 'css/admin-options.css' )
+	);
+	wp_enqueue_script(
+		'timeliner-options-admin',
+		get_template_directory_uri() . '/js/admin-options.js',
+		array( 'jquery', 'wp-color-picker' ),
+		timeliner_asset_version( 'js/admin-options.js' ),
+		true
+	);
+	wp_localize_script(
+		'timeliner-options-admin',
+		'timelinerOptionsUi',
+		array(
+			'mediaTitle' => __( 'Select or Upload Image', 'timeliner' ),
+			'mediaButton' => __( 'Use This Image', 'timeliner' ),
+		)
+	);
+}
+add_action( 'admin_enqueue_scripts', 'timeliner_enqueue_options_assets' );
+
+function timeliner_render_option_field( $field ) {
 	$options = timeliner_get_options();
+	$id = $field['id'];
+	$label = isset( $field['label'] ) ? $field['label'] : $id;
+	$type = isset( $field['type'] ) ? $field['type'] : 'text';
+	$args = is_array( $field ) ? $field : array();
 	$value = isset( $options[ $id ] ) ? $options[ $id ] : '';
 	$name = 'timeliner[' . $id . ']';
 
@@ -121,10 +293,25 @@ function timeliner_render_option_field( $id, $label, $type = 'text', $args = arr
 
 	if ( 'select' === $type ) {
 		echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '">';
-		foreach ( (array) $args['options'] as $option_value => $option_label ) {
+		foreach ( (array) ( isset( $args['options'] ) ? $args['options'] : array() ) as $option_value => $option_label ) {
 			echo '<option value="' . esc_attr( $option_value ) . '" ' . selected( $value, $option_value, false ) . '>' . esc_html( $option_label ) . '</option>';
 		}
 		echo '</select>';
+	} elseif ( 'media' === $type ) {
+		$preview_style = '';
+		if ( empty( $value ) ) {
+			$preview_style = ' style="display:none;"';
+		}
+		echo '<div class="timeliner-media-field">';
+		echo '<input type="url" class="regular-text timeliner-media-url" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
+		echo '<button type="button" class="button timeliner-media-select">' . esc_html__( 'Select Image', 'timeliner' ) . '</button> ';
+		echo '<button type="button" class="button timeliner-media-remove">' . esc_html__( 'Remove', 'timeliner' ) . '</button>';
+		echo '<div class="timeliner-media-preview"' . $preview_style . '>';
+		echo '<img src="' . esc_url( $value ) . '" alt="" />';
+		echo '</div>';
+		echo '</div>';
+	} elseif ( 'color' === $type ) {
+		echo '<input type="text" class="timeliner-color-field" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default-color="' . esc_attr( timeliner_defaults( $id ) ) . '" />';
 	} elseif ( 'textarea' === $type ) {
 		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
 	} else {
@@ -145,53 +332,35 @@ function timeliner_render_options_page() {
 		return;
 	}
 
+	$tabs = timeliner_option_tabs();
+	$tab_ids = array_keys( $tabs );
+	$default_tab = reset( $tab_ids );
+
 	echo '<div class="wrap">';
 	echo '<h1>' . esc_html__( 'Timeliner Settings', 'timeliner' ) . '</h1>';
 	echo '<form method="post" action="options.php">';
 
 	settings_fields( 'timeliner_options_group' );
-	echo '<table class="form-table" role="presentation">';
+	echo '<h2 class="nav-tab-wrapper timeliner-options-tabs">';
+	foreach ( $tabs as $tab_id => $tab_config ) {
+		$tab_class = ( $tab_id === $default_tab ) ? ' nav-tab-active' : '';
+		echo '<a href="#timeliner-tab-' . esc_attr( $tab_id ) . '" class="nav-tab' . esc_attr( $tab_class ) . '" data-tab="' . esc_attr( $tab_id ) . '">' . esc_html( $tab_config['title'] ) . '</a>';
+	}
+	echo '</h2>';
 
-	timeliner_render_option_field( 'site_logo', __( 'Site Logo URL', 'timeliner' ), 'url' );
-	timeliner_render_option_field(
-		'site_header',
-		__( 'Header Info', 'timeliner' ),
-		'select',
-		array(
-			'options' => array(
-				'text' => __( 'Only Text', 'timeliner' ),
-				'logo' => __( 'Only Logo', 'timeliner' ),
-				'logo_text' => __( 'Logo And Text', 'timeliner' ),
-			),
-		)
-	);
-	timeliner_render_option_field(
-		'site_header_inner',
-		__( 'Inner Header', 'timeliner' ),
-		'select',
-		array(
-			'options' => array(
-				'main' => __( 'Main Image', 'timeliner' ),
-				'featured' => __( 'Featured Image', 'timeliner' ),
-			),
-		)
-	);
-	timeliner_render_option_field( 'site_favicon', __( 'Favicon URL', 'timeliner' ), 'url' );
-	timeliner_render_option_field( 'seo_keywords', __( 'SEO Keywords', 'timeliner' ), 'text' );
-	timeliner_render_option_field( 'seo_description', __( 'SEO Description', 'timeliner' ), 'textarea' );
-	timeliner_render_option_field( 'mail_chimp_api', __( 'Mailchimp API Key', 'timeliner' ), 'text' );
-	timeliner_render_option_field( 'mail_chimp_list_id', __( 'Mailchimp List ID', 'timeliner' ), 'text' );
-	timeliner_render_option_field( 'header_bg_image', __( 'Header Background Image URL', 'timeliner' ), 'url' );
-	timeliner_render_option_field( 'header_bg_color', __( 'Header Background Color', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
-	timeliner_render_option_field( 'title_font', __( 'Title Font', 'timeliner' ), 'select', array( 'options' => timeliner_all_google_fonts() ) );
-	timeliner_render_option_field( 'text_font', __( 'Text Font', 'timeliner' ), 'select', array( 'options' => timeliner_all_google_fonts() ) );
-	timeliner_render_option_field( 'body_bg_image', __( 'Body Background Image URL', 'timeliner' ), 'url' );
-	timeliner_render_option_field( 'body_bg_color', __( 'Body Background Color', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
-	timeliner_render_option_field( 'main_color', __( 'Main Color', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
-	timeliner_render_option_field( 'maincolor_btn_font_clr', __( 'Main Color Button Font', 'timeliner' ), 'text', array( 'description' => '#RRGGBB' ) );
-	timeliner_render_option_field( 'contact_form_email', __( 'Contact Form Email', 'timeliner' ), 'email' );
+	echo '<div class="timeliner-options-panels">';
+	foreach ( $tabs as $tab_id => $tab_config ) {
+		$panel_style = ( $tab_id === $default_tab ) ? '' : ' style="display:none;"';
+		echo '<div class="timeliner-options-panel" id="timeliner-tab-' . esc_attr( $tab_id ) . '" data-tab="' . esc_attr( $tab_id ) . '"' . $panel_style . '>';
+		echo '<table class="form-table" role="presentation">';
+		foreach ( $tab_config['fields'] as $field ) {
+			timeliner_render_option_field( $field );
+		}
+		echo '</table>';
+		echo '</div>';
+	}
+	echo '</div>';
 
-	echo '</table>';
 	submit_button();
 	echo '</form>';
 	echo '</div>';

@@ -26,6 +26,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<?php if ( ! timeliner_option_enabled( 'performance_disable_preloader' ) ) : ?>
 <div class="spinner-wrap">
 	<div class="leftside"></div>
 	<div class="rightside"></div>
@@ -37,6 +38,7 @@
 		<div class="rect5"></div>
 	</div>	
 </div>
+<?php endif; ?>
 <!-- ==================================================================================================================================
 TOP BAR
 ======================================================================================================================================= -->

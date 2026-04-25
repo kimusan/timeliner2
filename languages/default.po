@@ -1016,3 +1016,144 @@ msgstr ""
 msgid "Map preview"
 msgstr ""
 
+msgid "ActivityPub"
+msgstr ""
+
+msgid "ActivityPub URL"
+msgstr ""
+
+msgid "Appears on the right side of the top menu bar."
+msgstr ""
+
+msgid "Article"
+msgstr ""
+
+msgid "Bluesky"
+msgstr ""
+
+msgid "Bluesky URL"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Contact Form Email"
+msgstr ""
+
+msgid "Default Social Share Image"
+msgstr ""
+
+msgid "Disable Google Fonts Loading"
+msgstr ""
+
+msgid "Disable Modernizr Script"
+msgstr ""
+
+msgid "Disable Preloader Animation"
+msgstr ""
+
+msgid "Enable Open Graph / X Card Meta"
+msgstr ""
+
+msgid "Enabled"
+msgstr ""
+
+msgid "Facebook"
+msgstr ""
+
+msgid "Featured Image"
+msgstr ""
+
+msgid "Footer"
+msgstr ""
+
+msgid "Footer Text"
+msgstr ""
+
+msgid "Header Info"
+msgstr ""
+
+msgid "Inner Header"
+msgstr ""
+
+msgid "Invalid post."
+msgstr ""
+
+msgid "Logo And Text"
+msgstr ""
+
+msgid "Mailchimp API Key"
+msgstr ""
+
+msgid "Mailchimp List ID"
+msgstr ""
+
+msgid "Main Image"
+msgstr ""
+
+msgid "Mastodon"
+msgstr ""
+
+msgid "Mastodon URL"
+msgstr ""
+
+msgid "Newsletter subscription is currently unavailable."
+msgstr ""
+
+msgid "One-click demo importer is disabled because required importer files are missing."
+msgstr ""
+
+msgid "Only Logo"
+msgstr ""
+
+msgid "Only Text"
+msgstr ""
+
+msgid "Open Graph Type"
+msgstr ""
+
+msgid "Performance"
+msgstr ""
+
+msgid "SEO Description"
+msgstr ""
+
+msgid "SEO Keywords"
+msgstr ""
+
+msgid "Security check failed. Please refresh and try again."
+msgstr ""
+
+msgid "Show Contact Information Block"
+msgstr ""
+
+msgid "Show Map Block"
+msgstr ""
+
+msgid "Show Social Links Block"
+msgstr ""
+
+msgid "Show Social Links In Footer"
+msgstr ""
+
+msgid "Summary"
+msgstr ""
+
+msgid "Summary Large Image"
+msgstr ""
+
+msgid "Top Menu Right"
+msgstr ""
+
+msgid "Website"
+msgstr ""
+
+msgid "X"
+msgstr ""
+
+msgid "X Card Type"
+msgstr ""
+
+msgid "X URL"
+msgstr ""
+

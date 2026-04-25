@@ -181,6 +181,115 @@ function timeliner_google_font_url( $family ) {
 	);
 }
 
+function timeliner_option_enabled( $option_key ) {
+	return '1' === timeliner_get_option( $option_key );
+}
+
+function timeliner_get_social_links() {
+	return array(
+		array(
+			'url' => timeliner_get_option( 'social_facebook' ),
+			'icon' => 'fa-facebook',
+			'label' => __( 'Facebook', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_x' ),
+			'icon' => 'fa-twitter',
+			'label' => __( 'X', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_linkedin' ),
+			'icon' => 'fa-linkedin',
+			'label' => __( 'LinkedIn', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_instagram' ),
+			'icon' => 'fa-instagram',
+			'label' => __( 'Instagram', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_youtube' ),
+			'icon' => 'fa-youtube',
+			'label' => __( 'YouTube', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_github' ),
+			'icon' => 'fa-github',
+			'label' => __( 'GitHub', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_mastodon' ),
+			'icon' => 'fa-globe',
+			'label' => __( 'Mastodon', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_activitypub' ),
+			'icon' => 'fa-rss',
+			'label' => __( 'ActivityPub', 'timeliner' ),
+		),
+		array(
+			'url' => timeliner_get_option( 'social_bluesky' ),
+			'icon' => 'fa-globe',
+			'label' => __( 'Bluesky', 'timeliner' ),
+		),
+	);
+}
+
+function timeliner_output_social_meta() {
+	if ( ! timeliner_option_enabled( 'seo_enable_social_meta' ) ) {
+		return;
+	}
+
+	$type = timeliner_get_option( 'seo_og_type' );
+	if ( is_singular() ) {
+		$type = 'article';
+	}
+	if ( ! in_array( $type, array( 'website', 'article' ), true ) ) {
+		$type = 'website';
+	}
+
+	$title = wp_get_document_title();
+	$description = timeliner_get_option( 'seo_description' );
+	$url = home_url( '/' );
+	$image = timeliner_get_option( 'seo_social_image' );
+
+	if ( is_singular() ) {
+		$post_id = get_the_ID();
+		$url = get_permalink( $post_id );
+		$excerpt = trim( wp_strip_all_tags( get_the_excerpt( $post_id ) ) );
+		if ( '' !== $excerpt ) {
+			$description = $excerpt;
+		}
+		if ( has_post_thumbnail( $post_id ) ) {
+			$thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
+			if ( ! empty( $thumb_url ) ) {
+				$image = $thumb_url;
+			}
+		}
+	}
+
+	$twitter_card = timeliner_get_option( 'seo_twitter_card' );
+	if ( ! in_array( $twitter_card, array( 'summary', 'summary_large_image' ), true ) ) {
+		$twitter_card = 'summary_large_image';
+	}
+
+	echo "\n" . '<meta property="og:type" content="' . esc_attr( $type ) . '" />' . "\n";
+	echo '<meta property="og:title" content="' . esc_attr( $title ) . '" />' . "\n";
+	echo '<meta property="og:description" content="' . esc_attr( $description ) . '" />' . "\n";
+	echo '<meta property="og:url" content="' . esc_url( $url ) . '" />' . "\n";
+	echo '<meta property="og:site_name" content="' . esc_attr( get_bloginfo( 'name' ) ) . '" />' . "\n";
+	if ( ! empty( $image ) ) {
+		echo '<meta property="og:image" content="' . esc_url( $image ) . '" />' . "\n";
+	}
+	echo '<meta name="twitter:card" content="' . esc_attr( $twitter_card ) . '" />' . "\n";
+	echo '<meta name="twitter:title" content="' . esc_attr( $title ) . '" />' . "\n";
+	echo '<meta name="twitter:description" content="' . esc_attr( $description ) . '" />' . "\n";
+	if ( ! empty( $image ) ) {
+		echo '<meta name="twitter:image" content="' . esc_url( $image ) . '" />' . "\n";
+	}
+}
+add_action( 'wp_head', 'timeliner_output_social_meta', 5 );
+
 function timeliner_verify_ajax_nonce() {
 	$nonce = isset( $_POST['nonce'] ) ? sanitize_text_field( wp_unslash( $_POST['nonce'] ) ) : '';
 	if ( ! wp_verify_nonce( $nonce, 'timeliner_ajax' ) ) {
@@ -251,15 +360,17 @@ function timeliner_scripts_styles(){
 		timeliner_asset_version( 'css/magnific-popup.css' )
 	);
 
-	/*load selecte fonts*/
-	$title_font_url = timeliner_google_font_url( timeliner_get_option( 'title_font' ) );
-	if ( ! empty( $title_font_url ) ) {
-		wp_enqueue_style( 'timeliner-title-font', $title_font_url, array(), null );
-	}
+	if ( ! timeliner_option_enabled( 'performance_disable_google_fonts' ) ) {
+		/*load selecte fonts*/
+		$title_font_url = timeliner_google_font_url( timeliner_get_option( 'title_font' ) );
+		if ( ! empty( $title_font_url ) ) {
+			wp_enqueue_style( 'timeliner-title-font', $title_font_url, array(), null );
+		}
 
-	$text_font_url = timeliner_google_font_url( timeliner_get_option( 'text_font' ) );
-	if ( ! empty( $text_font_url ) ) {
-		wp_enqueue_style( 'timeliner-text-font', $text_font_url, array(), null );
+		$text_font_url = timeliner_google_font_url( timeliner_get_option( 'text_font' ) );
+		if ( ! empty( $text_font_url ) ) {
+			wp_enqueue_style( 'timeliner-text-font', $text_font_url, array(), null );
+		}
 	}
 	
 	
@@ -283,13 +394,15 @@ function timeliner_scripts_styles(){
 		timeliner_asset_version( 'js/responsiveslides.min.js' ),
 		true
 	);
-	wp_enqueue_script(
-		'timeliner-modernizr',
-		get_template_directory_uri() . '/js/modernizr.js',
-		array(),
-		timeliner_asset_version( 'js/modernizr.js' ),
-		false
-	);
+	if ( ! timeliner_option_enabled( 'performance_disable_modernizr' ) ) {
+		wp_enqueue_script(
+			'timeliner-modernizr',
+			get_template_directory_uri() . '/js/modernizr.js',
+			array(),
+			timeliner_asset_version( 'js/modernizr.js' ),
+			false
+		);
+	}
 
 	/* custom */
 	wp_enqueue_script(

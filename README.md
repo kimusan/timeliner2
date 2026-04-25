@@ -52,6 +52,9 @@ You may still want to review:
 - Header/logo settings
 - Contact page details and map embed URL
 - Social links
+- Footer controls
+- Performance toggles
+- Open Graph / X Card metadata controls
 - Top menu right widget area content
 
 ## Settings Overview
@@ -65,6 +68,8 @@ You may still want to review:
 - Integrations
 - Contact
 - Social
+- Footer
+- Performance
 
 ### New Contact and Social Options
 
@@ -75,7 +80,11 @@ You can now manage:
 - Contact address
 - Location label
 - Map embed URL (for the contact page)
-- Social links (Facebook, Twitter/X, LinkedIn, Instagram, YouTube, GitHub)
+- Social links (Facebook, X, LinkedIn, Instagram, YouTube, GitHub, Mastodon, ActivityPub, Bluesky)
+- Contact page block toggles (contact info, social links, map)
+- Footer text and optional footer social links
+- Performance toggles (disable Google Fonts, Modernizr, preloader)
+- SEO social metadata defaults (Open Graph + X card + fallback image)
 
 ## Contact Page Enhancements
 

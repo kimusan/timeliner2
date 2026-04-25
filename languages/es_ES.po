@@ -1015,3 +1015,144 @@ msgstr "Mapa"
 msgid "Map preview"
 msgstr "Vista previa del mapa"
 
+msgid "ActivityPub"
+msgstr "ActivityPub"
+
+msgid "ActivityPub URL"
+msgstr "URL de ActivityPub"
+
+msgid "Appears on the right side of the top menu bar."
+msgstr "Aparece en el lado derecho de la barra de menú superior."
+
+msgid "Article"
+msgstr "Artículo"
+
+msgid "Bluesky"
+msgstr "Bluesky"
+
+msgid "Bluesky URL"
+msgstr "URL de Bluesky"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Contact Form Email"
+msgstr "Correo del formulario de contacto"
+
+msgid "Default Social Share Image"
+msgstr "Imagen predeterminada para compartir"
+
+msgid "Disable Google Fonts Loading"
+msgstr "Desactivar carga de Google Fonts"
+
+msgid "Disable Modernizr Script"
+msgstr "Desactivar script Modernizr"
+
+msgid "Disable Preloader Animation"
+msgstr "Desactivar animación de precarga"
+
+msgid "Enable Open Graph / X Card Meta"
+msgstr "Activar metadatos Open Graph / X Card"
+
+msgid "Enabled"
+msgstr "Activado"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "Featured Image"
+msgstr "Imagen destacada"
+
+msgid "Footer"
+msgstr "Pie de página"
+
+msgid "Footer Text"
+msgstr "Texto del pie de página"
+
+msgid "Header Info"
+msgstr "Información de cabecera"
+
+msgid "Inner Header"
+msgstr "Cabecera interna"
+
+msgid "Invalid post."
+msgstr "Entrada no válida."
+
+msgid "Logo And Text"
+msgstr "Logo y texto"
+
+msgid "Mailchimp API Key"
+msgstr "Clave API de Mailchimp"
+
+msgid "Mailchimp List ID"
+msgstr "ID de lista de Mailchimp"
+
+msgid "Main Image"
+msgstr "Imagen principal"
+
+msgid "Mastodon"
+msgstr "Mastodon"
+
+msgid "Mastodon URL"
+msgstr "URL de Mastodon"
+
+msgid "Newsletter subscription is currently unavailable."
+msgstr "La suscripción al boletín no está disponible actualmente."
+
+msgid "One-click demo importer is disabled because required importer files are missing."
+msgstr "El importador de demostración con un clic está desactivado porque faltan archivos requeridos."
+
+msgid "Only Logo"
+msgstr "Solo logo"
+
+msgid "Only Text"
+msgstr "Solo texto"
+
+msgid "Open Graph Type"
+msgstr "Tipo Open Graph"
+
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgid "SEO Description"
+msgstr "Descripción SEO"
+
+msgid "SEO Keywords"
+msgstr "Palabras clave SEO"
+
+msgid "Security check failed. Please refresh and try again."
+msgstr "La verificación de seguridad falló. Actualiza e inténtalo de nuevo."
+
+msgid "Show Contact Information Block"
+msgstr "Mostrar bloque de información de contacto"
+
+msgid "Show Map Block"
+msgstr "Mostrar bloque de mapa"
+
+msgid "Show Social Links Block"
+msgstr "Mostrar bloque de enlaces sociales"
+
+msgid "Show Social Links In Footer"
+msgstr "Mostrar enlaces sociales en el pie de página"
+
+msgid "Summary"
+msgstr "Resumen"
+
+msgid "Summary Large Image"
+msgstr "Resumen con imagen grande"
+
+msgid "Top Menu Right"
+msgstr "Menú superior derecho"
+
+msgid "Website"
+msgstr "Sitio web"
+
+msgid "X"
+msgstr "X"
+
+msgid "X Card Type"
+msgstr "Tipo de tarjeta X"
+
+msgid "X URL"
+msgstr "URL de X"
+

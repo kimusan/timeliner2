@@ -892,6 +892,7 @@ table td{
 .timeliner-top-menu-widget{
 	float: right;
 	margin-top: 8px;
+	margin-left: 16px;
 	max-width: 320px;
 }
 
@@ -905,11 +906,28 @@ table td{
 
 .timeliner-top-menu-widget .timeliner-form input{
 	height: 38px;
+	border-radius: 8px;
+	border: 0px;
+	box-shadow: none;
+	padding: 8px 12px;
 }
 
 .timeliner-top-menu-widget .timeliner-form .btn{
 	min-width: 42px;
-	padding: 0px 10px;
+	padding: 0px 12px;
+	border-radius: 8px;
+	box-shadow: none;
+}
+
+.timeliner-top-menu-widget input[type="search"],
+.timeliner-top-menu-widget input[type="text"],
+.timeliner-top-menu-widget input[type="email"],
+.timeliner-top-menu-widget select{
+	border-radius: 8px;
+	border: 0px;
+	box-shadow: none;
+	padding: 8px 12px;
+	background: rgba(255, 255, 255, 0.95);
 }
 
 #navigation .nav.navbar-nav > li.open > a,
@@ -1002,6 +1020,7 @@ a.post-title:focus,
 	.timeliner-top-menu-widget{
 		float: none;
 		margin: 10px auto 0px;
+		margin-left: auto;
 		max-width: 100%;
 	}
 }
@@ -1032,6 +1051,40 @@ a.post-title:focus,
 
 .contact-social .list-inline > li a i {
 	margin-right: 5px;
+}
+
+.footer-meta {
+	padding: 20px 0px 8px;
+	color: #d5d5d5;
+}
+
+.footer-text p {
+	margin: 0px 0px 10px;
+}
+
+.footer-social {
+	text-align: right;
+}
+
+.footer-social > li {
+	padding: 0px 0px 0px 8px;
+}
+
+.footer-social > li a {
+	display: inline-block;
+	width: 32px;
+	height: 32px;
+	line-height: 32px;
+	text-align: center;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.08);
+}
+
+@media only screen and (max-width: 768px) {
+	.footer-social {
+		text-align: left;
+		margin-top: 8px;
+	}
 }
 
 /* 11. POST FORMAT ICONS */

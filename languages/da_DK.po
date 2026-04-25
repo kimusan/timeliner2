@@ -1015,3 +1015,144 @@ msgstr "Kort"
 msgid "Map preview"
 msgstr "Kortvisning"
 
+msgid "ActivityPub"
+msgstr "ActivityPub"
+
+msgid "ActivityPub URL"
+msgstr "ActivityPub-URL"
+
+msgid "Appears on the right side of the top menu bar."
+msgstr "Vises på højre side af topmenuen."
+
+msgid "Article"
+msgstr "Artikel"
+
+msgid "Bluesky"
+msgstr "Bluesky"
+
+msgid "Bluesky URL"
+msgstr "Bluesky-URL"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Contact Form Email"
+msgstr "E-mail til kontaktformular"
+
+msgid "Default Social Share Image"
+msgstr "Standardbillede til social deling"
+
+msgid "Disable Google Fonts Loading"
+msgstr "Deaktiver indlæsning af Google Fonts"
+
+msgid "Disable Modernizr Script"
+msgstr "Deaktiver Modernizr-script"
+
+msgid "Disable Preloader Animation"
+msgstr "Deaktiver preloader-animation"
+
+msgid "Enable Open Graph / X Card Meta"
+msgstr "Aktiver Open Graph / X Card-meta"
+
+msgid "Enabled"
+msgstr "Aktiveret"
+
+msgid "Facebook"
+msgstr "Facebook"
+
+msgid "Featured Image"
+msgstr "Fremhævet billede"
+
+msgid "Footer"
+msgstr "Footer"
+
+msgid "Footer Text"
+msgstr "Footer-tekst"
+
+msgid "Header Info"
+msgstr "Header-info"
+
+msgid "Inner Header"
+msgstr "Indre header"
+
+msgid "Invalid post."
+msgstr "Ugyldigt indlæg."
+
+msgid "Logo And Text"
+msgstr "Logo og tekst"
+
+msgid "Mailchimp API Key"
+msgstr "Mailchimp API-nøgle"
+
+msgid "Mailchimp List ID"
+msgstr "Mailchimp liste-ID"
+
+msgid "Main Image"
+msgstr "Hovedbillede"
+
+msgid "Mastodon"
+msgstr "Mastodon"
+
+msgid "Mastodon URL"
+msgstr "Mastodon-URL"
+
+msgid "Newsletter subscription is currently unavailable."
+msgstr "Nyhedsbrevstilmelding er ikke tilgængelig i øjeblikket."
+
+msgid "One-click demo importer is disabled because required importer files are missing."
+msgstr "One-click demoimport er deaktiveret, fordi nødvendige importfiler mangler."
+
+msgid "Only Logo"
+msgstr "Kun logo"
+
+msgid "Only Text"
+msgstr "Kun tekst"
+
+msgid "Open Graph Type"
+msgstr "Open Graph-type"
+
+msgid "Performance"
+msgstr "Ydeevne"
+
+msgid "SEO Description"
+msgstr "SEO-beskrivelse"
+
+msgid "SEO Keywords"
+msgstr "SEO-nøgleord"
+
+msgid "Security check failed. Please refresh and try again."
+msgstr "Sikkerhedstjek mislykkedes. Opdater siden og prøv igen."
+
+msgid "Show Contact Information Block"
+msgstr "Vis kontaktinformationsblok"
+
+msgid "Show Map Block"
+msgstr "Vis kortblok"
+
+msgid "Show Social Links Block"
+msgstr "Vis blok med sociale links"
+
+msgid "Show Social Links In Footer"
+msgstr "Vis sociale links i footer"
+
+msgid "Summary"
+msgstr "Resumé"
+
+msgid "Summary Large Image"
+msgstr "Resumé med stort billede"
+
+msgid "Top Menu Right"
+msgstr "Topmenu højre"
+
+msgid "Website"
+msgstr "Website"
+
+msgid "X"
+msgstr "X"
+
+msgid "X Card Type"
+msgstr "X-korttype"
+
+msgid "X URL"
+msgstr "X-URL"
+

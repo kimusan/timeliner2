@@ -25,12 +25,26 @@ function timeliner_default_options() {
 		'contact_address' => '',
 		'contact_location_label' => '',
 		'contact_map_embed_url' => '',
+		'contact_show_info' => '1',
+		'contact_show_social' => '1',
+		'contact_show_map' => '1',
 		'social_facebook' => '',
-		'social_twitter' => '',
+		'social_x' => '',
 		'social_linkedin' => '',
 		'social_instagram' => '',
 		'social_youtube' => '',
 		'social_github' => '',
+		'social_mastodon' => '',
+		'social_activitypub' => '',
+		'social_bluesky' => '',
+		'seo_enable_social_meta' => '1',
+		'seo_og_type' => 'website',
+		'seo_twitter_card' => 'summary_large_image',
+		'seo_social_image' => '',
+		'footer_show_social' => '0',
+		'performance_disable_google_fonts' => '0',
+		'performance_disable_modernizr' => '0',
+		'performance_disable_preloader' => '0',
 	);
 }
 
@@ -51,7 +65,14 @@ function timeliner_get_options() {
 		$saved = array();
 	}
 
-	return wp_parse_args( $saved, $defaults );
+	$options = wp_parse_args( $saved, $defaults );
+
+	// Backward compatibility for older saved option key.
+	if ( empty( $options['social_x'] ) && ! empty( $saved['social_twitter'] ) ) {
+		$options['social_x'] = esc_url_raw( $saved['social_twitter'] );
+	}
+
+	return $options;
 }
 
 function timeliner_sanitize_options( $input ) {
@@ -61,8 +82,23 @@ function timeliner_sanitize_options( $input ) {
 
 	$defaults = timeliner_default_options();
 	$output = timeliner_get_options();
+	$checkbox_keys = array(
+		'contact_show_info',
+		'contact_show_social',
+		'contact_show_map',
+		'seo_enable_social_meta',
+		'footer_show_social',
+		'performance_disable_google_fonts',
+		'performance_disable_modernizr',
+		'performance_disable_preloader',
+	);
 
 	foreach ( $defaults as $key => $default_value ) {
+		if ( in_array( $key, $checkbox_keys, true ) ) {
+			$output[ $key ] = isset( $input[ $key ] ) ? '1' : '0';
+			continue;
+		}
+
 		if ( ! array_key_exists( $key, $input ) ) {
 			continue;
 		}
@@ -74,6 +110,12 @@ function timeliner_sanitize_options( $input ) {
 				break;
 			case 'site_header_inner':
 				$output[ $key ] = in_array( $value, array( 'main', 'featured' ), true ) ? $value : 'main';
+				break;
+			case 'seo_og_type':
+				$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
+				break;
+			case 'seo_twitter_card':
+				$output[ $key ] = in_array( $value, array( 'summary', 'summary_large_image' ), true ) ? $value : 'summary_large_image';
 				break;
 			case 'header_bg_color':
 			case 'body_bg_color':
@@ -96,12 +138,16 @@ function timeliner_sanitize_options( $input ) {
 			case 'header_bg_image':
 			case 'body_bg_image':
 			case 'contact_map_embed_url':
+			case 'seo_social_image':
 			case 'social_facebook':
-			case 'social_twitter':
+			case 'social_x':
 			case 'social_linkedin':
 			case 'social_instagram':
 			case 'social_youtube':
 			case 'social_github':
+			case 'social_mastodon':
+			case 'social_activitypub':
+			case 'social_bluesky':
 				$output[ $key ] = esc_url_raw( $value );
 				break;
 			case 'title_font':
@@ -237,6 +283,34 @@ function timeliner_option_tabs() {
 					'label' => __( 'SEO Description', 'timeliner' ),
 					'type' => 'textarea',
 				),
+				array(
+					'id' => 'seo_enable_social_meta',
+					'label' => __( 'Enable Open Graph / X Card Meta', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'seo_og_type',
+					'label' => __( 'Open Graph Type', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'website' => __( 'Website', 'timeliner' ),
+						'article' => __( 'Article', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'seo_twitter_card',
+					'label' => __( 'X Card Type', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'summary_large_image' => __( 'Summary Large Image', 'timeliner' ),
+						'summary' => __( 'Summary', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'seo_social_image',
+					'label' => __( 'Default Social Share Image', 'timeliner' ),
+					'type' => 'media',
+				),
 			),
 		),
 		'integrations' => array(
@@ -289,6 +363,21 @@ function timeliner_option_tabs() {
 					'type' => 'url',
 					'description' => __( 'Paste a Google Maps embed URL to show a map on the contact page.', 'timeliner' ),
 				),
+				array(
+					'id' => 'contact_show_info',
+					'label' => __( 'Show Contact Information Block', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'contact_show_social',
+					'label' => __( 'Show Social Links Block', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'contact_show_map',
+					'label' => __( 'Show Map Block', 'timeliner' ),
+					'type' => 'checkbox',
+				),
 			),
 		),
 		'social' => array(
@@ -300,8 +389,8 @@ function timeliner_option_tabs() {
 					'type' => 'url',
 				),
 				array(
-					'id' => 'social_twitter',
-					'label' => __( 'Twitter/X URL', 'timeliner' ),
+					'id' => 'social_x',
+					'label' => __( 'X URL', 'timeliner' ),
 					'type' => 'url',
 				),
 				array(
@@ -323,6 +412,56 @@ function timeliner_option_tabs() {
 					'id' => 'social_github',
 					'label' => __( 'GitHub URL', 'timeliner' ),
 					'type' => 'url',
+				),
+				array(
+					'id' => 'social_mastodon',
+					'label' => __( 'Mastodon URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_activitypub',
+					'label' => __( 'ActivityPub URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_bluesky',
+					'label' => __( 'Bluesky URL', 'timeliner' ),
+					'type' => 'url',
+				),
+			),
+		),
+		'footer' => array(
+			'title' => __( 'Footer', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'footer_copyrights',
+					'label' => __( 'Footer Text', 'timeliner' ),
+					'type' => 'textarea',
+				),
+				array(
+					'id' => 'footer_show_social',
+					'label' => __( 'Show Social Links In Footer', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+			),
+		),
+		'performance' => array(
+			'title' => __( 'Performance', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'performance_disable_google_fonts',
+					'label' => __( 'Disable Google Fonts Loading', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_disable_modernizr',
+					'label' => __( 'Disable Modernizr Script', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_disable_preloader',
+					'label' => __( 'Disable Preloader Animation', 'timeliner' ),
+					'type' => 'checkbox',
 				),
 			),
 		),
@@ -394,6 +533,8 @@ function timeliner_render_option_field( $field ) {
 		echo '</div>';
 	} elseif ( 'color' === $type ) {
 		echo '<input type="text" class="timeliner-color-field" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default-color="' . esc_attr( timeliner_defaults( $id ) ) . '" />';
+	} elseif ( 'checkbox' === $type ) {
+		echo '<label><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $value, '1', false ) . ' /> ' . esc_html__( 'Enabled', 'timeliner' ) . '</label>';
 	} elseif ( 'textarea' === $type ) {
 		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
 	} else {

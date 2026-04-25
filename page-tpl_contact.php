@@ -10,39 +10,10 @@ $contact_email = timeliner_get_option( 'contact_email' );
 $contact_address = timeliner_get_option( 'contact_address' );
 $contact_location_label = timeliner_get_option( 'contact_location_label' );
 $contact_map_embed_url = timeliner_get_option( 'contact_map_embed_url' );
-
-$social_links = array(
-	array(
-		'url' => timeliner_get_option( 'social_facebook' ),
-		'icon' => 'fa-facebook',
-		'label' => __( 'Facebook', 'timeliner' ),
-	),
-	array(
-		'url' => timeliner_get_option( 'social_twitter' ),
-		'icon' => 'fa-twitter',
-		'label' => __( 'Twitter/X', 'timeliner' ),
-	),
-	array(
-		'url' => timeliner_get_option( 'social_linkedin' ),
-		'icon' => 'fa-linkedin',
-		'label' => __( 'LinkedIn', 'timeliner' ),
-	),
-	array(
-		'url' => timeliner_get_option( 'social_instagram' ),
-		'icon' => 'fa-instagram',
-		'label' => __( 'Instagram', 'timeliner' ),
-	),
-	array(
-		'url' => timeliner_get_option( 'social_youtube' ),
-		'icon' => 'fa-youtube',
-		'label' => __( 'YouTube', 'timeliner' ),
-	),
-	array(
-		'url' => timeliner_get_option( 'social_github' ),
-		'icon' => 'fa-github',
-		'label' => __( 'GitHub', 'timeliner' ),
-	),
-);
+$show_contact_info = '1' === timeliner_get_option( 'contact_show_info' );
+$show_social_block = '1' === timeliner_get_option( 'contact_show_social' );
+$show_map_block = '1' === timeliner_get_option( 'contact_show_map' );
+$social_links = timeliner_get_social_links();
 ?>
 
 <section class="main-listing">
@@ -86,7 +57,7 @@ $social_links = array(
 									<?php the_content(); ?>
 								</div>
 
-								<?php if ( ! empty( $contact_phone ) || ! empty( $contact_email ) || ! empty( $contact_address ) || ! empty( $contact_location_label ) ) : ?>
+								<?php if ( $show_contact_info && ( ! empty( $contact_phone ) || ! empty( $contact_email ) || ! empty( $contact_address ) || ! empty( $contact_location_label ) ) ) : ?>
 									<div class="contact-meta white-block">
 										<h5><?php _e( 'Contact information', 'timeliner' ); ?></h5>
 										<ul class="list-unstyled">
@@ -115,7 +86,7 @@ $social_links = array(
 									}
 								}
 								?>
-								<?php if ( $has_social_links ) : ?>
+								<?php if ( $show_social_block && $has_social_links ) : ?>
 									<div class="contact-social white-block">
 										<h5><?php _e( 'Follow us', 'timeliner' ); ?></h5>
 										<ul class="list-inline">
@@ -132,7 +103,7 @@ $social_links = array(
 									</div>
 								<?php endif; ?>
 
-								<?php if ( ! empty( $contact_map_embed_url ) ) : ?>
+								<?php if ( $show_map_block && ! empty( $contact_map_embed_url ) ) : ?>
 									<div class="contact-map white-block">
 										<h5><?php _e( 'Map', 'timeliner' ); ?></h5>
 										<div class="embed-responsive embed-responsive-16by9">

@@ -903,3 +903,115 @@ msgstr "Tekst:"
 #: C:\wamp\www\timeliner\wp-content\themes\timeliner/media/media-video.php:11
 msgid "Your browser does not support the video tag."
 msgstr "Din browser understøtter ikke video-tagget."
+
+msgid "Branding"
+msgstr "Branding"
+
+msgid "Typography"
+msgstr "Typografi"
+
+msgid "Integrations"
+msgstr "Integrationer"
+
+msgid "Social"
+msgstr "Sociale medier"
+
+msgid "Site Logo"
+msgstr "Site-logo"
+
+msgid "Used for the main site logo."
+msgstr "Bruges til websitets hovedlogo."
+
+msgid "Favicon"
+msgstr "Favicon"
+
+msgid "Upload or select a site icon image."
+msgstr "Upload eller vælg et webstedsikon."
+
+msgid "Select or Upload Image"
+msgstr "Vælg eller upload billede"
+
+msgid "Use This Image"
+msgstr "Brug dette billede"
+
+msgid "Select Image"
+msgstr "Vælg billede"
+
+msgid "Remove"
+msgstr "Fjern"
+
+msgid "Contact Phone"
+msgstr "Kontakttelefon"
+
+msgid "Public Contact Email"
+msgstr "Offentlig kontakt-e-mail"
+
+msgid "Contact Address"
+msgstr "Kontaktadresse"
+
+msgid "Location Label"
+msgstr "Lokationslabel"
+
+msgid "For example: Copenhagen, Denmark"
+msgstr "For eksempel: København, Danmark"
+
+msgid "Map Embed URL"
+msgstr "Kort-embed-URL"
+
+msgid "Paste a Google Maps embed URL to show a map on the contact page."
+msgstr "Indsæt en Google Maps-embed-URL for at vise et kort på kontaktsiden."
+
+msgid "Facebook URL"
+msgstr "Facebook-URL"
+
+msgid "Twitter/X URL"
+msgstr "Twitter/X-URL"
+
+msgid "LinkedIn URL"
+msgstr "LinkedIn-URL"
+
+msgid "Instagram URL"
+msgstr "Instagram-URL"
+
+msgid "YouTube URL"
+msgstr "YouTube-URL"
+
+msgid "GitHub URL"
+msgstr "GitHub-URL"
+
+msgid "Twitter/X"
+msgstr "Twitter/X"
+
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Contact information"
+msgstr "Kontaktoplysninger"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Location"
+msgstr "Lokation"
+
+msgid "Follow us"
+msgstr "Følg os"
+
+msgid "Map"
+msgstr "Kort"
+
+msgid "Map preview"
+msgstr "Kortvisning"
+

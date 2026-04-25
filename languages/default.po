@@ -9,6 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Language: en_US\n"
 "X-Poedit-KeywordsList: __;_e;esc_attr__;esc_attr_e\n"
 "X-Poedit-Basepath: .\n"
 "X-Poedit-Language: en_US\n"
@@ -903,3 +904,115 @@ msgstr ""
 #: C:\wamp\www\timeliner\wp-content\themes\timeliner/media/media-video.php:11
 msgid "Your browser does not support the video tag."
 msgstr ""
+
+msgid "Branding"
+msgstr ""
+
+msgid "Typography"
+msgstr ""
+
+msgid "Integrations"
+msgstr ""
+
+msgid "Social"
+msgstr ""
+
+msgid "Site Logo"
+msgstr ""
+
+msgid "Used for the main site logo."
+msgstr ""
+
+msgid "Favicon"
+msgstr ""
+
+msgid "Upload or select a site icon image."
+msgstr ""
+
+msgid "Select or Upload Image"
+msgstr ""
+
+msgid "Use This Image"
+msgstr ""
+
+msgid "Select Image"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Contact Phone"
+msgstr ""
+
+msgid "Public Contact Email"
+msgstr ""
+
+msgid "Contact Address"
+msgstr ""
+
+msgid "Location Label"
+msgstr ""
+
+msgid "For example: Copenhagen, Denmark"
+msgstr ""
+
+msgid "Map Embed URL"
+msgstr ""
+
+msgid "Paste a Google Maps embed URL to show a map on the contact page."
+msgstr ""
+
+msgid "Facebook URL"
+msgstr ""
+
+msgid "Twitter/X URL"
+msgstr ""
+
+msgid "LinkedIn URL"
+msgstr ""
+
+msgid "Instagram URL"
+msgstr ""
+
+msgid "YouTube URL"
+msgstr ""
+
+msgid "GitHub URL"
+msgstr ""
+
+msgid "Twitter/X"
+msgstr ""
+
+msgid "LinkedIn"
+msgstr ""
+
+msgid "Instagram"
+msgstr ""
+
+msgid "YouTube"
+msgstr ""
+
+msgid "GitHub"
+msgstr ""
+
+msgid "Contact information"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "Location"
+msgstr ""
+
+msgid "Follow us"
+msgstr ""
+
+msgid "Map"
+msgstr ""
+
+msgid "Map preview"
+msgstr ""
+

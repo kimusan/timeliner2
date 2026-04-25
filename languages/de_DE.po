@@ -903,3 +903,115 @@ msgstr "Text:"
 #: C:\wamp\www\timeliner\wp-content\themes\timeliner/media/media-video.php:11
 msgid "Your browser does not support the video tag."
 msgstr "Ihr Browser unterstützt das Video-Tag nicht."
+
+msgid "Branding"
+msgstr "Branding"
+
+msgid "Typography"
+msgstr "Typografie"
+
+msgid "Integrations"
+msgstr "Integrationen"
+
+msgid "Social"
+msgstr "Soziale Medien"
+
+msgid "Site Logo"
+msgstr "Seitenlogo"
+
+msgid "Used for the main site logo."
+msgstr "Wird für das Hauptlogo der Website verwendet."
+
+msgid "Favicon"
+msgstr "Favicon"
+
+msgid "Upload or select a site icon image."
+msgstr "Ein Website-Icon hochladen oder auswählen."
+
+msgid "Select or Upload Image"
+msgstr "Bild auswählen oder hochladen"
+
+msgid "Use This Image"
+msgstr "Dieses Bild verwenden"
+
+msgid "Select Image"
+msgstr "Bild auswählen"
+
+msgid "Remove"
+msgstr "Entfernen"
+
+msgid "Contact Phone"
+msgstr "Kontakttelefon"
+
+msgid "Public Contact Email"
+msgstr "Öffentliche Kontakt-E-Mail"
+
+msgid "Contact Address"
+msgstr "Kontaktadresse"
+
+msgid "Location Label"
+msgstr "Standortbezeichnung"
+
+msgid "For example: Copenhagen, Denmark"
+msgstr "Zum Beispiel: Kopenhagen, Dänemark"
+
+msgid "Map Embed URL"
+msgstr "Karten-Embed-URL"
+
+msgid "Paste a Google Maps embed URL to show a map on the contact page."
+msgstr "Fügen Sie eine Google-Maps-Embed-URL ein, um eine Karte auf der Kontaktseite anzuzeigen."
+
+msgid "Facebook URL"
+msgstr "Facebook-URL"
+
+msgid "Twitter/X URL"
+msgstr "Twitter/X-URL"
+
+msgid "LinkedIn URL"
+msgstr "LinkedIn-URL"
+
+msgid "Instagram URL"
+msgstr "Instagram-URL"
+
+msgid "YouTube URL"
+msgstr "YouTube-URL"
+
+msgid "GitHub URL"
+msgstr "GitHub-URL"
+
+msgid "Twitter/X"
+msgstr "Twitter/X"
+
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Contact information"
+msgstr "Kontaktinformationen"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Address"
+msgstr "Adresse"
+
+msgid "Location"
+msgstr "Standort"
+
+msgid "Follow us"
+msgstr "Folgen Sie uns"
+
+msgid "Map"
+msgstr "Karte"
+
+msgid "Map preview"
+msgstr "Kartenvorschau"
+

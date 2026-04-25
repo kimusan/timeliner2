@@ -20,6 +20,17 @@ function timeliner_default_options() {
 		'main_color' => '#E74C3C',
 		'maincolor_btn_font_clr' => '#FFFFFF',
 		'contact_form_email' => '',
+		'contact_phone' => '',
+		'contact_email' => '',
+		'contact_address' => '',
+		'contact_location_label' => '',
+		'contact_map_embed_url' => '',
+		'social_facebook' => '',
+		'social_twitter' => '',
+		'social_linkedin' => '',
+		'social_instagram' => '',
+		'social_youtube' => '',
+		'social_github' => '',
 	);
 }
 
@@ -72,16 +83,25 @@ function timeliner_sanitize_options( $input ) {
 				$output[ $key ] = $sanitized_color ? $sanitized_color : $default_value;
 				break;
 			case 'contact_form_email':
+			case 'contact_email':
 				$output[ $key ] = sanitize_email( $value );
 				break;
 			case 'seo_description':
 			case 'footer_copyrights':
+			case 'contact_address':
 				$output[ $key ] = sanitize_textarea_field( $value );
 				break;
 			case 'site_logo':
 			case 'site_favicon':
 			case 'header_bg_image':
 			case 'body_bg_image':
+			case 'contact_map_embed_url':
+			case 'social_facebook':
+			case 'social_twitter':
+			case 'social_linkedin':
+			case 'social_instagram':
+			case 'social_youtube':
+			case 'social_github':
 				$output[ $key ] = esc_url_raw( $value );
 				break;
 			case 'title_font':
@@ -241,6 +261,68 @@ function timeliner_option_tabs() {
 					'id' => 'contact_form_email',
 					'label' => __( 'Contact Form Email', 'timeliner' ),
 					'type' => 'email',
+				),
+				array(
+					'id' => 'contact_phone',
+					'label' => __( 'Contact Phone', 'timeliner' ),
+					'type' => 'text',
+				),
+				array(
+					'id' => 'contact_email',
+					'label' => __( 'Public Contact Email', 'timeliner' ),
+					'type' => 'email',
+				),
+				array(
+					'id' => 'contact_address',
+					'label' => __( 'Contact Address', 'timeliner' ),
+					'type' => 'textarea',
+				),
+				array(
+					'id' => 'contact_location_label',
+					'label' => __( 'Location Label', 'timeliner' ),
+					'type' => 'text',
+					'description' => __( 'For example: Copenhagen, Denmark', 'timeliner' ),
+				),
+				array(
+					'id' => 'contact_map_embed_url',
+					'label' => __( 'Map Embed URL', 'timeliner' ),
+					'type' => 'url',
+					'description' => __( 'Paste a Google Maps embed URL to show a map on the contact page.', 'timeliner' ),
+				),
+			),
+		),
+		'social' => array(
+			'title' => __( 'Social', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'social_facebook',
+					'label' => __( 'Facebook URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_twitter',
+					'label' => __( 'Twitter/X URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_linkedin',
+					'label' => __( 'LinkedIn URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_instagram',
+					'label' => __( 'Instagram URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_youtube',
+					'label' => __( 'YouTube URL', 'timeliner' ),
+					'type' => 'url',
+				),
+				array(
+					'id' => 'social_github',
+					'label' => __( 'GitHub URL', 'timeliner' ),
+					'type' => 'url',
 				),
 			),
 		),

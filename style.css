@@ -1014,6 +1014,25 @@ a.post-title:focus,
 }
 /* END NAVIGAION */
 
+.contact-meta,
+.contact-social,
+.contact-map {
+	margin-top: 20px;
+	padding: 20px;
+}
+
+.contact-social .list-inline {
+	margin-left: 0;
+}
+
+.contact-social .list-inline > li {
+	margin: 0 12px 8px 0;
+	padding-left: 0;
+}
+
+.contact-social .list-inline > li a i {
+	margin-right: 5px;
+}
 
 /* 11. POST FORMAT ICONS */
 .fake-thumb-wrap{

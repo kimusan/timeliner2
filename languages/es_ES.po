@@ -903,3 +903,115 @@ msgstr "Texto:"
 #: C:\wamp\www\timeliner\wp-content\themes\timeliner/media/media-video.php:11
 msgid "Your browser does not support the video tag."
 msgstr "Tu navegador no admite la etiqueta de video."
+
+msgid "Branding"
+msgstr "Marca"
+
+msgid "Typography"
+msgstr "Tipografía"
+
+msgid "Integrations"
+msgstr "Integraciones"
+
+msgid "Social"
+msgstr "Redes sociales"
+
+msgid "Site Logo"
+msgstr "Logotipo del sitio"
+
+msgid "Used for the main site logo."
+msgstr "Se usa para el logotipo principal del sitio."
+
+msgid "Favicon"
+msgstr "Favicon"
+
+msgid "Upload or select a site icon image."
+msgstr "Sube o selecciona una imagen de icono del sitio."
+
+msgid "Select or Upload Image"
+msgstr "Seleccionar o subir imagen"
+
+msgid "Use This Image"
+msgstr "Usar esta imagen"
+
+msgid "Select Image"
+msgstr "Seleccionar imagen"
+
+msgid "Remove"
+msgstr "Eliminar"
+
+msgid "Contact Phone"
+msgstr "Teléfono de contacto"
+
+msgid "Public Contact Email"
+msgstr "Correo de contacto público"
+
+msgid "Contact Address"
+msgstr "Dirección de contacto"
+
+msgid "Location Label"
+msgstr "Etiqueta de ubicación"
+
+msgid "For example: Copenhagen, Denmark"
+msgstr "Por ejemplo: Copenhague, Dinamarca"
+
+msgid "Map Embed URL"
+msgstr "URL de inserción del mapa"
+
+msgid "Paste a Google Maps embed URL to show a map on the contact page."
+msgstr "Pega una URL de inserción de Google Maps para mostrar un mapa en la página de contacto."
+
+msgid "Facebook URL"
+msgstr "URL de Facebook"
+
+msgid "Twitter/X URL"
+msgstr "URL de Twitter/X"
+
+msgid "LinkedIn URL"
+msgstr "URL de LinkedIn"
+
+msgid "Instagram URL"
+msgstr "URL de Instagram"
+
+msgid "YouTube URL"
+msgstr "URL de YouTube"
+
+msgid "GitHub URL"
+msgstr "URL de GitHub"
+
+msgid "Twitter/X"
+msgstr "Twitter/X"
+
+msgid "LinkedIn"
+msgstr "LinkedIn"
+
+msgid "Instagram"
+msgstr "Instagram"
+
+msgid "YouTube"
+msgstr "YouTube"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "Contact information"
+msgstr "Información de contacto"
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Address"
+msgstr "Dirección"
+
+msgid "Location"
+msgstr "Ubicación"
+
+msgid "Follow us"
+msgstr "Síguenos"
+
+msgid "Map"
+msgstr "Mapa"
+
+msgid "Map preview"
+msgstr "Vista previa del mapa"
+

@@ -1156,3 +1156,15 @@ msgstr "X-korttype"
 msgid "X URL"
 msgstr "X-URL"
 
+msgid "Disable Gallery Popup Assets"
+msgstr "Deaktiver assets til galleri-popup"
+
+msgid "Disable Slider Assets"
+msgstr "Deaktiver slider-assets"
+
+msgid "Enable Conditional Asset Loading"
+msgstr "Aktiver betinget asset-indlæsning"
+
+msgid "Preload Key Header Images"
+msgstr "Forindlæs vigtige header-billeder"
+

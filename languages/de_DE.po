@@ -1156,3 +1156,15 @@ msgstr "X-Card-Typ"
 msgid "X URL"
 msgstr "X-URL"
 
+msgid "Disable Gallery Popup Assets"
+msgstr "Assets für Galerie-Popup deaktivieren"
+
+msgid "Disable Slider Assets"
+msgstr "Slider-Assets deaktivieren"
+
+msgid "Enable Conditional Asset Loading"
+msgstr "Bedingtes Laden von Assets aktivieren"
+
+msgid "Preload Key Header Images"
+msgstr "Wichtige Header-Bilder vorladen"
+

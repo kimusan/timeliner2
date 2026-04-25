@@ -1156,3 +1156,15 @@ msgstr "Tipo de tarjeta X"
 msgid "X URL"
 msgstr "URL de X"
 
+msgid "Disable Gallery Popup Assets"
+msgstr "Desactivar recursos de popup de galería"
+
+msgid "Disable Slider Assets"
+msgstr "Desactivar recursos de slider"
+
+msgid "Enable Conditional Asset Loading"
+msgstr "Activar carga condicional de recursos"
+
+msgid "Preload Key Header Images"
+msgstr "Precargar imágenes clave de cabecera"
+

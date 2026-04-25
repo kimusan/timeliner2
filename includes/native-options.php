@@ -45,6 +45,10 @@ function timeliner_default_options() {
 		'performance_disable_google_fonts' => '0',
 		'performance_disable_modernizr' => '0',
 		'performance_disable_preloader' => '0',
+		'performance_optimize_asset_loading' => '1',
+		'performance_disable_gallery_assets' => '0',
+		'performance_disable_slider_assets' => '0',
+		'performance_preload_key_images' => '0',
 	);
 }
 
@@ -91,6 +95,10 @@ function timeliner_sanitize_options( $input ) {
 		'performance_disable_google_fonts',
 		'performance_disable_modernizr',
 		'performance_disable_preloader',
+		'performance_optimize_asset_loading',
+		'performance_disable_gallery_assets',
+		'performance_disable_slider_assets',
+		'performance_preload_key_images',
 	);
 
 	foreach ( $defaults as $key => $default_value ) {
@@ -461,6 +469,26 @@ function timeliner_option_tabs() {
 				array(
 					'id' => 'performance_disable_preloader',
 					'label' => __( 'Disable Preloader Animation', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_optimize_asset_loading',
+					'label' => __( 'Enable Conditional Asset Loading', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_disable_gallery_assets',
+					'label' => __( 'Disable Gallery Popup Assets', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_disable_slider_assets',
+					'label' => __( 'Disable Slider Assets', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_preload_key_images',
+					'label' => __( 'Preload Key Header Images', 'timeliner' ),
 					'type' => 'checkbox',
 				),
 			),

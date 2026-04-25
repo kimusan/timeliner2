@@ -62,14 +62,16 @@ jQuery(document).ready(function($){
 	});	
 	
 	/* RESPONSIVE SLIDES FOR THE GALLERY POST TYPE */
-	$('.gallery-slider').responsiveSlides({
-		speed: 800,
-		auto: false,
-		pager: false,
-		nav: true,
-		prevText: '<i class="fa fa-chevron-left"></i>',
-		nextText: '<i class="fa fa-chevron-right"></i>',
-	});
+	if( $.isFunction( $.fn.responsiveSlides ) ){
+		$('.gallery-slider').responsiveSlides({
+			speed: 800,
+			auto: false,
+			pager: false,
+			nav: true,
+			prevText: '<i class="fa fa-chevron-left"></i>',
+			nextText: '<i class="fa fa-chevron-right"></i>',
+		});
+	}
 	
 	/* NAVIGATION */
 	function handle_navigation(){
@@ -144,14 +146,16 @@ jQuery(document).ready(function($){
 	
 	//GALERY SLIDER
 	function start_post_slider(){
-		$('.post-slider').responsiveSlides({
-			speed: 800,
-			auto: false,
-			pager: false,
-			nav: true,
-			prevText: '<i class="fa fa-chevron-left"></i>',
-			nextText: '<i class="fa fa-chevron-right"></i>',
-		});	
+		if( $.isFunction( $.fn.responsiveSlides ) ){
+			$('.post-slider').responsiveSlides({
+				speed: 800,
+				auto: false,
+				pager: false,
+				nav: true,
+				prevText: '<i class="fa fa-chevron-left"></i>',
+				nextText: '<i class="fa fa-chevron-right"></i>',
+			});
+		}
 	}
 
 	start_post_slider();
@@ -243,14 +247,16 @@ jQuery(document).ready(function($){
 	});
 	
 	/* MAGNIFIC POPUP FOR THE GALLERY */
-	$('.gallery').each(function(){
-		var $this = $(this);
-		$this.magnificPopup({
-			type:'image',
-			delegate: 'a',
-			gallery:{enabled:true},
+	if( $.isFunction( $.fn.magnificPopup ) ){
+		$('.gallery').each(function(){
+			var $this = $(this);
+			$this.magnificPopup({
+				type:'image',
+				delegate: 'a',
+				gallery:{enabled:true},
+			});
 		});
-	});
+	}
 
 	/* SET CONTAINERS HEIGHT */
 	function calc_height(){

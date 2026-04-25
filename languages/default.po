@@ -1157,3 +1157,15 @@ msgstr ""
 msgid "X URL"
 msgstr ""
 
+msgid "Disable Gallery Popup Assets"
+msgstr ""
+
+msgid "Disable Slider Assets"
+msgstr ""
+
+msgid "Enable Conditional Asset Loading"
+msgstr ""
+
+msgid "Preload Key Header Images"
+msgstr ""
+

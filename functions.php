@@ -185,6 +185,70 @@ function timeliner_option_enabled( $option_key ) {
 	return '1' === timeliner_get_option( $option_key );
 }
 
+function timeliner_current_view_uses_gallery_features() {
+	if ( ! is_singular() ) {
+		return true;
+	}
+
+	$post = get_post();
+	if ( ! ( $post instanceof WP_Post ) ) {
+		return false;
+	}
+
+	if ( has_shortcode( $post->post_content, 'gallery' ) ) {
+		return true;
+	}
+
+	if ( function_exists( 'has_block' ) && has_block( 'core/gallery', $post ) ) {
+		return true;
+	}
+
+	$post_format = get_post_format( $post );
+	return in_array( $post_format, array( 'gallery', 'image' ), true );
+}
+
+function timeliner_current_view_uses_slider_features() {
+	if ( ! is_singular() ) {
+		return true;
+	}
+
+	return timeliner_current_view_uses_gallery_features();
+}
+
+function timeliner_preload_key_images() {
+	if ( ! timeliner_option_enabled( 'performance_preload_key_images' ) ) {
+		return;
+	}
+
+	$urls = array();
+	$site_logo = timeliner_get_option( 'site_logo' );
+	$header_bg = timeliner_get_option( 'header_bg_image' );
+	$body_bg = timeliner_get_option( 'body_bg_image' );
+
+	if ( ! empty( $site_logo ) ) {
+		$urls[] = $site_logo;
+	}
+	if ( ! empty( $header_bg ) ) {
+		$urls[] = $header_bg;
+	}
+	if ( ! empty( $body_bg ) ) {
+		$urls[] = $body_bg;
+	}
+
+	if ( 'featured' === timeliner_get_option( 'site_header_inner' ) && is_singular() && has_post_thumbnail() ) {
+		$featured_url = get_the_post_thumbnail_url( get_the_ID(), 'full' );
+		if ( ! empty( $featured_url ) ) {
+			$urls[] = $featured_url;
+		}
+	}
+
+	$urls = array_unique( array_filter( $urls ) );
+	foreach ( $urls as $url ) {
+		echo '<link rel="preload" as="image" href="' . esc_url( $url ) . '" />' . "\n";
+	}
+}
+add_action( 'wp_head', 'timeliner_preload_key_images', 6 );
+
 function timeliner_get_social_links() {
 	return array(
 		array(
@@ -341,6 +405,15 @@ add_action( 'wp_mail_failed', 'timeliner_log_mail_failure' );
 
 /* setup neccessary styles and scripts */
 function timeliner_scripts_styles(){
+	$optimize_assets = timeliner_option_enabled( 'performance_optimize_asset_loading' );
+	$load_gallery_assets = ! timeliner_option_enabled( 'performance_disable_gallery_assets' );
+	$load_slider_assets = ! timeliner_option_enabled( 'performance_disable_slider_assets' );
+
+	if ( $optimize_assets ) {
+		$load_gallery_assets = $load_gallery_assets && timeliner_current_view_uses_gallery_features();
+		$load_slider_assets = $load_slider_assets && timeliner_current_view_uses_slider_features();
+	}
+
 	wp_enqueue_style(
 		'timeliner-bootstrap',
 		get_template_directory_uri() . '/css/bootstrap.min.css',
@@ -353,12 +426,14 @@ function timeliner_scripts_styles(){
 		array(),
 		timeliner_asset_version( 'css/font-awesome.min.css' )
 	);
-	wp_enqueue_style(
-		'timeliner-magnific-css',
-		get_template_directory_uri() . '/css/magnific-popup.css',
-		array(),
-		timeliner_asset_version( 'css/magnific-popup.css' )
-	);
+	if ( $load_gallery_assets ) {
+		wp_enqueue_style(
+			'timeliner-magnific-css',
+			get_template_directory_uri() . '/css/magnific-popup.css',
+			array(),
+			timeliner_asset_version( 'css/magnific-popup.css' )
+		);
+	}
 
 	if ( ! timeliner_option_enabled( 'performance_disable_google_fonts' ) ) {
 		/*load selecte fonts*/
@@ -387,13 +462,15 @@ function timeliner_scripts_styles(){
 		true
 	);
 	/* responsiveslides */
-	wp_enqueue_script(
-		'timeliner-responsiveslides',
-		get_template_directory_uri() . '/js/responsiveslides.min.js',
-		array( 'jquery' ),
-		timeliner_asset_version( 'js/responsiveslides.min.js' ),
-		true
-	);
+	if ( $load_slider_assets ) {
+		wp_enqueue_script(
+			'timeliner-responsiveslides',
+			get_template_directory_uri() . '/js/responsiveslides.min.js',
+			array( 'jquery' ),
+			timeliner_asset_version( 'js/responsiveslides.min.js' ),
+			true
+		);
+	}
 	if ( ! timeliner_option_enabled( 'performance_disable_modernizr' ) ) {
 		wp_enqueue_script(
 			'timeliner-modernizr',
@@ -405,17 +482,27 @@ function timeliner_scripts_styles(){
 	}
 
 	/* custom */
-	wp_enqueue_script(
-		'timeliner-magnific',
-		get_template_directory_uri() . '/js/jquery.magnific-popup.min.js',
-		array( 'jquery' ),
-		timeliner_asset_version( 'js/jquery.magnific-popup.min.js' ),
-		true
-	);
+	if ( $load_gallery_assets ) {
+		wp_enqueue_script(
+			'timeliner-magnific',
+			get_template_directory_uri() . '/js/jquery.magnific-popup.min.js',
+			array( 'jquery' ),
+			timeliner_asset_version( 'js/jquery.magnific-popup.min.js' ),
+			true
+		);
+	}
+
+	$custom_deps = array( 'jquery', 'timeliner-bootstrap' );
+	if ( wp_script_is( 'timeliner-responsiveslides', 'registered' ) ) {
+		$custom_deps[] = 'timeliner-responsiveslides';
+	}
+	if ( wp_script_is( 'timeliner-magnific', 'registered' ) ) {
+		$custom_deps[] = 'timeliner-magnific';
+	}
 	wp_enqueue_script(
 		'timeliner-custom',
 		get_template_directory_uri() . '/js/custom.js',
-		array( 'jquery', 'timeliner-bootstrap', 'timeliner-responsiveslides', 'timeliner-magnific' ),
+		$custom_deps,
 		timeliner_asset_version( 'js/custom.js' ),
 		true
 	);
@@ -435,7 +522,7 @@ function timeliner_add_main_style(){
 	wp_enqueue_style(
 		'timeliner-style',
 		get_stylesheet_uri(),
-		array( 'timeliner-bootstrap', 'timeliner-awesome', 'timeliner-magnific-css' ),
+		array( 'timeliner-bootstrap', 'timeliner-awesome' ),
 		timeliner_asset_version( 'style.css' )
 	);
 	ob_start();

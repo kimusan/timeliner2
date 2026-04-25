@@ -185,6 +185,10 @@ function timeliner_option_enabled( $option_key ) {
 	return '1' === timeliner_get_option( $option_key );
 }
 
+function timeliner_privacy_mode_enabled() {
+	return timeliner_option_enabled( 'performance_privacy_mode' );
+}
+
 function timeliner_current_view_uses_gallery_features() {
 	if ( ! is_singular() ) {
 		return true;
@@ -435,7 +439,7 @@ function timeliner_scripts_styles(){
 		);
 	}
 
-	if ( ! timeliner_option_enabled( 'performance_disable_google_fonts' ) ) {
+	if ( ! timeliner_option_enabled( 'performance_disable_google_fonts' ) && ! timeliner_privacy_mode_enabled() ) {
 		/*load selecte fonts*/
 		$title_font_url = timeliner_google_font_url( timeliner_get_option( 'title_font' ) );
 		if ( ! empty( $title_font_url ) ) {

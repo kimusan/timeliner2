@@ -84,6 +84,7 @@ You can now manage:
 - Contact page block toggles (contact info, social links, map)
 - Footer text and optional footer social links
 - Performance toggles (disable Google Fonts, Modernizr, preloader)
+- Privacy mode profile (blocks third-party requests such as Google Fonts, legacy CDN shims, and map embeds)
 - SEO social metadata defaults (Open Graph + X card + fallback image)
 
 ## Contact Page Enhancements

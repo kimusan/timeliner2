@@ -45,6 +45,7 @@ function timeliner_default_options() {
 		'performance_disable_google_fonts' => '0',
 		'performance_disable_modernizr' => '0',
 		'performance_disable_preloader' => '0',
+		'performance_privacy_mode' => '0',
 		'performance_optimize_asset_loading' => '1',
 		'performance_disable_gallery_assets' => '0',
 		'performance_disable_slider_assets' => '0',
@@ -95,6 +96,7 @@ function timeliner_sanitize_options( $input ) {
 		'performance_disable_google_fonts',
 		'performance_disable_modernizr',
 		'performance_disable_preloader',
+		'performance_privacy_mode',
 		'performance_optimize_asset_loading',
 		'performance_disable_gallery_assets',
 		'performance_disable_slider_assets',
@@ -470,6 +472,12 @@ function timeliner_option_tabs() {
 					'id' => 'performance_disable_preloader',
 					'label' => __( 'Disable Preloader Animation', 'timeliner' ),
 					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_privacy_mode',
+					'label' => __( 'Enable Privacy Mode (Block External Resources)', 'timeliner' ),
+					'type' => 'checkbox',
+					'description' => __( 'Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds.', 'timeliner' ),
 				),
 				array(
 					'id' => 'performance_optimize_asset_loading',

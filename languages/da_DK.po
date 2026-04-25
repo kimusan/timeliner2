@@ -1168,3 +1168,9 @@ msgstr "Aktiver betinget asset-indlæsning"
 msgid "Preload Key Header Images"
 msgstr "Forindlæs vigtige header-billeder"
 
+msgid "Enable Privacy Mode (Block External Resources)"
+msgstr "Aktiver privatlivstilstand (bloker eksterne ressourcer)"
+
+msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
+msgstr "Deaktiverer tredjepartsressourcer som Google Fonts, ældre CDN-shims og kort-embeds på kontaktsiden."
+

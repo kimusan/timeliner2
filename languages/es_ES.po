@@ -1168,3 +1168,9 @@ msgstr "Activar carga condicional de recursos"
 msgid "Preload Key Header Images"
 msgstr "Precargar imágenes clave de cabecera"
 
+msgid "Enable Privacy Mode (Block External Resources)"
+msgstr "Activar modo de privacidad (bloquear recursos externos)"
+
+msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
+msgstr "Desactiva recursos de terceros como Google Fonts, shims CDN heredados e incrustaciones de mapas en la página de contacto."
+

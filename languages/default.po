@@ -1169,3 +1169,9 @@ msgstr ""
 msgid "Preload Key Header Images"
 msgstr ""
 
+msgid "Enable Privacy Mode (Block External Resources)"
+msgstr ""
+
+msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
+msgstr ""
+

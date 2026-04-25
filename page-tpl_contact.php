@@ -12,7 +12,7 @@ $contact_location_label = timeliner_get_option( 'contact_location_label' );
 $contact_map_embed_url = timeliner_get_option( 'contact_map_embed_url' );
 $show_contact_info = '1' === timeliner_get_option( 'contact_show_info' );
 $show_social_block = '1' === timeliner_get_option( 'contact_show_social' );
-$show_map_block = '1' === timeliner_get_option( 'contact_show_map' );
+$show_map_block = '1' === timeliner_get_option( 'contact_show_map' ) && ! timeliner_privacy_mode_enabled();
 $social_links = timeliner_get_social_links();
 ?>
 

@@ -1168,3 +1168,9 @@ msgstr "Bedingtes Laden von Assets aktivieren"
 msgid "Preload Key Header Images"
 msgstr "Wichtige Header-Bilder vorladen"
 
+msgid "Enable Privacy Mode (Block External Resources)"
+msgstr "Datenschutzmodus aktivieren (externe Ressourcen blockieren)"
+
+msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
+msgstr "Deaktiviert Drittanbieter-Ressourcen wie Google Fonts, Legacy-CDN-Shims und Karten-Embeds auf der Kontaktseite."
+

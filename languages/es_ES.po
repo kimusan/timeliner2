@@ -1,0 +1,905 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Timeliner\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2014-10-14 07:03+0100\n"
+"PO-Revision-Date: 2026-04-25 19:51\n"
+"Last-Translator: Kim Schulz <kim@schulz.dk>\n"
+"Language-Team: Kim Schulz <kim@schulz.dk>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n""Language: es_ES\n"
+
+"X-Poedit-KeywordsList: __;_e;esc_attr__;esc_attr_e\n"
+"X-Poedit-Basepath: .\n"
+"X-Poedit-Language: es_ES\n"
+"X-Poedit-SearchPath-0: C:\\wamp\\www\\timeliner\\wp-content\\themes\\timeliner\n"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:19
+msgid "No Comments"
+msgstr "Sin comentarios"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:19
+msgid "1 Comment"
+msgstr "1 comentario"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:19
+msgid "% Comments"
+msgstr "% comentarios"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:51
+msgid "Comment page: "
+msgstr "Página de comentarios: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:65
+msgid "Leave Comment"
+msgstr "Dejar comentario"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:73
+msgid "Send Comment"
+msgstr "Enviar comentario"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:77
+msgid "Name"
+msgstr "Nombre"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:80
+msgid "Email"
+msgstr "Correo electrónico"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:84
+msgid "Comment"
+msgstr "Comentario"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:86
+msgid "or cancel reply"
+msgstr "o cancelar respuesta"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/comments.php:87
+#, php-format
+msgid "You may use these <abbr title=\"HyperText Markup Language\">HTML</abbr> tags and attributes: %s"
+msgstr "You may use these <abbr title=\"HyperText Markup Language\">HTML</abbr> tags and attributes: %s"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:68
+msgid "Install Required Plugins"
+msgstr "Instalar plugins requeridos"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:69
+msgid "Install Plugins"
+msgstr "Instalar plugins"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:70
+#, php-format
+msgid "Installing Plugin: %s"
+msgstr "Instalando plugin: %s"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:71
+msgid "Something went wrong with the plugin API."
+msgstr "Algo salió mal con la API del plugin."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:82
+msgid "Return to Required Plugins Installer"
+msgstr "Volver al instalador de plugins requeridos"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:83
+msgid "Plugin activated successfully."
+msgstr "Plugin activado correctamente."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:84
+#, php-format
+msgid "All plugins installed and activated successfully. %s"
+msgstr "Todos los plugins se instalaron y activaron correctamente. %s"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:104
+msgid "Timeliner Options"
+msgstr "Opciones de Timeliner"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:105
+msgid "Timeliner Settings"
+msgstr "Ajustes de Timeliner"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:114
+msgid "Overall"
+msgstr "General"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:116
+msgid "This is basic section where you can set up main settings for your website."
+msgstr "This is basic section where you can set up main settings for your website."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:122
+msgid "Site Favicon"
+msgstr "Favicon del sitio"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:123
+msgid "Please upload favicon here in PNG or JPG format. <small>(18px 18px maximum size recommended)</small>)"
+msgstr "Please upload favicon here in PNG or JPG format. <small>(18px 18px maximum size recommended)</small>)"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:129
+msgid "Footer Copyrights"
+msgstr "Copyright del pie de página"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:130
+msgid "Input footer copyrights."
+msgstr "Input footer copyrights."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:140
+msgid "SEO"
+msgstr "SEO"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:142
+msgid "This is important part for search engines."
+msgstr "This is important part for search engines."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:148
+msgid "Keywords"
+msgstr "Palabras clave"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:149
+msgid "<br />Type here website keywords separated by comma. <small>(eg. lorem, ipsum, adiscipit)</small>."
+msgstr "<br />Type here website keywords separated by comma. <small>(eg. lorem, ipsum, adiscipit)</small>."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:156
+msgid "Description"
+msgstr "Descripción"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:157
+msgid "<br />Type here website description."
+msgstr "<br />Type here website description."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:168
+msgid "Subscription"
+msgstr "Suscripción"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:170
+msgid "Set up subscription API key and list ID."
+msgstr "Set up subscription API key and list ID."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:176
+msgid "API Key"
+msgstr "Clave API"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:177
+msgid "<br />Type your mail chimp api key."
+msgstr "<br />Type your mail chimp api key."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:183
+msgid "List ID"
+msgstr "ID de lista"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:184
+msgid "<br />Type here ID of the list on which users will subscribe."
+msgstr "<br />Type here ID of the list on which users will subscribe."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:193
+msgid "Appearance"
+msgstr "Apariencia"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:195
+msgid "Set up the looks."
+msgstr "Set up the looks."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:201
+msgid "Header Background Image"
+msgstr "Imagen de fondo del encabezado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:202
+msgid "Upload image for the header background."
+msgstr "Upload image for the header background."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:207
+msgid "Header Background Color"
+msgstr "Color de fondo del encabezado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:208
+msgid "Select color for the header bakground."
+msgstr "Select color for the header bakground."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:216
+msgid "Title Font"
+msgstr "Fuente del título"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:217
+msgid "Select title font."
+msgstr "Select title font."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:226
+msgid "Text Font"
+msgstr "Fuente del texto"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:227
+msgid "Select font for the regular text."
+msgstr "Select font for the regular text."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:236
+msgid "Body Background Image"
+msgstr "Imagen de fondo del body"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:237
+msgid "Select image for the body."
+msgstr "Select image for the body."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:243
+msgid "Body Background Color"
+msgstr "Color de fondo del body"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:244
+msgid "Select color for the body."
+msgstr "Select color for the body."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:252
+msgid "Main Color"
+msgstr "Color principal"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:253
+msgid "Select main color for the site."
+msgstr "Select main color for the site."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:260
+msgid "Main Color Button Font"
+msgstr "Color de texto del botón principal"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:261
+msgid "Select button font color for the buttons with the main color."
+msgstr "Select button font color for the buttons with the main color."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:273
+msgid "Contact Page"
+msgstr "Página de contacto"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:275
+msgid "Contact page settings."
+msgstr "Ajustes de la página de contacto."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:280
+msgid "Contact Email"
+msgstr "Correo de contacto"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:281
+msgid "<br />Input email where the messages should arive."
+msgstr "<br />Input email where the messages should arive."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:298
+msgid "Blog Sidebar"
+msgstr "Barra lateral del blog"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:304
+msgid "Appears on the right side of the blog single page."
+msgstr "Appears on the right side of the blog single page."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:308
+msgid "Page Left Sidebar"
+msgstr "Barra lateral izquierda de página"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:314
+msgid "Appears on the left side of the page."
+msgstr "Appears on the left side of the page."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:318
+msgid "Page Right Sidebar"
+msgstr "Barra lateral derecha de página"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:324
+msgid "Appears on the right side of the page."
+msgstr "Appears on the right side of the page."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:384
+msgid "Top Navigation"
+msgstr "Navegación superior"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:477
+msgid "Input url to be embeded"
+msgstr "Input url to be embeded"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:483
+msgid "Standard Post Information"
+msgstr "Standard Post Information"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:491
+msgid "Add images for the gallery"
+msgstr "Add images for the gallery"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:498
+msgid "Gallery Post Information"
+msgstr "Gallery Post Information"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:507
+msgid "Input URL for the audio"
+msgstr "Input URL for the audio"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:513
+msgid "Select type of the audio"
+msgstr "Select type of the audio"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:516
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:540
+msgid "Embed"
+msgstr "Incrustar"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:517
+msgid "Direct Link"
+msgstr "Enlace directo"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:523
+msgid "Audio Post Information"
+msgstr "Audio Post Information"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:531
+msgid "Input video URL"
+msgstr "Input video URL"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:536
+msgid "Select video type"
+msgstr "Select video type"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:539
+msgid "Self Hosted"
+msgstr "Alojado localmente"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:546
+msgid "Video Post Information"
+msgstr "Video Post Information"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:554
+msgid "Input the quotation"
+msgstr "Input the quotation"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:559
+msgid "Input the quoted person's name"
+msgstr "Input the quoted person's name"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:565
+msgid "Quote Post Information"
+msgstr "Quote Post Information"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:573
+msgid "Input link"
+msgstr "Input link"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:579
+msgid "Link Post Information"
+msgstr "Link Post Information"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1007
+msgid "All fields are required."
+msgstr "Todos los campos son obligatorios."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1012
+msgid "E-mail address is not valid."
+msgstr "La dirección de correo no es válida."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1018
+msgid "Name: "
+msgstr "Nombre: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1019
+msgid "Email: "
+msgstr "Correo: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1020
+msgid "Message: "
+msgstr "Mensaje: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1027
+msgid "Your message was successfully submitted."
+msgstr "Tu mensaje se envió correctamente."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1032
+msgid "Unexpected error while attempting to send e-mail."
+msgstr "Error inesperado al intentar enviar el correo."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1060
+msgid "There was an error contacting the API, please try again."
+msgstr "Hubo un error al contactar la API, inténtalo de nuevo."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1066
+msgid "You have successuffly subscribed to the newsletter."
+msgstr "Te has suscrito al boletín correctamente."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1071
+msgid "API data are not yet set."
+msgstr "Los datos de API aún no están configurados."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1075
+msgid "Email is empty or invalid."
+msgstr "El correo está vacío o no es válido."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1119
+msgid "@"
+msgstr "@"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1128
+msgid "Your comment is awaiting moderation."
+msgstr "Tu comentario está pendiente de moderación."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1137
+msgid "Reply"
+msgstr "Responder"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1162
+msgid "Views"
+msgstr "Vistas"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1163
+msgid "Likes"
+msgstr "Me gusta"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1237
+msgid "This post is password protected. To view it please enter your password below:"
+msgstr "This post is password protected. To view it please enter your password below:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1238
+msgid "Password:"
+msgstr "Contraseña:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/functions.php:1291
+msgid "You have already liked this post"
+msgstr "Ya marcaste este artículo con Me gusta"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:28
+#, php-format
+msgid "Page %s"
+msgstr "Página %s"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:71
+msgid "Toggle navigation"
+msgstr "Mostrar/ocultar navegación"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:103
+msgid "Category: "
+msgstr "Categoría: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:107
+msgid "404 Page Not Found"
+msgstr "Página 404 no encontrada"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:110
+msgid "Search by tag: "
+msgstr "Buscar por etiqueta: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:113
+msgid "Posts written by "
+msgstr "Entradas escritas por "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:116
+msgid "Archive for "
+msgstr "Archivo de "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:119
+msgid "Search results for: "
+msgstr "Resultados de búsqueda para: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/header.php:135
+msgid "Sorry but we could not find what you are looking for"
+msgstr "Sorry but we could not find what you are looking for"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/index.php:83
+msgid "Read more"
+msgstr "Leer más"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/index.php:207
+msgid "Nothing Found"
+msgstr "No se encontró nada"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/index.php:211
+msgid "Sorry but we could not find anything which resembles you search criteria. Please try again using form bellow."
+msgstr "Sorry but we could not find anything which resembles you search criteria. Please try again using form bellow."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/page-tpl_contact.php:29
+msgid "Your name"
+msgstr "Tu nombre"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/page-tpl_contact.php:32
+msgid "Your email"
+msgstr "Tu correo"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/page-tpl_contact.php:35
+msgid "Message subject"
+msgstr "Asunto"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/page-tpl_contact.php:38
+msgid "Your message"
+msgstr "Tu mensaje"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/page-tpl_contact.php:41
+msgid "Send Message"
+msgstr "Enviar mensaje"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/searchform.php:3
+msgid "Search for..."
+msgstr "Buscar..."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:15
+msgid "&raquo;"
+msgstr "&raquo;"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:16
+msgid "&laquo;"
+msgstr "&laquo;"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:93
+msgid "<i class=\"fa fa-tags\"></i> Post tags: "
+msgstr "<i class=\"fa fa-tags\"></i> Post tags: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:100
+msgid "Share on Facebook"
+msgstr "Compartir en Facebook"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:101
+msgid "Share on Twitter"
+msgstr "Compartir en Twitter"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:102
+msgid "Share on Google+"
+msgstr "Compartir en Google+"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:103
+msgid "Share on LinkedIn"
+msgstr "Compartir en LinkedIn"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:104
+msgid "Share on Tumblr"
+msgstr "Compartir en Tumblr"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:113
+msgid "Post pages: "
+msgstr "Páginas de la entrada: "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/single.php:178
+msgid "About "
+msgstr "Acerca de "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/content/content-info.php:6
+msgid "0"
+msgstr "0"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/content/content-info.php:6
+msgid "1"
+msgstr "1"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/content/content-info.php:6
+msgid "%"
+msgstr "%"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/content/content-info.php:16
+msgid "Like ("
+msgstr "Like ("
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/content/content-info.php:16
+msgid ")"
+msgstr ")"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:158
+msgid "Something went wrong."
+msgstr "Something went wrong."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:170
+msgid "Return to the dashboard"
+msgstr "Return to the dashboard"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:172
+msgid "The following plugin was activated successfully:"
+msgstr "The following plugin was activated successfully:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:173
+#, php-format
+msgid "All plugins installed and activated successfully. %1$s"
+msgstr "All plugins installed and activated successfully. %1$s"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:174
+msgid "Dismiss this notice"
+msgstr "Descartar este aviso"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1085
+msgid "External Link"
+msgstr "External Link"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1090
+msgid "Private Repository"
+msgstr "Private Repository"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1093
+msgid "Pre-Packaged"
+msgstr "Pre-Packaged"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1097
+msgid "WordPress Repository"
+msgstr "WordPress Repository"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1100
+msgid "Required"
+msgstr "Requerido"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1100
+msgid "Recommended"
+msgstr "Recomendado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1103
+msgid "Not Installed"
+msgstr "No instalado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1105
+msgid "Installed But Not Activated"
+msgstr "Instalado pero no activado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1275
+#, php-format
+msgid "No plugins to install or activate. <a href=\"%1$s\" title=\"Return to the Dashboard\">Return to the Dashboard</a>"
+msgstr "No plugins to install or activate. <a href=\"%1$s\" title=\"Return to the Dashboard\">Return to the Dashboard</a>"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1291
+msgid "Plugin"
+msgstr "Plugin"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1292
+msgid "Source"
+msgstr "Fuente"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1293
+msgid "Type"
+msgstr "Tipo"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1294
+msgid "Status"
+msgstr "Estado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1312
+msgid "Install"
+msgstr "Instalar"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1313
+msgid "Activate"
+msgstr "Activar"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1823
+msgid "Install package not available."
+msgstr "Install package not available."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1824
+#, php-format
+msgid "Downloading install package from <span class=\"code\">%s</span>&#8230;"
+msgstr "Downloading install package from <span class=\"code\">%s</span>&#8230;"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1825
+msgid "Unpacking the package&#8230;"
+msgstr "Unpacking the package&#8230;"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1826
+msgid "Installing the plugin&#8230;"
+msgstr "Installing the plugin&#8230;"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1827
+msgid "Plugin install failed."
+msgstr "Plugin install failed."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1828
+msgid "Plugin installed successfully."
+msgstr "Plugin installed successfully."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1839
+msgid "Plugin activation failed."
+msgstr "Plugin activation failed."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1949
+msgid "The installation and activation process is starting. This process may take a while on some hosts, so please be patient."
+msgstr "The installation and activation process is starting. This process may take a while on some hosts, so please be patient."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1950
+#, php-format
+msgid "%1$s installed and activated successfully."
+msgstr "%1$s installed and activated successfully."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1950
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1959
+msgid "Show Details"
+msgstr "Mostrar detalles"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1950
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1959
+msgid "Hide Details"
+msgstr "Ocultar detalles"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1951
+msgid "All installations and activations have been completed."
+msgstr "All installations and activations have been completed."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1952
+#, php-format
+msgid "Installing and Activating Plugin %1$s (%2$d/%3$d)"
+msgstr "Installing and Activating Plugin %1$s (%2$d/%3$d)"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1956
+msgid "The installation process is starting. This process may take a while on some hosts, so please be patient."
+msgstr "The installation process is starting. This process may take a while on some hosts, so please be patient."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1957
+#, php-format
+msgid "An error occurred while installing %1$s: <strong>%2$s</strong>."
+msgstr "An error occurred while installing %1$s: <strong>%2$s</strong>."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1958
+#, php-format
+msgid "The installation of %1$s failed."
+msgstr "The installation of %1$s failed."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1959
+#, php-format
+msgid "%1$s installed successfully."
+msgstr "%1$s installed successfully."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1960
+msgid "All installations have been completed."
+msgstr "All installations have been completed."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:1961
+#, php-format
+msgid "Installing Plugin %1$s (%2$d/%3$d)"
+msgstr "Installing Plugin %1$s (%2$d/%3$d)"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/class-tgm-plugin-activation.php:2052
+msgid "Return to the Dashboard"
+msgstr "Volver al escritorio"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widget-loop.php:20
+msgid "0 comments"
+msgstr "0 comentarios"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widget-loop.php:20
+msgid "1 comment"
+msgstr "1 comentario"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widget-loop.php:20
+msgid "% comments"
+msgstr "% comentarios"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:6
+msgid "Recent, popular, by views posts"
+msgstr "Recent, popular, by views posts"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:6
+msgid "Display recent, popular, by views posts"
+msgstr "Display recent, popular, by views posts"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:18
+msgid "Posts"
+msgstr "Posts"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:28
+msgid "Recent"
+msgstr "Reciente"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:31
+msgid "Popular"
+msgstr "Popular"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:170
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:255
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:316
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:381
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:454
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:492
+msgid "Title:"
+msgstr "Título:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:173
+msgid "Number of posts to show:"
+msgstr "Number of posts to show:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:176
+msgid "Select tabs to display:"
+msgstr "Select tabs to display:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:178
+msgid "Recent Posts"
+msgstr "Entradas recientes"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:179
+msgid "Popular Posts"
+msgstr "Entradas populares"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:180
+msgid "Posts By Views"
+msgstr "Entradas por vistas"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:190
+msgid "Timeliner Recent Comments"
+msgstr "Timeliner Recent Comments"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:190
+msgid "Display recent comments"
+msgstr "Display recent comments"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:197
+msgid "Recent Comments"
+msgstr "Comentarios recientes"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:258
+msgid "Number of comments to show:"
+msgstr "Number of comments to show:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:265
+msgid "Top Author"
+msgstr "Autor destacado"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:265
+msgid "Adds list of top authors."
+msgstr "Adds list of top authors."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:294
+msgid "Wrote "
+msgstr "Escribió "
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:294
+msgid "posts"
+msgstr "entradas"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:320
+msgid "Count:"
+msgstr "Cantidad:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:329
+msgid "Social Follow"
+msgstr "Redes sociales"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:329
+msgid "Adds list of the social icons."
+msgstr "Adds list of the social icons."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:385
+msgid "Facebook:"
+msgstr "Facebook:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:389
+msgid "Twitter:"
+msgstr "Twitter:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:393
+msgid "Google +:"
+msgstr "Google +:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:397
+msgid "Linkedin:"
+msgstr "Linkedin:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:401
+msgid "YouTube:"
+msgstr "YouTube:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:405
+msgid "Pinterest:"
+msgstr "Pinterest:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:409
+msgid "Flickr:"
+msgstr "Flickr:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:413
+msgid "Behance:"
+msgstr "Behance:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:422
+msgid "Subscribe"
+msgstr "Suscribirse"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:422
+msgid "Adds subscribe form in the sidebar."
+msgstr "Adds subscribe form in the sidebar."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:436
+msgid "Input email here..."
+msgstr "Introduce tu correo aquí..."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:463
+msgid "Shortcode Text"
+msgstr "Shortcode Text"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:463
+msgid "Text widget which can render shortcode."
+msgstr "Text widget which can render shortcode."
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/includes/widgets.php:496
+msgid "Text:"
+msgstr "Texto:"
+
+#: C:\wamp\www\timeliner\wp-content\themes\timeliner/media/media-video.php:11
+msgid "Your browser does not support the video tag."
+msgstr "Tu navegador no admite la etiqueta de video."

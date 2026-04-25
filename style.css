@@ -1,12 +1,12 @@
 /*
 Theme Name: timeliner2
 Author: Kim Schulz <kim@schulz.dk>
-Theme URI: http://themeforest.net/user/DJMiMi
+Theme URI: https://github.com/kimusan/timeliner2
 Author URI: https://schulz.dk
-Original Author: DJMiMi (ThemeForest)
+Original Work: Based on the original Timeliner theme by DJMiMi
 License: GPL 2.1
 License URI: license.txt
-Description:  Clean and powerfull timeline bloggig theme. Modernized by Kim Schulz <kim@schulz.dk>. Original work by DJMiMi.
+Description:  Clean and powerfull timeline bloggig theme. Maintained by Kim Schulz <kim@schulz.dk>.
 Version: 2.5
 Tags: light
 */
@@ -717,7 +717,9 @@ table td{
 	padding: 30px 0px;
 	background-color: #666666;
 	background-attachment: fixed;
-	background-position: top center;
+	background-position: center center;
+	background-size: cover;
+	background-repeat: no-repeat;
 	min-height: 100vh;
 	overflow: hidden;
 	position: relative;
@@ -776,7 +778,9 @@ table td{
 }
 .blog-title h1{
 	margin: 2px 0px;
-	color: #ffffff;
+	color: #E74C3C;
+	background-color: rgba(0,0,0,0.6);
+	border-radius: 15px;
 	font-size: 72px;
 }
 
@@ -793,6 +797,11 @@ table td{
 }
 
 .blog-title small{
+	color: #E74C3C;
+	font-weight: bold;
+	background-color: rgba(0,0,0,0.6);
+	border-radius: 15px;
+	padding: 5px 5px 5px 5px;
 	text-transform: uppercase;
 }
 .main-share{
@@ -815,6 +824,17 @@ table td{
 
 
 /*  10. NAVIGATION*/
+#navigation{
+	background: rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border-radius: 12px;
+	padding: 10px 16px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
 #navigation .dropdown-menu{
 	margin:0px;	
 	box-shadow: none;
@@ -865,7 +885,8 @@ table td{
 	background: transparent;
 	color: #ffffff;
 	text-shadow: 1px 1px 2px rgba( 0, 0, 0, 0.2 );
-	border-bottom: 4px solid #ffffff;
+	border-bottom: none;
+	text-decoration: none;
 }
 
 .timeliner-top-menu-widget{
@@ -899,6 +920,7 @@ table td{
 #navigation .navbar-nav > li.current-menu-parent > a, #navigation  .navbar-nav > li.current-menu-ancestor > a, #navigation  .navbar-nav > li.current-menu-item  > a{
 	color: #ffffff;
 	border-color: #E74C3C;
+	text-decoration: none;
 }
 
 .nav.navbar-nav ul li.open > a,
@@ -920,11 +942,25 @@ table td{
 .nav.navbar-nav ul li a{
 	padding: 10px 15px;
 	position: relative;
+	text-decoration: none;
 }
 
 .nav.navbar-nav ul li a:hover{
 	color: #E74C3C;
 	background: #ffffff;
+	text-decoration: none;
+}
+
+a.post-title,
+a.post-title:hover,
+a.post-title:focus,
+.blog-title a,
+.blog-title a:hover,
+.blog-title a:focus,
+.widget-title a,
+.widget-title a:hover,
+.widget-title a:focus{
+	text-decoration: none;
 }
 
 .navbar-toggle{

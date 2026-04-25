@@ -15,12 +15,23 @@
 	<?php
 		endif;
 	?>
-	<?php if ( ! timeliner_privacy_mode_enabled() ) : ?>
-    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
-    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
-    <!--[if lt IE 9]>
-		<script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
-		<script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+	<?php
+	$html5_shim_url = '';
+	$respond_shim_url = '';
+	if ( timeliner_privacy_mode_is_mirror() ) {
+		$html5_shim_url = timeliner_mirrored_legacy_shim_url( 'html5shiv.min.js' );
+		$respond_shim_url = timeliner_mirrored_legacy_shim_url( 'respond.min.js' );
+	} elseif ( ! timeliner_privacy_mode_is_strict() ) {
+		$html5_shim_url = 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js';
+		$respond_shim_url = 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js';
+	}
+	?>
+	<?php if ( ! empty( $html5_shim_url ) && ! empty( $respond_shim_url ) ) : ?>
+	<!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+	<!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+	<!--[if lt IE 9]>
+		<script src="<?php echo esc_url( $html5_shim_url ); ?>"></script>
+		<script src="<?php echo esc_url( $respond_shim_url ); ?>"></script>
 	<![endif]-->
 	<?php endif; ?>
 	

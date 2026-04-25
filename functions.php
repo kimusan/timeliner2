@@ -185,9 +185,235 @@ function timeliner_option_enabled( $option_key ) {
 	return '1' === timeliner_get_option( $option_key );
 }
 
-function timeliner_privacy_mode_enabled() {
-	return timeliner_option_enabled( 'performance_privacy_mode' );
+function timeliner_privacy_mode_profile() {
+	$profile = timeliner_get_option( 'performance_privacy_mode_profile' );
+	if ( in_array( $profile, array( 'off', 'strict', 'mirror' ), true ) ) {
+		return $profile;
+	}
+
+	// Backward compatibility for older privacy checkbox key.
+	if ( timeliner_option_enabled( 'performance_privacy_mode' ) ) {
+		return 'strict';
+	}
+
+	return 'off';
 }
+
+function timeliner_privacy_mode_enabled() {
+	return 'off' !== timeliner_privacy_mode_profile();
+}
+
+function timeliner_privacy_mode_is_strict() {
+	return 'strict' === timeliner_privacy_mode_profile();
+}
+
+function timeliner_privacy_mode_is_mirror() {
+	return 'mirror' === timeliner_privacy_mode_profile();
+}
+
+function timeliner_local_mirror_dir_path() {
+	return trailingslashit( get_template_directory() ) . 'assets/local-mirror/';
+}
+
+function timeliner_local_mirror_dir_url() {
+	return trailingslashit( get_template_directory_uri() ) . 'assets/local-mirror/';
+}
+
+function timeliner_local_mirror_ensure_directory( $relative_dir = '' ) {
+	$base_dir = timeliner_local_mirror_dir_path();
+	if ( ! wp_mkdir_p( $base_dir ) ) {
+		return false;
+	}
+	if ( '' === $relative_dir ) {
+		return true;
+	}
+	return wp_mkdir_p( trailingslashit( $base_dir ) . ltrim( $relative_dir, '/' ) );
+}
+
+function timeliner_local_mirror_write_file( $relative_path, $content ) {
+	$directory = dirname( $relative_path );
+	if ( '.' !== $directory && ! timeliner_local_mirror_ensure_directory( $directory ) ) {
+		return false;
+	}
+
+	$file_path = timeliner_local_mirror_dir_path() . ltrim( $relative_path, '/' );
+	return false !== file_put_contents( $file_path, $content );
+}
+
+function timeliner_mirror_fetch_url_body( $url ) {
+	$response = wp_safe_remote_get(
+		$url,
+		array(
+			'timeout'    => 20,
+			'user-agent' => 'timeliner2-local-mirror/1.0',
+		)
+	);
+
+	if ( is_wp_error( $response ) ) {
+		return new WP_Error( 'timeliner_mirror_http', $response->get_error_message() );
+	}
+
+	$code = wp_remote_retrieve_response_code( $response );
+	if ( 200 !== (int) $code ) {
+		return new WP_Error( 'timeliner_mirror_http_code', sprintf( 'Unexpected HTTP status: %d', (int) $code ) );
+	}
+
+	return (string) wp_remote_retrieve_body( $response );
+}
+
+function timeliner_mirror_google_font_family( $family ) {
+	$family = trim( (string) $family );
+	if ( '' === $family ) {
+		return true;
+	}
+
+	$css_url = timeliner_google_font_url( $family );
+	$css_body = timeliner_mirror_fetch_url_body( $css_url );
+	if ( is_wp_error( $css_body ) ) {
+		return $css_body;
+	}
+
+	if ( ! timeliner_local_mirror_ensure_directory( 'fonts' ) ) {
+		return new WP_Error( 'timeliner_mirror_write', 'Unable to create local mirror font directory.' );
+	}
+
+	$font_index = 0;
+	$rewritten_css = preg_replace_callback(
+		'/url\\(([^)]+)\\)/i',
+		function ( $matches ) use ( &$font_index ) {
+			$raw_url = trim( $matches[1], "\"' " );
+			if ( ! preg_match( '#^https?://#i', $raw_url ) ) {
+				return $matches[0];
+			}
+
+			$font_body = timeliner_mirror_fetch_url_body( $raw_url );
+			if ( is_wp_error( $font_body ) ) {
+				return $matches[0];
+			}
+
+			$path = wp_parse_url( $raw_url, PHP_URL_PATH );
+			$extension = pathinfo( (string) $path, PATHINFO_EXTENSION );
+			if ( '' === $extension ) {
+				$extension = 'woff2';
+			}
+
+			$font_index++;
+			$local_file = 'fonts/font-' . $font_index . '-' . md5( $raw_url ) . '.' . $extension;
+			if ( ! timeliner_local_mirror_write_file( $local_file, $font_body ) ) {
+				return $matches[0];
+			}
+
+			return 'url("../' . $local_file . '")';
+		},
+		$css_body
+	);
+
+	if ( null === $rewritten_css ) {
+		return new WP_Error( 'timeliner_mirror_css', 'Unable to rewrite Google Fonts CSS.' );
+	}
+
+	$css_filename = 'google-fonts-' . md5( strtolower( $family ) ) . '.css';
+	if ( ! timeliner_local_mirror_write_file( 'css/' . $css_filename, $rewritten_css ) ) {
+		return new WP_Error( 'timeliner_mirror_write_css', 'Unable to write mirrored Google Fonts CSS.' );
+	}
+
+	return true;
+}
+
+function timeliner_mirrored_google_font_css_url( $family ) {
+	$family = trim( (string) $family );
+	if ( '' === $family ) {
+		return '';
+	}
+
+	$css_filename = 'google-fonts-' . md5( strtolower( $family ) ) . '.css';
+	$css_path = timeliner_local_mirror_dir_path() . 'css/' . $css_filename;
+	if ( ! file_exists( $css_path ) ) {
+		return '';
+	}
+
+	return timeliner_local_mirror_dir_url() . 'css/' . $css_filename;
+}
+
+function timeliner_mirrored_legacy_shim_url( $filename ) {
+	$filename = sanitize_file_name( $filename );
+	if ( '' === $filename ) {
+		return '';
+	}
+
+	$path = timeliner_local_mirror_dir_path() . 'js/' . $filename;
+	if ( ! file_exists( $path ) ) {
+		return '';
+	}
+
+	return timeliner_local_mirror_dir_url() . 'js/' . $filename;
+}
+
+function timeliner_mirror_legacy_shims() {
+	if ( ! timeliner_local_mirror_ensure_directory( 'js' ) ) {
+		return new WP_Error( 'timeliner_mirror_write', 'Unable to create local mirror JS directory.' );
+	}
+
+	$shim_assets = array(
+		'html5shiv.min.js' => 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js',
+		'respond.min.js'   => 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js',
+	);
+
+	foreach ( $shim_assets as $filename => $url ) {
+		$body = timeliner_mirror_fetch_url_body( $url );
+		if ( is_wp_error( $body ) ) {
+			return $body;
+		}
+		if ( ! timeliner_local_mirror_write_file( 'js/' . $filename, $body ) ) {
+			return new WP_Error( 'timeliner_mirror_write', 'Unable to write mirrored shim asset.' );
+		}
+	}
+
+	return true;
+}
+
+function timeliner_refresh_local_mirror_assets() {
+	$result = timeliner_mirror_legacy_shims();
+	if ( is_wp_error( $result ) ) {
+		return $result;
+	}
+
+	$fonts = array(
+		timeliner_get_option( 'title_font' ),
+		timeliner_get_option( 'text_font' ),
+	);
+
+	foreach ( array_unique( array_filter( $fonts ) ) as $font_family ) {
+		$font_result = timeliner_mirror_google_font_family( $font_family );
+		if ( is_wp_error( $font_result ) ) {
+			return $font_result;
+		}
+	}
+
+	return true;
+}
+
+function timeliner_handle_refresh_local_mirror() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You do not have permission to perform this action.', 'timeliner' ) );
+	}
+	check_admin_referer( 'timeliner_refresh_local_mirror' );
+
+	$result = timeliner_refresh_local_mirror_assets();
+	$status = is_wp_error( $result ) ? 'error' : 'ok';
+
+	wp_safe_redirect(
+		add_query_arg(
+			array(
+				'page' => 'timeliner_theme_options',
+				'timeliner_mirror_status' => $status,
+			),
+			admin_url( 'themes.php' )
+		)
+	);
+	exit;
+}
+add_action( 'admin_post_timeliner_refresh_local_mirror', 'timeliner_handle_refresh_local_mirror' );
 
 function timeliner_current_view_uses_gallery_features() {
 	if ( ! is_singular() ) {
@@ -439,14 +665,30 @@ function timeliner_scripts_styles(){
 		);
 	}
 
-	if ( ! timeliner_option_enabled( 'performance_disable_google_fonts' ) && ! timeliner_privacy_mode_enabled() ) {
+	if ( ! timeliner_option_enabled( 'performance_disable_google_fonts' ) && ! timeliner_privacy_mode_is_strict() ) {
 		/*load selecte fonts*/
 		$title_font_url = timeliner_google_font_url( timeliner_get_option( 'title_font' ) );
+		if ( timeliner_privacy_mode_is_mirror() ) {
+			$mirrored_title_font = timeliner_mirrored_google_font_css_url( timeliner_get_option( 'title_font' ) );
+			if ( '' !== $mirrored_title_font ) {
+				$title_font_url = $mirrored_title_font;
+			} else {
+				$title_font_url = '';
+			}
+		}
 		if ( ! empty( $title_font_url ) ) {
 			wp_enqueue_style( 'timeliner-title-font', $title_font_url, array(), null );
 		}
 
 		$text_font_url = timeliner_google_font_url( timeliner_get_option( 'text_font' ) );
+		if ( timeliner_privacy_mode_is_mirror() ) {
+			$mirrored_text_font = timeliner_mirrored_google_font_css_url( timeliner_get_option( 'text_font' ) );
+			if ( '' !== $mirrored_text_font ) {
+				$text_font_url = $mirrored_text_font;
+			} else {
+				$text_font_url = '';
+			}
+		}
 		if ( ! empty( $text_font_url ) ) {
 			wp_enqueue_style( 'timeliner-text-font', $text_font_url, array(), null );
 		}

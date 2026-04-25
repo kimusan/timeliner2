@@ -1174,3 +1174,36 @@ msgstr "Activar modo de privacidad (bloquear recursos externos)"
 msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
 msgstr "Desactiva recursos de terceros como Google Fonts, shims CDN heredados e incrustaciones de mapas en la página de contacto."
 
+msgid "Fetch and store local copies of supported external assets used by this theme."
+msgstr "Obtén y guarda copias locales de los recursos externos compatibles usados por este tema."
+
+msgid "Local Mirror (Use Locally Mirrored External Assets)"
+msgstr "Espejo local (usar recursos externos reflejados localmente)"
+
+msgid "Local Mirror Assets"
+msgstr "Recursos de espejo local"
+
+msgid "Local mirror assets refreshed successfully."
+msgstr "Los recursos del espejo local se actualizaron correctamente."
+
+msgid "Local mirror refresh failed. Check write permissions and try again."
+msgstr "La actualización del espejo local falló. Verifica los permisos de escritura e inténtalo de nuevo."
+
+msgid "Off"
+msgstr "Desactivado"
+
+msgid "Privacy Mode Profile"
+msgstr "Perfil de modo de privacidad"
+
+msgid "Refresh Local Mirror"
+msgstr "Actualizar espejo local"
+
+msgid "Strict Privacy (Block External Resources)"
+msgstr "Privacidad estricta (bloquear recursos externos)"
+
+msgid "Strict blocks third-party assets. Local Mirror uses local cached copies for supported external assets."
+msgstr "El modo estricto bloquea recursos de terceros. Espejo local usa copias en caché locales de recursos externos compatibles."
+
+msgid "You do not have permission to perform this action."
+msgstr "No tienes permiso para realizar esta acción."
+

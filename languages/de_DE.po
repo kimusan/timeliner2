@@ -1174,3 +1174,36 @@ msgstr "Datenschutzmodus aktivieren (externe Ressourcen blockieren)"
 msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
 msgstr "Deaktiviert Drittanbieter-Ressourcen wie Google Fonts, Legacy-CDN-Shims und Karten-Embeds auf der Kontaktseite."
 
+msgid "Fetch and store local copies of supported external assets used by this theme."
+msgstr "Unterstützte externe Assets dieses Themes abrufen und lokal speichern."
+
+msgid "Local Mirror (Use Locally Mirrored External Assets)"
+msgstr "Lokaler Spiegel (lokal gespiegelte externe Assets verwenden)"
+
+msgid "Local Mirror Assets"
+msgstr "Lokale Spiegel-Assets"
+
+msgid "Local mirror assets refreshed successfully."
+msgstr "Lokale Spiegel-Assets wurden erfolgreich aktualisiert."
+
+msgid "Local mirror refresh failed. Check write permissions and try again."
+msgstr "Aktualisierung des lokalen Spiegels fehlgeschlagen. Schreibrechte prüfen und erneut versuchen."
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Privacy Mode Profile"
+msgstr "Datenschutzprofil"
+
+msgid "Refresh Local Mirror"
+msgstr "Lokalen Spiegel aktualisieren"
+
+msgid "Strict Privacy (Block External Resources)"
+msgstr "Strikter Datenschutz (externe Ressourcen blockieren)"
+
+msgid "Strict blocks third-party assets. Local Mirror uses local cached copies for supported external assets."
+msgstr "Strikt blockiert Drittanbieter-Assets. Lokaler Spiegel verwendet lokal zwischengespeicherte Kopien unterstützter externer Assets."
+
+msgid "You do not have permission to perform this action."
+msgstr "Sie sind nicht berechtigt, diese Aktion auszuführen."
+

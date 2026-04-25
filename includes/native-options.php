@@ -45,7 +45,7 @@ function timeliner_default_options() {
 		'performance_disable_google_fonts' => '0',
 		'performance_disable_modernizr' => '0',
 		'performance_disable_preloader' => '0',
-		'performance_privacy_mode' => '0',
+		'performance_privacy_mode_profile' => 'off',
 		'performance_optimize_asset_loading' => '1',
 		'performance_disable_gallery_assets' => '0',
 		'performance_disable_slider_assets' => '0',
@@ -76,6 +76,9 @@ function timeliner_get_options() {
 	if ( empty( $options['social_x'] ) && ! empty( $saved['social_twitter'] ) ) {
 		$options['social_x'] = esc_url_raw( $saved['social_twitter'] );
 	}
+	if ( ( ! isset( $saved['performance_privacy_mode_profile'] ) || '' === $saved['performance_privacy_mode_profile'] ) && ! empty( $saved['performance_privacy_mode'] ) ) {
+		$options['performance_privacy_mode_profile'] = 'strict';
+	}
 
 	return $options;
 }
@@ -96,7 +99,6 @@ function timeliner_sanitize_options( $input ) {
 		'performance_disable_google_fonts',
 		'performance_disable_modernizr',
 		'performance_disable_preloader',
-		'performance_privacy_mode',
 		'performance_optimize_asset_loading',
 		'performance_disable_gallery_assets',
 		'performance_disable_slider_assets',
@@ -120,6 +122,9 @@ function timeliner_sanitize_options( $input ) {
 				break;
 			case 'site_header_inner':
 				$output[ $key ] = in_array( $value, array( 'main', 'featured' ), true ) ? $value : 'main';
+				break;
+			case 'performance_privacy_mode_profile':
+				$output[ $key ] = in_array( $value, array( 'off', 'strict', 'mirror' ), true ) ? $value : 'off';
 				break;
 			case 'seo_og_type':
 				$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
@@ -459,6 +464,17 @@ function timeliner_option_tabs() {
 			'title' => __( 'Performance', 'timeliner' ),
 			'fields' => array(
 				array(
+					'id' => 'performance_privacy_mode_profile',
+					'label' => __( 'Privacy Mode Profile', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'off' => __( 'Off', 'timeliner' ),
+						'strict' => __( 'Strict Privacy (Block External Resources)', 'timeliner' ),
+						'mirror' => __( 'Local Mirror (Use Locally Mirrored External Assets)', 'timeliner' ),
+					),
+					'description' => __( 'Strict blocks third-party assets. Local Mirror uses local cached copies for supported external assets.', 'timeliner' ),
+				),
+				array(
 					'id' => 'performance_disable_google_fonts',
 					'label' => __( 'Disable Google Fonts Loading', 'timeliner' ),
 					'type' => 'checkbox',
@@ -472,12 +488,6 @@ function timeliner_option_tabs() {
 					'id' => 'performance_disable_preloader',
 					'label' => __( 'Disable Preloader Animation', 'timeliner' ),
 					'type' => 'checkbox',
-				),
-				array(
-					'id' => 'performance_privacy_mode',
-					'label' => __( 'Enable Privacy Mode (Block External Resources)', 'timeliner' ),
-					'type' => 'checkbox',
-					'description' => __( 'Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds.', 'timeliner' ),
 				),
 				array(
 					'id' => 'performance_optimize_asset_loading',
@@ -498,6 +508,12 @@ function timeliner_option_tabs() {
 					'id' => 'performance_preload_key_images',
 					'label' => __( 'Preload Key Header Images', 'timeliner' ),
 					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'performance_mirror_assets_action',
+					'label' => __( 'Local Mirror Assets', 'timeliner' ),
+					'type' => 'mirror_action',
+					'description' => __( 'Fetch and store local copies of supported external assets used by this theme.', 'timeliner' ),
 				),
 			),
 		),
@@ -571,6 +587,12 @@ function timeliner_render_option_field( $field ) {
 		echo '<input type="text" class="timeliner-color-field" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default-color="' . esc_attr( timeliner_defaults( $id ) ) . '" />';
 	} elseif ( 'checkbox' === $type ) {
 		echo '<label><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $value, '1', false ) . ' /> ' . esc_html__( 'Enabled', 'timeliner' ) . '</label>';
+	} elseif ( 'mirror_action' === $type ) {
+		$mirror_url = wp_nonce_url(
+			admin_url( 'admin-post.php?action=timeliner_refresh_local_mirror' ),
+			'timeliner_refresh_local_mirror'
+		);
+		echo '<a class="button button-secondary" href="' . esc_url( $mirror_url ) . '">' . esc_html__( 'Refresh Local Mirror', 'timeliner' ) . '</a>';
 	} elseif ( 'textarea' === $type ) {
 		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
 	} else {
@@ -597,6 +619,14 @@ function timeliner_render_options_page() {
 
 	echo '<div class="wrap">';
 	echo '<h1>' . esc_html__( 'Timeliner Settings', 'timeliner' ) . '</h1>';
+	if ( isset( $_GET['timeliner_mirror_status'] ) ) {
+		$status = sanitize_text_field( wp_unslash( $_GET['timeliner_mirror_status'] ) );
+		if ( 'ok' === $status ) {
+			echo '<div class="notice notice-success"><p>' . esc_html__( 'Local mirror assets refreshed successfully.', 'timeliner' ) . '</p></div>';
+		} elseif ( 'error' === $status ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Local mirror refresh failed. Check write permissions and try again.', 'timeliner' ) . '</p></div>';
+		}
+	}
 	echo '<form method="post" action="options.php">';
 
 	settings_fields( 'timeliner_options_group' );

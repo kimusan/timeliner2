@@ -1174,3 +1174,36 @@ msgstr "Aktiver privatlivstilstand (bloker eksterne ressourcer)"
 msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
 msgstr "Deaktiverer tredjepartsressourcer som Google Fonts, ældre CDN-shims og kort-embeds på kontaktsiden."
 
+msgid "Fetch and store local copies of supported external assets used by this theme."
+msgstr "Hent og gem lokale kopier af understøttede eksterne assets, som dette tema bruger."
+
+msgid "Local Mirror (Use Locally Mirrored External Assets)"
+msgstr "Lokal spejling (brug lokalt spejlede eksterne assets)"
+
+msgid "Local Mirror Assets"
+msgstr "Lokale spejl-assets"
+
+msgid "Local mirror assets refreshed successfully."
+msgstr "Lokale spejl-assets er opdateret."
+
+msgid "Local mirror refresh failed. Check write permissions and try again."
+msgstr "Opdatering af lokalt spejl mislykkedes. Kontroller skriverettigheder og prøv igen."
+
+msgid "Off"
+msgstr "Fra"
+
+msgid "Privacy Mode Profile"
+msgstr "Privatlivsprofil"
+
+msgid "Refresh Local Mirror"
+msgstr "Opdater lokalt spejl"
+
+msgid "Strict Privacy (Block External Resources)"
+msgstr "Streng privatlivstilstand (bloker eksterne ressourcer)"
+
+msgid "Strict blocks third-party assets. Local Mirror uses local cached copies for supported external assets."
+msgstr "Streng blokerer tredjeparts-assets. Lokal spejling bruger lokalt cachede kopier af understøttede eksterne assets."
+
+msgid "You do not have permission to perform this action."
+msgstr "Du har ikke tilladelse til at udføre denne handling."
+

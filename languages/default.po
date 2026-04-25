@@ -1175,3 +1175,36 @@ msgstr ""
 msgid "Disables third-party resources such as Google Fonts, legacy CDN shims, and contact-page map embeds."
 msgstr ""
 
+msgid "Fetch and store local copies of supported external assets used by this theme."
+msgstr ""
+
+msgid "Local Mirror (Use Locally Mirrored External Assets)"
+msgstr ""
+
+msgid "Local Mirror Assets"
+msgstr ""
+
+msgid "Local mirror assets refreshed successfully."
+msgstr ""
+
+msgid "Local mirror refresh failed. Check write permissions and try again."
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Privacy Mode Profile"
+msgstr ""
+
+msgid "Refresh Local Mirror"
+msgstr ""
+
+msgid "Strict Privacy (Block External Resources)"
+msgstr ""
+
+msgid "Strict blocks third-party assets. Local Mirror uses local cached copies for supported external assets."
+msgstr ""
+
+msgid "You do not have permission to perform this action."
+msgstr ""
+

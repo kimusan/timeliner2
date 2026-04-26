@@ -22,8 +22,8 @@
 		$html5_shim_url = timeliner_mirrored_legacy_shim_url( 'html5shiv.min.js' );
 		$respond_shim_url = timeliner_mirrored_legacy_shim_url( 'respond.min.js' );
 	} elseif ( ! timeliner_privacy_mode_is_strict() ) {
-		$html5_shim_url = 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js';
-		$respond_shim_url = 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js';
+		$html5_shim_url = 'https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js';
+		$respond_shim_url = 'https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js';
 	}
 	?>
 	<?php if ( ! empty( $html5_shim_url ) && ! empty( $respond_shim_url ) ) : ?>

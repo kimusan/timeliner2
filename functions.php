@@ -395,8 +395,8 @@ function timeliner_mirror_legacy_shims() {
 	}
 
 	$shim_assets = array(
-		'html5shiv.min.js' => 'https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js',
-		'respond.min.js'   => 'https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js',
+		'html5shiv.min.js' => 'https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.min.js',
+		'respond.min.js'   => 'https://cdnjs.cloudflare.com/ajax/libs/respond.js/1.4.2/respond.min.js',
 	);
 
 	foreach ( $shim_assets as $filename => $url ) {

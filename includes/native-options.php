@@ -584,6 +584,11 @@ function timeliner_option_tabs() {
 					'type' => 'mirror_action',
 					'description' => __( 'Fetch and store local copies of supported external assets used by this theme.', 'timeliner' ),
 				),
+				array(
+					'id' => 'performance_diagnostics',
+					'label' => __( 'Performance Diagnostics', 'timeliner' ),
+					'type' => 'diagnostics',
+				),
 			),
 		),
 	);
@@ -619,6 +624,47 @@ function timeliner_enqueue_options_assets( $hook_suffix ) {
 	);
 }
 add_action( 'admin_enqueue_scripts', 'timeliner_enqueue_options_assets' );
+
+function timeliner_collect_performance_diagnostics() {
+	$privacy_profile = timeliner_privacy_mode_profile();
+	$mirror_base = timeliner_local_mirror_dir_path();
+	$mirror_files = array();
+	$mirror_size = 0;
+
+	if ( is_dir( $mirror_base ) ) {
+		$iterator = new RecursiveIteratorIterator(
+			new RecursiveDirectoryIterator( $mirror_base, FilesystemIterator::SKIP_DOTS )
+		);
+		foreach ( $iterator as $file_info ) {
+			if ( $file_info->isFile() ) {
+				$mirror_files[] = $file_info->getPathname();
+				$mirror_size += (int) $file_info->getSize();
+			}
+		}
+	}
+
+	$title_font_mirror = timeliner_mirrored_google_font_css_url( timeliner_get_option( 'title_font' ) );
+	$text_font_mirror = timeliner_mirrored_google_font_css_url( timeliner_get_option( 'text_font' ) );
+	$shim_html5 = timeliner_mirrored_legacy_shim_url( 'html5shiv.min.js' );
+	$shim_respond = timeliner_mirrored_legacy_shim_url( 'respond.min.js' );
+
+	return array(
+		'privacy_profile' => $privacy_profile,
+		'conditional_assets' => timeliner_option_enabled( 'performance_optimize_asset_loading' ),
+		'google_fonts_disabled' => timeliner_option_enabled( 'performance_disable_google_fonts' ),
+		'modernizr_disabled' => timeliner_option_enabled( 'performance_disable_modernizr' ),
+		'preloader_disabled' => timeliner_option_enabled( 'performance_disable_preloader' ),
+		'gallery_assets_disabled' => timeliner_option_enabled( 'performance_disable_gallery_assets' ),
+		'slider_assets_disabled' => timeliner_option_enabled( 'performance_disable_slider_assets' ),
+		'preload_key_images' => timeliner_option_enabled( 'performance_preload_key_images' ),
+		'mirror_file_count' => count( $mirror_files ),
+		'mirror_total_size' => size_format( $mirror_size ),
+		'title_font_mirror' => ! empty( $title_font_mirror ),
+		'text_font_mirror' => ! empty( $text_font_mirror ),
+		'shim_html5' => ! empty( $shim_html5 ),
+		'shim_respond' => ! empty( $shim_respond ),
+	);
+}
 
 function timeliner_render_option_field( $field ) {
 	$options = timeliner_get_options();
@@ -662,6 +708,27 @@ function timeliner_render_option_field( $field ) {
 			'timeliner_refresh_local_mirror'
 		);
 		echo '<a class="button button-secondary" href="' . esc_url( $mirror_url ) . '">' . esc_html__( 'Refresh Local Mirror', 'timeliner' ) . '</a>';
+	} elseif ( 'diagnostics' === $type ) {
+		$diag = timeliner_collect_performance_diagnostics();
+		$privacy_label_map = array(
+			'off' => __( 'Off', 'timeliner' ),
+			'strict' => __( 'Strict', 'timeliner' ),
+			'mirror' => __( 'Local Mirror', 'timeliner' ),
+		);
+		$privacy_label = isset( $privacy_label_map[ $diag['privacy_profile'] ] ) ? $privacy_label_map[ $diag['privacy_profile'] ] : $diag['privacy_profile'];
+		echo '<div class="timeliner-performance-diagnostics">';
+		echo '<p><strong>' . esc_html__( 'Privacy Profile', 'timeliner' ) . ':</strong> ' . esc_html( $privacy_label ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Conditional Assets', 'timeliner' ) . ':</strong> ' . esc_html( $diag['conditional_assets'] ? __( 'Enabled', 'timeliner' ) : __( 'Disabled', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Google Fonts', 'timeliner' ) . ':</strong> ' . esc_html( $diag['google_fonts_disabled'] ? __( 'Disabled by setting', 'timeliner' ) : __( 'Allowed by setting', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Modernizr', 'timeliner' ) . ':</strong> ' . esc_html( $diag['modernizr_disabled'] ? __( 'Disabled', 'timeliner' ) : __( 'Enabled', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Preloader', 'timeliner' ) . ':</strong> ' . esc_html( $diag['preloader_disabled'] ? __( 'Disabled', 'timeliner' ) : __( 'Enabled', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Gallery Assets', 'timeliner' ) . ':</strong> ' . esc_html( $diag['gallery_assets_disabled'] ? __( 'Disabled by setting', 'timeliner' ) : __( 'Allowed by setting', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Slider Assets', 'timeliner' ) . ':</strong> ' . esc_html( $diag['slider_assets_disabled'] ? __( 'Disabled by setting', 'timeliner' ) : __( 'Allowed by setting', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Local Mirror Files', 'timeliner' ) . ':</strong> ' . esc_html( (string) $diag['mirror_file_count'] ) . ' (' . esc_html( $diag['mirror_total_size'] ) . ')</p>';
+		echo '<p><strong>' . esc_html__( 'Mirrored Title Font CSS', 'timeliner' ) . ':</strong> ' . esc_html( $diag['title_font_mirror'] ? __( 'Present', 'timeliner' ) : __( 'Missing', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Mirrored Text Font CSS', 'timeliner' ) . ':</strong> ' . esc_html( $diag['text_font_mirror'] ? __( 'Present', 'timeliner' ) : __( 'Missing', 'timeliner' ) ) . '</p>';
+		echo '<p><strong>' . esc_html__( 'Mirrored Legacy Shims', 'timeliner' ) . ':</strong> ' . esc_html( ( $diag['shim_html5'] && $diag['shim_respond'] ) ? __( 'Present', 'timeliner' ) : __( 'Missing', 'timeliner' ) ) . '</p>';
+		echo '</div>';
 	} elseif ( 'textarea' === $type ) {
 		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
 	} else {

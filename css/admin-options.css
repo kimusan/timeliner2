@@ -52,3 +52,19 @@
 		flex-basis: 100%;
 	}
 }
+
+.timeliner-performance-diagnostics {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	padding: 12px 14px;
+	border-radius: 4px;
+	max-width: 680px;
+}
+
+.timeliner-performance-diagnostics p {
+	margin: 0 0 8px;
+}
+
+.timeliner-performance-diagnostics p:last-child {
+	margin-bottom: 0;
+}

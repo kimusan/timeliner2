@@ -85,6 +85,7 @@ You can now manage:
 - Footer text and optional footer social links
 - Performance toggles (disable Google Fonts, Modernizr, preloader)
 - Query-aware conditional loading for gallery/slider assets based on currently queried content
+- Performance diagnostics panel in theme settings (asset toggles + local mirror health)
 - Privacy mode profiles:
   - `Strict`: blocks third-party requests (Google Fonts, legacy CDN shims, map embeds)
   - `Local Mirror`: uses locally mirrored copies of supported external assets

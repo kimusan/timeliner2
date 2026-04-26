@@ -1250,3 +1250,60 @@ msgstr ""
 msgid "Use Social URLs As sameAs"
 msgstr ""
 
+msgid "Allowed by setting"
+msgstr ""
+
+msgid "Conditional Assets"
+msgstr ""
+
+msgid "Disabled"
+msgstr ""
+
+msgid "Disabled by setting"
+msgstr ""
+
+msgid "Gallery Assets"
+msgstr ""
+
+msgid "Google Fonts"
+msgstr ""
+
+msgid "Local Mirror"
+msgstr ""
+
+msgid "Local Mirror Files"
+msgstr ""
+
+msgid "Mirrored Legacy Shims"
+msgstr ""
+
+msgid "Mirrored Text Font CSS"
+msgstr ""
+
+msgid "Mirrored Title Font CSS"
+msgstr ""
+
+msgid "Missing"
+msgstr ""
+
+msgid "Modernizr"
+msgstr ""
+
+msgid "Performance Diagnostics"
+msgstr ""
+
+msgid "Preloader"
+msgstr ""
+
+msgid "Present"
+msgstr ""
+
+msgid "Privacy Profile"
+msgstr ""
+
+msgid "Slider Assets"
+msgstr ""
+
+msgid "Strict"
+msgstr ""
+

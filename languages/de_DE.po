@@ -1249,3 +1249,60 @@ msgstr "Schema-Logo-Bild"
 msgid "Use Social URLs As sameAs"
 msgstr "Soziale URLs als sameAs verwenden"
 
+msgid "Allowed by setting"
+msgstr "Durch Einstellung erlaubt"
+
+msgid "Conditional Assets"
+msgstr "Bedingte Assets"
+
+msgid "Disabled"
+msgstr "Deaktiviert"
+
+msgid "Disabled by setting"
+msgstr "Durch Einstellung deaktiviert"
+
+msgid "Gallery Assets"
+msgstr "Galerie-Assets"
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Local Mirror"
+msgstr "Lokaler Spiegel"
+
+msgid "Local Mirror Files"
+msgstr "Lokale Spiegeldateien"
+
+msgid "Mirrored Legacy Shims"
+msgstr "Gespiegelte Legacy-Shims"
+
+msgid "Mirrored Text Font CSS"
+msgstr "Gespiegeltes Textschrift-CSS"
+
+msgid "Mirrored Title Font CSS"
+msgstr "Gespiegeltes Titelschrift-CSS"
+
+msgid "Missing"
+msgstr "Fehlt"
+
+msgid "Modernizr"
+msgstr "Modernizr"
+
+msgid "Performance Diagnostics"
+msgstr "Leistungsdiagnose"
+
+msgid "Preloader"
+msgstr "Preloader"
+
+msgid "Present"
+msgstr "Vorhanden"
+
+msgid "Privacy Profile"
+msgstr "Datenschutzprofil"
+
+msgid "Slider Assets"
+msgstr "Slider-Assets"
+
+msgid "Strict"
+msgstr "Strikt"
+

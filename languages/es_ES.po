@@ -1249,3 +1249,60 @@ msgstr "Imagen de logo del esquema"
 msgid "Use Social URLs As sameAs"
 msgstr "Usar URLs sociales como sameAs"
 
+msgid "Allowed by setting"
+msgstr "Permitido por configuración"
+
+msgid "Conditional Assets"
+msgstr "Recursos condicionales"
+
+msgid "Disabled"
+msgstr "Desactivado"
+
+msgid "Disabled by setting"
+msgstr "Desactivado por configuración"
+
+msgid "Gallery Assets"
+msgstr "Recursos de galería"
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Local Mirror"
+msgstr "Espejo local"
+
+msgid "Local Mirror Files"
+msgstr "Archivos de espejo local"
+
+msgid "Mirrored Legacy Shims"
+msgstr "Shims heredados reflejados"
+
+msgid "Mirrored Text Font CSS"
+msgstr "CSS de fuente de texto reflejada"
+
+msgid "Mirrored Title Font CSS"
+msgstr "CSS de fuente de título reflejada"
+
+msgid "Missing"
+msgstr "Falta"
+
+msgid "Modernizr"
+msgstr "Modernizr"
+
+msgid "Performance Diagnostics"
+msgstr "Diagnóstico de rendimiento"
+
+msgid "Preloader"
+msgstr "Precargador"
+
+msgid "Present"
+msgstr "Presente"
+
+msgid "Privacy Profile"
+msgstr "Perfil de privacidad"
+
+msgid "Slider Assets"
+msgstr "Recursos de slider"
+
+msgid "Strict"
+msgstr "Estricto"
+

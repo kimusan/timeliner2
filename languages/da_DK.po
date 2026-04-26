@@ -1249,3 +1249,60 @@ msgstr "Schema-logobillede"
 msgid "Use Social URLs As sameAs"
 msgstr "Brug sociale URL'er som sameAs"
 
+msgid "Allowed by setting"
+msgstr "Tilladt af indstilling"
+
+msgid "Conditional Assets"
+msgstr "Betingede assets"
+
+msgid "Disabled"
+msgstr "Deaktiveret"
+
+msgid "Disabled by setting"
+msgstr "Deaktiveret af indstilling"
+
+msgid "Gallery Assets"
+msgstr "Galleri-assets"
+
+msgid "Google Fonts"
+msgstr "Google Fonts"
+
+msgid "Local Mirror"
+msgstr "Lokal spejling"
+
+msgid "Local Mirror Files"
+msgstr "Lokale spejlfiler"
+
+msgid "Mirrored Legacy Shims"
+msgstr "Spejlede legacy-shims"
+
+msgid "Mirrored Text Font CSS"
+msgstr "Spejlet tekstskrift-CSS"
+
+msgid "Mirrored Title Font CSS"
+msgstr "Spejlet titelskrift-CSS"
+
+msgid "Missing"
+msgstr "Mangler"
+
+msgid "Modernizr"
+msgstr "Modernizr"
+
+msgid "Performance Diagnostics"
+msgstr "Ydelsesdiagnostik"
+
+msgid "Preloader"
+msgstr "Preloader"
+
+msgid "Present"
+msgstr "Til stede"
+
+msgid "Privacy Profile"
+msgstr "Privatlivsprofil"
+
+msgid "Slider Assets"
+msgstr "Slider-assets"
+
+msgid "Strict"
+msgstr "Streng"
+

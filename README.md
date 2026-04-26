@@ -88,6 +88,7 @@ You can now manage:
   - `Strict`: blocks third-party requests (Google Fonts, legacy CDN shims, map embeds)
   - `Local Mirror`: uses locally mirrored copies of supported external assets
 - SEO social metadata defaults (Open Graph + X card + fallback image)
+- JSON-LD schema controls (Organization/Person + WebSite, SearchAction, sameAs)
 
 ## Contact Page Enhancements
 

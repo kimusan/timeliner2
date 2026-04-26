@@ -1207,3 +1207,45 @@ msgstr "Streng blokerer tredjeparts-assets. Lokal spejling bruger lokalt cachede
 msgid "You do not have permission to perform this action."
 msgstr "Du har ikke tilladelse til at udføre denne handling."
 
+msgid "Additional sameAs URLs"
+msgstr "Yderligere sameAs-URL'er"
+
+msgid "Enable JSON-LD Schema"
+msgstr "Aktiver JSON-LD-schema"
+
+msgid "Entity Name"
+msgstr "Entitetsnavn"
+
+msgid "Entity Type"
+msgstr "Entitetstype"
+
+msgid "Include SearchAction Schema"
+msgstr "Inkluder SearchAction-schema"
+
+msgid "Leave empty to use SEO description."
+msgstr "Lad stå tomt for at bruge SEO-beskrivelsen."
+
+msgid "Leave empty to use the site title."
+msgstr "Lad stå tomt for at bruge websitets titel."
+
+msgid "One URL per line."
+msgstr "En URL pr. linje."
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Person"
+msgstr "Person"
+
+msgid "Schema"
+msgstr "Schema"
+
+msgid "Schema Description"
+msgstr "Schema-beskrivelse"
+
+msgid "Schema Logo Image"
+msgstr "Schema-logobillede"
+
+msgid "Use Social URLs As sameAs"
+msgstr "Brug sociale URL'er som sameAs"
+

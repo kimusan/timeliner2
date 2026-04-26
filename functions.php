@@ -529,6 +529,111 @@ function timeliner_get_social_links() {
 	);
 }
 
+function timeliner_parse_sameas_urls( $value ) {
+	$value = (string) $value;
+	if ( '' === trim( $value ) ) {
+		return array();
+	}
+
+	$parts = preg_split( '/[\\r\\n,]+/', $value );
+	if ( ! is_array( $parts ) ) {
+		return array();
+	}
+
+	$urls = array();
+	foreach ( $parts as $part ) {
+		$url = esc_url_raw( trim( $part ) );
+		if ( '' !== $url ) {
+			$urls[] = $url;
+		}
+	}
+
+	return array_values( array_unique( $urls ) );
+}
+
+function timeliner_output_schema_jsonld() {
+	if ( ! timeliner_option_enabled( 'seo_enable_schema_jsonld' ) ) {
+		return;
+	}
+
+	$site_name = get_bloginfo( 'name' );
+	$home_url = home_url( '/' );
+	$entity_type = timeliner_get_option( 'schema_org_type' );
+	if ( ! in_array( $entity_type, array( 'Organization', 'Person' ), true ) ) {
+		$entity_type = 'Organization';
+	}
+
+	$entity_name = trim( timeliner_get_option( 'schema_org_name' ) );
+	if ( '' === $entity_name ) {
+		$entity_name = $site_name;
+	}
+
+	$entity_description = trim( timeliner_get_option( 'schema_org_description' ) );
+	if ( '' === $entity_description ) {
+		$entity_description = trim( timeliner_get_option( 'seo_description' ) );
+	}
+
+	$entity_logo = timeliner_get_option( 'schema_org_logo' );
+	if ( '' === $entity_logo ) {
+		$entity_logo = timeliner_get_option( 'site_logo' );
+	}
+
+	$same_as = array();
+	if ( timeliner_option_enabled( 'schema_inherit_social_profiles' ) ) {
+		foreach ( timeliner_get_social_links() as $social_link ) {
+			if ( ! empty( $social_link['url'] ) ) {
+				$same_as[] = esc_url_raw( $social_link['url'] );
+			}
+		}
+	}
+	$same_as = array_merge( $same_as, timeliner_parse_sameas_urls( timeliner_get_option( 'schema_custom_sameas' ) ) );
+	$same_as = array_values( array_unique( array_filter( $same_as ) ) );
+
+	$entity_id = trailingslashit( $home_url ) . '#entity';
+	$website_id = trailingslashit( $home_url ) . '#website';
+
+	$entity = array(
+		'@type' => $entity_type,
+		'@id'   => $entity_id,
+		'name'  => $entity_name,
+		'url'   => $home_url,
+	);
+	if ( '' !== $entity_description ) {
+		$entity['description'] = $entity_description;
+	}
+	if ( '' !== $entity_logo ) {
+		$entity['logo'] = $entity_logo;
+	}
+	if ( ! empty( $same_as ) ) {
+		$entity['sameAs'] = $same_as;
+	}
+
+	$website = array(
+		'@type'     => 'WebSite',
+		'@id'       => $website_id,
+		'url'       => $home_url,
+		'name'      => $site_name,
+		'publisher' => array(
+			'@id' => $entity_id,
+		),
+	);
+	if ( timeliner_option_enabled( 'schema_enable_search_action' ) ) {
+		$website['potentialAction'] = array(
+			'@type'       => 'SearchAction',
+			'target'      => esc_url_raw( add_query_arg( 's', '{search_term_string}', home_url( '/' ) ) ),
+			'query-input' => 'required name=search_term_string',
+		);
+	}
+
+	$graph = array(
+		'@context' => 'https://schema.org',
+		'@graph'   => array( $entity, $website ),
+	);
+
+	echo "\n" . '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'timeliner_output_schema_jsonld', 7 );
+
 function timeliner_output_social_meta() {
 	if ( ! timeliner_option_enabled( 'seo_enable_social_meta' ) ) {
 		return;

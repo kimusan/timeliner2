@@ -1208,3 +1208,45 @@ msgstr ""
 msgid "You do not have permission to perform this action."
 msgstr ""
 
+msgid "Additional sameAs URLs"
+msgstr ""
+
+msgid "Enable JSON-LD Schema"
+msgstr ""
+
+msgid "Entity Name"
+msgstr ""
+
+msgid "Entity Type"
+msgstr ""
+
+msgid "Include SearchAction Schema"
+msgstr ""
+
+msgid "Leave empty to use SEO description."
+msgstr ""
+
+msgid "Leave empty to use the site title."
+msgstr ""
+
+msgid "One URL per line."
+msgstr ""
+
+msgid "Organization"
+msgstr ""
+
+msgid "Person"
+msgstr ""
+
+msgid "Schema"
+msgstr ""
+
+msgid "Schema Description"
+msgstr ""
+
+msgid "Schema Logo Image"
+msgstr ""
+
+msgid "Use Social URLs As sameAs"
+msgstr ""
+

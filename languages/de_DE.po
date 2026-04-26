@@ -1207,3 +1207,45 @@ msgstr "Strikt blockiert Drittanbieter-Assets. Lokaler Spiegel verwendet lokal z
 msgid "You do not have permission to perform this action."
 msgstr "Sie sind nicht berechtigt, diese Aktion auszuführen."
 
+msgid "Additional sameAs URLs"
+msgstr "Zusätzliche sameAs-URLs"
+
+msgid "Enable JSON-LD Schema"
+msgstr "JSON-LD-Schema aktivieren"
+
+msgid "Entity Name"
+msgstr "Entitätsname"
+
+msgid "Entity Type"
+msgstr "Entitätstyp"
+
+msgid "Include SearchAction Schema"
+msgstr "SearchAction-Schema einbeziehen"
+
+msgid "Leave empty to use SEO description."
+msgstr "Leer lassen, um die SEO-Beschreibung zu verwenden."
+
+msgid "Leave empty to use the site title."
+msgstr "Leer lassen, um den Website-Titel zu verwenden."
+
+msgid "One URL per line."
+msgstr "Eine URL pro Zeile."
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Person"
+msgstr "Person"
+
+msgid "Schema"
+msgstr "Schema"
+
+msgid "Schema Description"
+msgstr "Schema-Beschreibung"
+
+msgid "Schema Logo Image"
+msgstr "Schema-Logo-Bild"
+
+msgid "Use Social URLs As sameAs"
+msgstr "Soziale URLs als sameAs verwenden"
+

@@ -41,6 +41,14 @@ function timeliner_default_options() {
 		'seo_og_type' => 'website',
 		'seo_twitter_card' => 'summary_large_image',
 		'seo_social_image' => '',
+		'seo_enable_schema_jsonld' => '1',
+		'schema_org_type' => 'Organization',
+		'schema_org_name' => '',
+		'schema_org_logo' => '',
+		'schema_org_description' => '',
+		'schema_enable_search_action' => '1',
+		'schema_inherit_social_profiles' => '1',
+		'schema_custom_sameas' => '',
 		'footer_show_social' => '0',
 		'performance_disable_google_fonts' => '0',
 		'performance_disable_modernizr' => '0',
@@ -95,7 +103,10 @@ function timeliner_sanitize_options( $input ) {
 		'contact_show_social',
 		'contact_show_map',
 		'seo_enable_social_meta',
+		'seo_enable_schema_jsonld',
 		'footer_show_social',
+		'schema_enable_search_action',
+		'schema_inherit_social_profiles',
 		'performance_disable_google_fonts',
 		'performance_disable_modernizr',
 		'performance_disable_preloader',
@@ -129,6 +140,9 @@ function timeliner_sanitize_options( $input ) {
 			case 'seo_og_type':
 				$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
 				break;
+			case 'schema_org_type':
+				$output[ $key ] = in_array( $value, array( 'Organization', 'Person' ), true ) ? $value : 'Organization';
+				break;
 			case 'seo_twitter_card':
 				$output[ $key ] = in_array( $value, array( 'summary', 'summary_large_image' ), true ) ? $value : 'summary_large_image';
 				break;
@@ -146,6 +160,8 @@ function timeliner_sanitize_options( $input ) {
 			case 'seo_description':
 			case 'footer_copyrights':
 			case 'contact_address':
+			case 'schema_org_description':
+			case 'schema_custom_sameas':
 				$output[ $key ] = sanitize_textarea_field( $value );
 				break;
 			case 'site_logo':
@@ -154,6 +170,7 @@ function timeliner_sanitize_options( $input ) {
 			case 'body_bg_image':
 			case 'contact_map_embed_url':
 			case 'seo_social_image':
+			case 'schema_org_logo':
 			case 'social_facebook':
 			case 'social_x':
 			case 'social_linkedin':
@@ -325,6 +342,58 @@ function timeliner_option_tabs() {
 					'id' => 'seo_social_image',
 					'label' => __( 'Default Social Share Image', 'timeliner' ),
 					'type' => 'media',
+				),
+			),
+		),
+		'schema' => array(
+			'title' => __( 'Schema', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'seo_enable_schema_jsonld',
+					'label' => __( 'Enable JSON-LD Schema', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'schema_org_type',
+					'label' => __( 'Entity Type', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'Organization' => __( 'Organization', 'timeliner' ),
+						'Person' => __( 'Person', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'schema_org_name',
+					'label' => __( 'Entity Name', 'timeliner' ),
+					'type' => 'text',
+					'description' => __( 'Leave empty to use the site title.', 'timeliner' ),
+				),
+				array(
+					'id' => 'schema_org_logo',
+					'label' => __( 'Schema Logo Image', 'timeliner' ),
+					'type' => 'media',
+				),
+				array(
+					'id' => 'schema_org_description',
+					'label' => __( 'Schema Description', 'timeliner' ),
+					'type' => 'textarea',
+					'description' => __( 'Leave empty to use SEO description.', 'timeliner' ),
+				),
+				array(
+					'id' => 'schema_enable_search_action',
+					'label' => __( 'Include SearchAction Schema', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'schema_inherit_social_profiles',
+					'label' => __( 'Use Social URLs As sameAs', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'schema_custom_sameas',
+					'label' => __( 'Additional sameAs URLs', 'timeliner' ),
+					'type' => 'textarea',
+					'description' => __( 'One URL per line.', 'timeliner' ),
 				),
 			),
 		),

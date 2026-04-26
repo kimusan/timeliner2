@@ -1207,3 +1207,45 @@ msgstr "El modo estricto bloquea recursos de terceros. Espejo local usa copias e
 msgid "You do not have permission to perform this action."
 msgstr "No tienes permiso para realizar esta acción."
 
+msgid "Additional sameAs URLs"
+msgstr "URLs sameAs adicionales"
+
+msgid "Enable JSON-LD Schema"
+msgstr "Activar esquema JSON-LD"
+
+msgid "Entity Name"
+msgstr "Nombre de entidad"
+
+msgid "Entity Type"
+msgstr "Tipo de entidad"
+
+msgid "Include SearchAction Schema"
+msgstr "Incluir esquema SearchAction"
+
+msgid "Leave empty to use SEO description."
+msgstr "Déjalo vacío para usar la descripción SEO."
+
+msgid "Leave empty to use the site title."
+msgstr "Déjalo vacío para usar el título del sitio."
+
+msgid "One URL per line."
+msgstr "Una URL por línea."
+
+msgid "Organization"
+msgstr "Organización"
+
+msgid "Person"
+msgstr "Persona"
+
+msgid "Schema"
+msgstr "Esquema"
+
+msgid "Schema Description"
+msgstr "Descripción del esquema"
+
+msgid "Schema Logo Image"
+msgstr "Imagen de logo del esquema"
+
+msgid "Use Social URLs As sameAs"
+msgstr "Usar URLs sociales como sameAs"
+

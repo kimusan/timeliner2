@@ -211,6 +211,46 @@ function timeliner_privacy_mode_is_mirror() {
 	return 'mirror' === timeliner_privacy_mode_profile();
 }
 
+function timeliner_post_uses_gallery_features( $post ) {
+	if ( ! ( $post instanceof WP_Post ) ) {
+		return false;
+	}
+
+	$content = (string) $post->post_content;
+	$post_format = get_post_format( $post );
+	if ( in_array( $post_format, array( 'gallery', 'image' ), true ) ) {
+		return true;
+	}
+
+	if ( false !== strpos( $content, 'gallery-slider' ) || false !== strpos( $content, 'post-slider' ) || false !== strpos( $content, 'class="gallery"' ) ) {
+		return true;
+	}
+
+	if ( has_shortcode( $content, 'gallery' ) ) {
+		return true;
+	}
+
+	if ( function_exists( 'has_block' ) && has_block( 'core/gallery', $post ) ) {
+		return true;
+	}
+
+	return false;
+}
+
+function timeliner_collection_uses_gallery_features( $posts ) {
+	if ( ! is_array( $posts ) || empty( $posts ) ) {
+		return false;
+	}
+
+	foreach ( $posts as $post ) {
+		if ( timeliner_post_uses_gallery_features( $post ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
 function timeliner_local_mirror_dir_path() {
 	return trailingslashit( get_template_directory() ) . 'assets/local-mirror/';
 }
@@ -416,32 +456,21 @@ function timeliner_handle_refresh_local_mirror() {
 add_action( 'admin_post_timeliner_refresh_local_mirror', 'timeliner_handle_refresh_local_mirror' );
 
 function timeliner_current_view_uses_gallery_features() {
-	if ( ! is_singular() ) {
-		return true;
+	if ( is_singular() ) {
+		$post = get_post();
+		return timeliner_post_uses_gallery_features( $post );
 	}
 
-	$post = get_post();
-	if ( ! ( $post instanceof WP_Post ) ) {
-		return false;
+	global $wp_query;
+	if ( isset( $wp_query ) && $wp_query instanceof WP_Query && isset( $wp_query->posts ) ) {
+		return timeliner_collection_uses_gallery_features( $wp_query->posts );
 	}
 
-	if ( has_shortcode( $post->post_content, 'gallery' ) ) {
-		return true;
-	}
-
-	if ( function_exists( 'has_block' ) && has_block( 'core/gallery', $post ) ) {
-		return true;
-	}
-
-	$post_format = get_post_format( $post );
-	return in_array( $post_format, array( 'gallery', 'image' ), true );
+	// If we cannot inspect queried posts reliably, keep feature assets enabled as fallback.
+	return true;
 }
 
 function timeliner_current_view_uses_slider_features() {
-	if ( ! is_singular() ) {
-		return true;
-	}
-
 	return timeliner_current_view_uses_gallery_features();
 }
 

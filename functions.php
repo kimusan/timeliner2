@@ -9,6 +9,7 @@
 require_once( locate_template( 'includes/widgets.php' ) );
 require_once( locate_template( 'includes/fonts.php' ) );
 require_once( locate_template( 'includes/gallery.php' ) );
+require_once( locate_template( 'includes/block-patterns.php' ) );
 require_once( locate_template( 'includes/native-options.php' ) );
 require_once( locate_template( 'includes/customizer.php' ) );
 require_once( locate_template( 'includes/native-post-meta.php' ) );

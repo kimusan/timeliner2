@@ -1357,3 +1357,87 @@ msgstr "Privacidad primero"
 msgid "Reduces payload and effects while keeping core media features."
 msgstr "Reduce carga y efectos manteniendo funciones multimedia principales."
 
+msgid "A clean hero section for timeline and blog intros."
+msgstr "Una sección hero limpia para introducciones de cronología y blog."
+
+msgid "A compact contact section with a clear call to action button."
+msgstr "Una sección de contacto compacta con un botón de llamada a la acción claro."
+
+msgid "An introduction block for key timeline milestones."
+msgstr "Un bloque de introducción para hitos clave de la cronología."
+
+msgid "Author Spotlight"
+msgstr "Autor destacado"
+
+msgid "Contact Call To Action"
+msgstr "Llamada a la acción de contacto"
+
+msgid "Contact Us"
+msgstr "Contáctanos"
+
+msgid "Expanded into new categories and guest authors"
+msgstr "Expandido a nuevas categorías y autores invitados"
+
+msgid "Explore Timeline"
+msgstr "Explorar cronología"
+
+msgid "Get In Touch"
+msgstr "Ponte en contacto"
+
+msgid "Have Something To Share?"
+msgstr "¿Tienes algo que compartir?"
+
+msgid "Hero Intro"
+msgstr "Intro hero"
+
+msgid "Highlight an author profile with text and image."
+msgstr "Destaca un perfil de autor con texto e imagen."
+
+msgid "Introduce the author behind your timeline with a short bio and profile link."
+msgstr "Presenta al autor detrás de tu cronología con una breve biografía y enlace al perfil."
+
+msgid "Invite visitors to subscribe with a simple CTA block."
+msgstr "Invita a los visitantes a suscribirse con un bloque CTA simple."
+
+msgid "Invite your readers to get in touch directly from your content flow."
+msgstr "Invita a tus lectores a ponerse en contacto directamente desde tu flujo de contenido."
+
+msgid "Modernized theme and improved performance"
+msgstr "Tema modernizado y rendimiento mejorado"
+
+msgid "Newsletter Call To Action"
+msgstr "Llamada a la acción del boletín"
+
+msgid "Project founded and first entries published"
+msgstr "Proyecto fundado y primeras entradas publicadas"
+
+msgid "Read About The Author"
+msgstr "Leer sobre el autor"
+
+msgid "Read The Blog"
+msgstr "Leer el blog"
+
+msgid "Stay Updated"
+msgstr "Mantente al día"
+
+msgid "Summarize key milestones before readers dive into individual posts."
+msgstr "Resume hitos clave antes de que los lectores entren en publicaciones individuales."
+
+msgid "Tell Your Story In Time"
+msgstr "Cuenta tu historia en el tiempo"
+
+msgid "Timeline Intro"
+msgstr "Intro de cronología"
+
+msgid "Timeline Introduction"
+msgstr "Introducción de cronología"
+
+msgid "Timeliner Patterns"
+msgstr "Patrones Timeliner"
+
+msgid "Use this hero section to introduce your timeline and guide visitors to your latest stories."
+msgstr "Usa esta sección hero para presentar tu cronología y guiar a los visitantes a tus historias más recientes."
+
+msgid "Use your newsletter or subscribe page URL to keep readers connected with every new story."
+msgstr "Usa la URL de tu boletín o página de suscripción para mantener a los lectores conectados con cada nueva historia."
+

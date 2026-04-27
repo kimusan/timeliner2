@@ -88,6 +88,7 @@ You can now manage:
 - Query-aware conditional loading for gallery/slider assets based on currently queried content
 - Performance diagnostics panel in theme settings (asset toggles + local mirror health)
 - One-click performance profiles: `Balanced`, `Fast`, `Privacy First`
+- Timeliner block pattern category with starter content patterns
 - Privacy mode profiles:
   - `Strict`: blocks third-party requests (Google Fonts, legacy CDN shims, map embeds)
   - `Local Mirror`: uses locally mirrored copies of supported external assets

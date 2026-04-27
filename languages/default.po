@@ -1358,3 +1358,87 @@ msgstr ""
 msgid "Reduces payload and effects while keeping core media features."
 msgstr ""
 
+msgid "A clean hero section for timeline and blog intros."
+msgstr ""
+
+msgid "A compact contact section with a clear call to action button."
+msgstr ""
+
+msgid "An introduction block for key timeline milestones."
+msgstr ""
+
+msgid "Author Spotlight"
+msgstr ""
+
+msgid "Contact Call To Action"
+msgstr ""
+
+msgid "Contact Us"
+msgstr ""
+
+msgid "Expanded into new categories and guest authors"
+msgstr ""
+
+msgid "Explore Timeline"
+msgstr ""
+
+msgid "Get In Touch"
+msgstr ""
+
+msgid "Have Something To Share?"
+msgstr ""
+
+msgid "Hero Intro"
+msgstr ""
+
+msgid "Highlight an author profile with text and image."
+msgstr ""
+
+msgid "Introduce the author behind your timeline with a short bio and profile link."
+msgstr ""
+
+msgid "Invite visitors to subscribe with a simple CTA block."
+msgstr ""
+
+msgid "Invite your readers to get in touch directly from your content flow."
+msgstr ""
+
+msgid "Modernized theme and improved performance"
+msgstr ""
+
+msgid "Newsletter Call To Action"
+msgstr ""
+
+msgid "Project founded and first entries published"
+msgstr ""
+
+msgid "Read About The Author"
+msgstr ""
+
+msgid "Read The Blog"
+msgstr ""
+
+msgid "Stay Updated"
+msgstr ""
+
+msgid "Summarize key milestones before readers dive into individual posts."
+msgstr ""
+
+msgid "Tell Your Story In Time"
+msgstr ""
+
+msgid "Timeline Intro"
+msgstr ""
+
+msgid "Timeline Introduction"
+msgstr ""
+
+msgid "Timeliner Patterns"
+msgstr ""
+
+msgid "Use this hero section to introduce your timeline and guide visitors to your latest stories."
+msgstr ""
+
+msgid "Use your newsletter or subscribe page URL to keep readers connected with every new story."
+msgstr ""
+

@@ -41,6 +41,8 @@ Exit criteria:
 
 ## Milestone 3: Block Pattern Pack (`M`)
 
+Status: In progress (initial pattern set added)
+
 Scope:
 - Register theme-specific pattern category and starter patterns:
   - Hero intro

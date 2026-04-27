@@ -1357,3 +1357,87 @@ msgstr "Privatliv først"
 msgid "Reduces payload and effects while keeping core media features."
 msgstr "Reducerer payload og effekter, mens centrale mediefunktioner bevares."
 
+msgid "A clean hero section for timeline and blog intros."
+msgstr "En enkel hero-sektion til tidslinje- og blogintroduktioner."
+
+msgid "A compact contact section with a clear call to action button."
+msgstr "En kompakt kontaktsektion med en tydelig call-to-action-knap."
+
+msgid "An introduction block for key timeline milestones."
+msgstr "En introduktionsblok til vigtige milepæle på tidslinjen."
+
+msgid "Author Spotlight"
+msgstr "Forfatterfokus"
+
+msgid "Contact Call To Action"
+msgstr "Kontakt-call to action"
+
+msgid "Contact Us"
+msgstr "Kontakt os"
+
+msgid "Expanded into new categories and guest authors"
+msgstr "Udvidet med nye kategorier og gæsteforfattere"
+
+msgid "Explore Timeline"
+msgstr "Udforsk tidslinjen"
+
+msgid "Get In Touch"
+msgstr "Tag kontakt"
+
+msgid "Have Something To Share?"
+msgstr "Har du noget at dele?"
+
+msgid "Hero Intro"
+msgstr "Hero-intro"
+
+msgid "Highlight an author profile with text and image."
+msgstr "Fremhæv en forfatterprofil med tekst og billede."
+
+msgid "Introduce the author behind your timeline with a short bio and profile link."
+msgstr "Introducer forfatteren bag din tidslinje med en kort bio og profillink."
+
+msgid "Invite visitors to subscribe with a simple CTA block."
+msgstr "Inviter besøgende til at abonnere med en enkel CTA-blok."
+
+msgid "Invite your readers to get in touch directly from your content flow."
+msgstr "Inviter dine læsere til at tage kontakt direkte fra dit indholdsflow."
+
+msgid "Modernized theme and improved performance"
+msgstr "Moderniseret tema og forbedret ydeevne"
+
+msgid "Newsletter Call To Action"
+msgstr "Nyhedsbrev-call to action"
+
+msgid "Project founded and first entries published"
+msgstr "Projekt grundlagt og første indlæg publiceret"
+
+msgid "Read About The Author"
+msgstr "Læs om forfatteren"
+
+msgid "Read The Blog"
+msgstr "Læs bloggen"
+
+msgid "Stay Updated"
+msgstr "Hold dig opdateret"
+
+msgid "Summarize key milestones before readers dive into individual posts."
+msgstr "Opsummer vigtige milepæle før læserne dykker ned i de enkelte indlæg."
+
+msgid "Tell Your Story In Time"
+msgstr "Fortæl din historie over tid"
+
+msgid "Timeline Intro"
+msgstr "Tidslinje-intro"
+
+msgid "Timeline Introduction"
+msgstr "Introduktion til tidslinje"
+
+msgid "Timeliner Patterns"
+msgstr "Timeliner-mønstre"
+
+msgid "Use this hero section to introduce your timeline and guide visitors to your latest stories."
+msgstr "Brug denne hero-sektion til at introducere din tidslinje og guide besøgende til dine seneste historier."
+
+msgid "Use your newsletter or subscribe page URL to keep readers connected with every new story."
+msgstr "Brug URL til dit nyhedsbrev eller din abonnementside for at holde læserne forbundet med hver ny historie."
+

@@ -220,28 +220,34 @@ jQuery(document).ready(function($){
 	});	
 		
 	/* contact script */
-	$('.send-contact').click(function(e){
+	$('.contact-form').on('submit', function(e){
 		e.preventDefault();
-		
+		var $form = $(this);
+		var $submit = $form.find('.send-contact');
+		$submit.prop('disabled', true).attr('aria-busy', 'true');
+
 		$.ajax({
 			url: ajaxUrl,
 			method: "POST",
 			data: {
 				action: 'contact',
-				name: $('.name').val(),
-				email: $('.email').val(),
-				subject: $('.subject').val(),
-				message: $('.message').val(),
+				name: $form.find('.name').val(),
+				email: $form.find('.email').val(),
+				subject: $form.find('.subject').val(),
+				message: $form.find('.message').val(),
 				nonce: ajaxNonce
 			},
 			dataType: "JSON",
 			success: function( response ){
 				if( !response.error ){
-					$('.send_result').html( '<div class="alert alert-success" role="alert"><span class="fa fa-check-circle"></span> '+response.success+'</div>' );
+					$form.find('.send_result').html( '<div class="alert alert-success" role="alert"><span class="fa fa-check-circle"></span> '+response.success+'</div>' );
 				}
 				else{
-					$('.send_result').html( '<div class="alert alert-danger" role="alert"><span class="fa fa-times-circle"></span> '+response.error+'</div>' );
+					$form.find('.send_result').html( '<div class="alert alert-danger" role="alert"><span class="fa fa-times-circle"></span> '+response.error+'</div>' );
 				}
+			},
+			complete: function(){
+				$submit.prop('disabled', false).removeAttr('aria-busy');
 			}
 		})
 	});

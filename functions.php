@@ -1980,7 +1980,7 @@ function timeliner_password_form() {
 	$label = 'pwbox-'.( empty( $post->ID ) ? rand() : $post->ID );
 	$form = '<form class="protected-post-form" action="' . site_url() . '/wp-login.php?action=postpass" method="post">
 				' . __( "This post is password protected. To view it please enter your password below:", "timeliner" ) . '
-				<label for="' . $label . '">' . __( "Password:", "timeliner" ) . ' </label><div class="timeliner-form"><input name="post_password" class="form-control" id="' . $label . '" type="password" /><a class="btn btn-default submit_form"><i class="fa fa-sign-in"></i></a></div>
+				<label for="' . $label . '">' . __( "Password:", "timeliner" ) . ' </label><div class="timeliner-form"><input name="post_password" class="form-control" id="' . $label . '" type="password" /><button type="submit" class="btn btn-default submit_form" aria-label="' . esc_attr__( "Password:", "timeliner" ) . '"><i class="fa fa-sign-in" aria-hidden="true"></i></button></div>
 			</form>
 	';
 	return $form;

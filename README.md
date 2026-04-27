@@ -22,6 +22,7 @@ This fork keeps the visual design of Timeliner while modernizing internals for c
 - Image previews in settings UI
 - Theme foundations via `theme.json`
 - Improved security/sanitization in options and AJAX handlers
+- Accessibility baseline improvements (visible keyboard focus, reduced-motion handling, better form semantics)
 - Better resilience around optional legacy components
 - Additional widget area in top menu (right side)
 - Translation catalogs for:

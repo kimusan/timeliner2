@@ -60,6 +60,20 @@ body {
 	overflow-x: hidden;
 }
 
+.screen-reader-text{
+	border: 0;
+	clip: rect(1px, 1px, 1px, 1px);
+	-webkit-clip-path: inset(50%);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal !important;
+}
+
 a, a:hover, a:focus, a:active, a:visited{
 	color: #E74C3C;
 	text-decoration: none;
@@ -68,6 +82,16 @@ a, a:hover, a:focus, a:active, a:visited{
 	-ms-transition: all 0.2s linear;
 	-o-transition: all 0.2s linear;
 	transition: all 0.2s linear;	
+}
+
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus,
+.btn:focus{
+	outline: 2px solid #E74C3C;
+	outline-offset: 2px;
 }
 
 .grey-link{
@@ -1331,7 +1355,9 @@ a img.aligncenter {
 	-webkit-box-shadow: none;
 }
 
-.form-submit #submit{
+.form-submit #submit,
+.form-submit .send-contact,
+.form-submit button{
 	border: none;
 	background: #E74C3C;
 	color: #ffffff;
@@ -1348,7 +1374,9 @@ a img.aligncenter {
 	line-height: 24px;
 }
 
-.form-submit #submit:hover, .form-submit #submit:focus, .form-submit #submit:active{
+.form-submit #submit:hover, .form-submit #submit:focus, .form-submit #submit:active,
+.form-submit .send-contact:hover, .form-submit .send-contact:focus, .form-submit .send-contact:active,
+.form-submit button:hover, .form-submit button:focus, .form-submit button:active{
 	background: #454545;
 	color: #ffffff;
 }
@@ -1563,6 +1591,10 @@ a img.aligncenter {
 
 .sub_result{
 	margin-top: 15px;
+}
+
+.send_result{
+	margin-top: 10px;
 }
 
 .alert{
@@ -1841,3 +1873,21 @@ a img.aligncenter {
 
 
 /* END GALLERY */
+
+@media (prefers-reduced-motion: reduce){
+	*,
+	*:before,
+	*:after{
+		-webkit-animation-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+		-webkit-animation-iteration-count: 1 !important;
+		animation-iteration-count: 1 !important;
+		-webkit-transition-duration: 0.01ms !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+
+	.spinner-wrap{
+		display: none !important;
+	}
+}

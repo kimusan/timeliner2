@@ -80,6 +80,8 @@ Exit criteria:
 
 ## Milestone 6: Accessibility Pack (`M`)
 
+Status: In progress (focus states, reduced-motion handling, and form semantics updated)
+
 Scope:
 - Improve keyboard focus and contrast edge cases
 - Add reduced-motion handling where animation exists

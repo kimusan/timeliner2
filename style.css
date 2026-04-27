@@ -1233,6 +1233,31 @@ a.post-title:focus,
 	min-width: 140px;
 }
 
+.related-posts-list{
+	margin-top: 10px;
+}
+
+.related-post-item{
+	margin-bottom: 15px;
+}
+
+.related-post-thumb{
+	display: block;
+	margin-bottom: 8px;
+}
+
+.related-post-title-link{
+	display: block;
+	font-weight: 700;
+	line-height: 1.4;
+	margin-bottom: 2px;
+}
+
+.related-post-date{
+	display: block;
+	color: #888888;
+}
+
 /* =WordPress Core
 -------------------------------------------------------------- */
 .alignnone {

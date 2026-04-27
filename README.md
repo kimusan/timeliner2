@@ -103,6 +103,7 @@ You can now manage:
 - Schema validation guidance in settings to streamline Rich Results and Schema.org checks
 - Timeline archive navigation mode setting (`Load More Button` or `Numbered Pagination`)
 - Optional timeline year filter control for archive views
+- Configurable related-posts section on single posts (same-category first with random fallback)
 
 ## Contact Page Enhancements
 

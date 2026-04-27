@@ -1542,3 +1542,33 @@ msgstr "Anvend filter"
 
 msgid "Clear Filter"
 msgstr "Ryd filter"
+
+msgid "Single"
+msgstr "Enkeltindlæg"
+
+msgid "Enable Related Posts Section"
+msgstr "Aktivér relaterede indlæg-sektion"
+
+msgid "Related Posts Source"
+msgstr "Kilde til relaterede indlæg"
+
+msgid "Same Categories First"
+msgstr "Samme kategorier først"
+
+msgid "Random Posts"
+msgstr "Tilfældige indlæg"
+
+msgid "Related Posts Count"
+msgstr "Antal relaterede indlæg"
+
+msgid "How many posts to show (1-6)."
+msgstr "Hvor mange indlæg der skal vises (1-6)."
+
+msgid "Related Section Heading"
+msgstr "Overskrift for relateret sektion"
+
+msgid "Leave empty to use default heading."
+msgstr "Lad stå tomt for at bruge standardoverskrift."
+
+msgid "Related Posts"
+msgstr "Relaterede indlæg"

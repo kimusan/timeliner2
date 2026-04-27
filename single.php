@@ -20,6 +20,15 @@ $post_pages = wp_link_pages(
 );
 
 timeliner_increase_views();
+$show_related_posts = timeliner_option_enabled( 'related_enable_on_single' );
+$related_posts = array();
+$related_heading = trim( timeliner_get_option( 'related_heading' ) );
+if ( '' === $related_heading ) {
+	$related_heading = __( 'Related Posts', 'timeliner' );
+}
+if ( $show_related_posts ) {
+	$related_posts = timeliner_get_related_posts( get_the_ID() );
+}
 ?>
 <section class="main-listing">
 	<div class="container">
@@ -147,9 +156,37 @@ timeliner_increase_views();
 							</div>
 						</div>
 					</div>
-				<?php endif; ?>
-				
-				<div class="white-block">
+					<?php endif; ?>
+
+					<?php if ( $show_related_posts && ! empty( $related_posts ) ) : ?>
+						<div class="white-block related-posts-block">
+							<div class="post-inner">
+								<div class="widget-title-wrap">
+									<h6 class="widget-title"><?php echo esc_html( $related_heading ); ?></h6>
+								</div>
+								<div class="row related-posts-list">
+									<?php foreach ( $related_posts as $related_post ) : ?>
+										<?php
+										$related_post_id = (int) $related_post->ID;
+										$related_post_title = get_the_title( $related_post_id );
+										$related_post_link = get_permalink( $related_post_id );
+										?>
+										<div class="col-sm-4 related-post-item">
+											<a class="related-post-thumb" href="<?php echo esc_url( $related_post_link ); ?>">
+												<?php echo get_the_post_thumbnail( $related_post_id, 'widget-thumbnail', array( 'class' => 'img-responsive' ) ); ?>
+											</a>
+											<a class="related-post-title-link" href="<?php echo esc_url( $related_post_link ); ?>">
+												<?php echo esc_html( $related_post_title ); ?>
+											</a>
+											<small class="related-post-date"><?php echo esc_html( get_the_date( '', $related_post_id ) ); ?></small>
+										</div>
+									<?php endforeach; ?>
+								</div>
+							</div>
+						</div>
+					<?php endif; ?>
+					
+					<div class="white-block">
 					<div class="post-inner">
 						<div class="widget-title-wrap">
 							<h6 class="widget-title">

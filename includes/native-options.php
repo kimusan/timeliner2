@@ -68,6 +68,10 @@ function timeliner_default_options() {
 			'image_skip_lazy_first_count' => '1',
 			'timeline_navigation_mode' => 'load_more',
 			'timeline_enable_year_filter' => '0',
+			'related_enable_on_single' => '1',
+			'related_mode' => 'taxonomy',
+			'related_posts_count' => '3',
+			'related_heading' => '',
 		);
 	}
 
@@ -127,6 +131,7 @@ function timeliner_sanitize_options( $input ) {
 			'performance_disable_slider_assets',
 			'performance_preload_key_images',
 			'timeline_enable_year_filter',
+			'related_enable_on_single',
 		);
 
 	foreach ( $defaults as $key => $default_value ) {
@@ -164,6 +169,12 @@ function timeliner_sanitize_options( $input ) {
 					break;
 				case 'timeline_navigation_mode':
 					$output[ $key ] = in_array( $value, array( 'load_more', 'pagination' ), true ) ? $value : 'load_more';
+					break;
+				case 'related_mode':
+					$output[ $key ] = in_array( $value, array( 'taxonomy', 'random' ), true ) ? $value : 'taxonomy';
+					break;
+				case 'related_posts_count':
+					$output[ $key ] = (string) max( 1, min( 6, absint( $value ) ) );
 					break;
 				case 'seo_og_type':
 					$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
@@ -608,6 +619,37 @@ function timeliner_option_tabs() {
 						'id' => 'timeline_enable_year_filter',
 						'label' => __( 'Enable Year Filter On Archives', 'timeliner' ),
 						'type' => 'checkbox',
+					),
+				),
+			),
+			'single' => array(
+				'title' => __( 'Single', 'timeliner' ),
+				'fields' => array(
+					array(
+						'id' => 'related_enable_on_single',
+						'label' => __( 'Enable Related Posts Section', 'timeliner' ),
+						'type' => 'checkbox',
+					),
+					array(
+						'id' => 'related_mode',
+						'label' => __( 'Related Posts Source', 'timeliner' ),
+						'type' => 'select',
+						'options' => array(
+							'taxonomy' => __( 'Same Categories First', 'timeliner' ),
+							'random' => __( 'Random Posts', 'timeliner' ),
+						),
+					),
+					array(
+						'id' => 'related_posts_count',
+						'label' => __( 'Related Posts Count', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( 'How many posts to show (1-6).', 'timeliner' ),
+					),
+					array(
+						'id' => 'related_heading',
+						'label' => __( 'Related Section Heading', 'timeliner' ),
+						'type' => 'text',
+						'description' => __( 'Leave empty to use default heading.', 'timeliner' ),
 					),
 				),
 			),

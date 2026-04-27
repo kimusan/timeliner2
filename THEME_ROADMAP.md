@@ -104,6 +104,8 @@ Exit criteria:
 
 ## Milestone 8: Related Content (`S`)
 
+Status: In progress (configurable related-posts section added for single posts)
+
 Scope:
 - Add configurable related posts section on singles
 - Support taxonomy-based and random fallback modes

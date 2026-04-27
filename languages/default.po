@@ -1543,3 +1543,33 @@ msgstr ""
 
 msgid "Clear Filter"
 msgstr ""
+
+msgid "Single"
+msgstr ""
+
+msgid "Enable Related Posts Section"
+msgstr ""
+
+msgid "Related Posts Source"
+msgstr ""
+
+msgid "Same Categories First"
+msgstr ""
+
+msgid "Random Posts"
+msgstr ""
+
+msgid "Related Posts Count"
+msgstr ""
+
+msgid "How many posts to show (1-6)."
+msgstr ""
+
+msgid "Related Section Heading"
+msgstr ""
+
+msgid "Leave empty to use default heading."
+msgstr ""
+
+msgid "Related Posts"
+msgstr ""

@@ -1710,6 +1710,61 @@ function timeliner_get_archive_year_options() {
 	);
 }
 
+function timeliner_get_related_posts( $post_id ) {
+	$post_id = absint( $post_id );
+	if ( $post_id <= 0 ) {
+		return array();
+	}
+
+	$count = absint( timeliner_get_option( 'related_posts_count' ) );
+	if ( $count < 1 ) {
+		$count = 3;
+	}
+	if ( $count > 6 ) {
+		$count = 6;
+	}
+
+	$mode = timeliner_get_option( 'related_mode' );
+	if ( ! in_array( $mode, array( 'taxonomy', 'random' ), true ) ) {
+		$mode = 'taxonomy';
+	}
+
+	$base_args = array(
+		'post_type' => 'post',
+		'post_status' => 'publish',
+		'post__not_in' => array( $post_id ),
+		'posts_per_page' => $count,
+		'ignore_sticky_posts' => true,
+		'no_found_rows' => true,
+	);
+
+	$posts = array();
+	if ( 'taxonomy' === $mode ) {
+		$category_ids = wp_get_post_categories( $post_id );
+		if ( ! empty( $category_ids ) ) {
+			$tax_query_args = $base_args;
+			$tax_query_args['category__in'] = array_map( 'absint', $category_ids );
+			$tax_query = new WP_Query( $tax_query_args );
+			if ( ! empty( $tax_query->posts ) ) {
+				$posts = $tax_query->posts;
+			}
+			wp_reset_postdata();
+		}
+	}
+
+	if ( empty( $posts ) ) {
+		$random_args = $base_args;
+		$random_args['orderby'] = 'rand';
+		$random_query = new WP_Query( $random_args );
+		if ( ! empty( $random_query->posts ) ) {
+			$posts = $random_query->posts;
+		}
+		wp_reset_postdata();
+	}
+
+	return is_array( $posts ) ? $posts : array();
+}
+
 
 /*======================CONTACT FUNCTIONS==============*/
 function timeliner_send_contact(){

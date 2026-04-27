@@ -1542,3 +1542,33 @@ msgstr "Aplicar filtro"
 
 msgid "Clear Filter"
 msgstr "Limpiar filtro"
+
+msgid "Single"
+msgstr "Entrada individual"
+
+msgid "Enable Related Posts Section"
+msgstr "Activar sección de entradas relacionadas"
+
+msgid "Related Posts Source"
+msgstr "Origen de entradas relacionadas"
+
+msgid "Same Categories First"
+msgstr "Mismas categorías primero"
+
+msgid "Random Posts"
+msgstr "Entradas aleatorias"
+
+msgid "Related Posts Count"
+msgstr "Cantidad de entradas relacionadas"
+
+msgid "How many posts to show (1-6)."
+msgstr "Cuántas entradas mostrar (1-6)."
+
+msgid "Related Section Heading"
+msgstr "Encabezado de la sección relacionada"
+
+msgid "Leave empty to use default heading."
+msgstr "Déjalo vacío para usar el encabezado predeterminado."
+
+msgid "Related Posts"
+msgstr "Entradas relacionadas"

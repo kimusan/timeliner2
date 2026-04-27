@@ -1542,3 +1542,33 @@ msgstr "Filter anwenden"
 
 msgid "Clear Filter"
 msgstr "Filter zurücksetzen"
+
+msgid "Single"
+msgstr "Einzelbeitrag"
+
+msgid "Enable Related Posts Section"
+msgstr "Bereich für verwandte Beiträge aktivieren"
+
+msgid "Related Posts Source"
+msgstr "Quelle für verwandte Beiträge"
+
+msgid "Same Categories First"
+msgstr "Zuerst gleiche Kategorien"
+
+msgid "Random Posts"
+msgstr "Zufällige Beiträge"
+
+msgid "Related Posts Count"
+msgstr "Anzahl verwandter Beiträge"
+
+msgid "How many posts to show (1-6)."
+msgstr "Wie viele Beiträge angezeigt werden sollen (1-6)."
+
+msgid "Related Section Heading"
+msgstr "Überschrift des Bereichs Verwandte Beiträge"
+
+msgid "Leave empty to use default heading."
+msgstr "Leer lassen, um die Standardüberschrift zu verwenden."
+
+msgid "Related Posts"
+msgstr "Verwandte Beiträge"

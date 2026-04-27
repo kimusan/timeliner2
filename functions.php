@@ -700,6 +700,216 @@ function timeliner_parse_sameas_urls( $value ) {
 	return array_values( array_unique( $urls ) );
 }
 
+function timeliner_collect_social_meta_context() {
+	$site_name = get_bloginfo( 'name' );
+	$site_description = get_bloginfo( 'description' );
+	$default_description = trim( timeliner_get_option( 'seo_description' ) );
+	$default_image = timeliner_get_option( 'seo_social_image' );
+	$fallback_image = timeliner_get_option( 'site_logo' );
+
+	if ( '' === $default_image && '' !== $fallback_image ) {
+		$default_image = $fallback_image;
+	}
+
+	$meta = array(
+		'title' => wp_get_document_title(),
+		'description' => $default_description,
+		'url' => home_url( '/' ),
+		'image' => $default_image,
+		'type' => 'website',
+	);
+
+	if ( is_front_page() || is_home() ) {
+		if ( '' === trim( $meta['description'] ) ) {
+			$meta['description'] = $site_description;
+		}
+	} elseif ( is_singular() ) {
+		$post_id = get_queried_object_id();
+		$meta['url'] = get_permalink( $post_id );
+		$meta['title'] = single_post_title( '', false );
+		$meta['type'] = 'article';
+
+		$excerpt = trim( wp_strip_all_tags( get_the_excerpt( $post_id ) ) );
+		if ( '' !== $excerpt ) {
+			$meta['description'] = $excerpt;
+		} else {
+			$content = get_post_field( 'post_content', $post_id );
+			$content = trim( wp_strip_all_tags( strip_shortcodes( (string) $content ) ) );
+			if ( '' !== $content ) {
+				$meta['description'] = wp_trim_words( $content, 30, '...' );
+			}
+		}
+
+		if ( has_post_thumbnail( $post_id ) ) {
+			$thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
+			if ( ! empty( $thumb_url ) ) {
+				$meta['image'] = $thumb_url;
+			}
+		}
+	} elseif ( is_search() ) {
+		$meta['title'] = sprintf(
+			/* translators: %s: search term */
+			__( 'Search results for "%s"', 'timeliner' ),
+			get_search_query()
+		);
+		$meta['description'] = sprintf(
+			/* translators: %s: site name */
+			__( 'Search results archive on %s.', 'timeliner' ),
+			$site_name
+		);
+		$meta['url'] = get_search_link();
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term = get_queried_object();
+		if ( $term && ! empty( $term->name ) ) {
+			$meta['title'] = $term->name;
+		}
+		$term_description = trim( wp_strip_all_tags( term_description() ) );
+		if ( '' !== $term_description ) {
+			$meta['description'] = $term_description;
+		} else {
+			$meta['description'] = sprintf(
+				/* translators: %s: site name */
+				__( 'Archive listing on %s.', 'timeliner' ),
+				$site_name
+			);
+		}
+		$term_link = get_term_link( $term );
+		if ( ! is_wp_error( $term_link ) ) {
+			$meta['url'] = $term_link;
+		}
+	} elseif ( is_author() ) {
+		$author = get_queried_object();
+		if ( $author && ! empty( $author->display_name ) ) {
+			$meta['title'] = $author->display_name;
+		}
+		$meta['description'] = sprintf(
+			/* translators: %s: site name */
+			__( 'Author archive on %s.', 'timeliner' ),
+			$site_name
+		);
+		$meta['url'] = get_author_posts_url( (int) get_query_var( 'author' ) );
+	} elseif ( is_date() ) {
+		$meta['description'] = sprintf(
+			/* translators: %s: site name */
+			__( 'Date-based archive on %s.', 'timeliner' ),
+			$site_name
+		);
+	} elseif ( is_404() ) {
+		$meta['title'] = __( 'Page not found', 'timeliner' );
+		$meta['description'] = sprintf(
+			/* translators: %s: site name */
+			__( 'The requested page could not be found on %s.', 'timeliner' ),
+			$site_name
+		);
+		$meta['url'] = home_url( '/' );
+	}
+
+	if ( '' === trim( $meta['description'] ) ) {
+		$meta['description'] = $site_description;
+	}
+
+	return $meta;
+}
+
+function timeliner_build_schema_breadcrumb_items() {
+	$items = array();
+	$position = 1;
+
+	$items[] = array(
+		'@type' => 'ListItem',
+		'position' => $position++,
+		'name' => get_bloginfo( 'name' ),
+		'item' => home_url( '/' ),
+	);
+
+	if ( is_singular() ) {
+		$post_id = get_queried_object_id();
+		if ( is_singular( 'post' ) ) {
+			$categories = get_the_category( $post_id );
+			if ( ! empty( $categories ) && ! is_wp_error( $categories ) ) {
+				$primary_category = $categories[0];
+				$category_parents = array_reverse( get_ancestors( $primary_category->term_id, 'category' ) );
+				foreach ( $category_parents as $parent_id ) {
+					$parent = get_term( $parent_id, 'category' );
+					if ( $parent && ! is_wp_error( $parent ) ) {
+						$items[] = array(
+							'@type' => 'ListItem',
+							'position' => $position++,
+							'name' => $parent->name,
+							'item' => get_term_link( $parent ),
+						);
+					}
+				}
+
+				$items[] = array(
+					'@type' => 'ListItem',
+					'position' => $position++,
+					'name' => $primary_category->name,
+					'item' => get_term_link( $primary_category ),
+				);
+			}
+		} elseif ( is_page() ) {
+			$ancestors = array_reverse( get_post_ancestors( $post_id ) );
+			foreach ( $ancestors as $ancestor_id ) {
+				$items[] = array(
+					'@type' => 'ListItem',
+					'position' => $position++,
+					'name' => get_the_title( $ancestor_id ),
+					'item' => get_permalink( $ancestor_id ),
+				);
+			}
+		}
+
+		$items[] = array(
+			'@type' => 'ListItem',
+			'position' => $position++,
+			'name' => get_the_title( $post_id ),
+			'item' => get_permalink( $post_id ),
+		);
+	} elseif ( is_category() || is_tag() || is_tax() ) {
+		$term = get_queried_object();
+		if ( $term instanceof WP_Term ) {
+			$taxonomy = get_taxonomy( $term->taxonomy );
+			if ( $taxonomy && ! empty( $taxonomy->labels->name ) ) {
+				$items[] = array(
+					'@type' => 'ListItem',
+					'position' => $position++,
+					'name' => $taxonomy->labels->name,
+					'item' => get_post_type_archive_link( 'post' ),
+				);
+			}
+			$items[] = array(
+				'@type' => 'ListItem',
+				'position' => $position++,
+				'name' => $term->name,
+				'item' => get_term_link( $term ),
+			);
+		}
+	} elseif ( is_home() || is_front_page() ) {
+		$items[] = array(
+			'@type' => 'ListItem',
+			'position' => $position++,
+			'name' => __( 'Blog', 'timeliner' ),
+			'item' => home_url( '/' ),
+		);
+	}
+
+	$items = array_values(
+		array_filter(
+			$items,
+			static function( $item ) {
+				return ! empty( $item['name'] ) && ! empty( $item['item'] ) && ! is_wp_error( $item['item'] );
+			}
+		)
+	);
+
+	foreach ( $items as $index => $item ) {
+		$items[ $index ]['position'] = $index + 1;
+	}
+
+	return $items;
+}
+
 function timeliner_output_schema_jsonld() {
 	if ( ! timeliner_option_enabled( 'seo_enable_schema_jsonld' ) ) {
 		return;
@@ -779,6 +989,51 @@ function timeliner_output_schema_jsonld() {
 		'@graph'   => array( $entity, $website ),
 	);
 
+	if ( timeliner_option_enabled( 'schema_enable_article_schema' ) && is_singular( 'post' ) ) {
+		$post_id = get_queried_object_id();
+		$article = array(
+			'@type' => 'Article',
+			'mainEntityOfPage' => get_permalink( $post_id ),
+			'headline' => get_the_title( $post_id ),
+			'datePublished' => get_post_time( 'c', false, $post_id ),
+			'dateModified' => get_post_modified_time( 'c', false, $post_id ),
+			'author' => array(
+				'@type' => 'Person',
+				'name' => get_the_author_meta( 'display_name', (int) get_post_field( 'post_author', $post_id ) ),
+			),
+			'publisher' => array(
+				'@id' => $entity_id,
+			),
+		);
+
+		$article_excerpt = trim( wp_strip_all_tags( get_the_excerpt( $post_id ) ) );
+		if ( '' !== $article_excerpt ) {
+			$article['description'] = $article_excerpt;
+		}
+
+		if ( has_post_thumbnail( $post_id ) ) {
+			$image_url = get_the_post_thumbnail_url( $post_id, 'full' );
+			if ( ! empty( $image_url ) ) {
+				$article['image'] = array(
+					'@type' => 'ImageObject',
+					'url' => $image_url,
+				);
+			}
+		}
+
+		$graph['@graph'][] = $article;
+	}
+
+	if ( timeliner_option_enabled( 'schema_enable_breadcrumb_schema' ) ) {
+		$breadcrumb_items = timeliner_build_schema_breadcrumb_items();
+		if ( ! empty( $breadcrumb_items ) ) {
+			$graph['@graph'][] = array(
+				'@type' => 'BreadcrumbList',
+				'itemListElement' => $breadcrumb_items,
+			);
+		}
+	}
+
 	echo "\n" . '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
 }
 add_action( 'wp_head', 'timeliner_output_schema_jsonld', 7 );
@@ -788,33 +1043,15 @@ function timeliner_output_social_meta() {
 		return;
 	}
 
-	$type = timeliner_get_option( 'seo_og_type' );
-	if ( is_singular() ) {
-		$type = 'article';
-	}
+	$context_meta = timeliner_collect_social_meta_context();
+	$type = in_array( $context_meta['type'], array( 'website', 'article' ), true ) ? $context_meta['type'] : timeliner_get_option( 'seo_og_type' );
 	if ( ! in_array( $type, array( 'website', 'article' ), true ) ) {
 		$type = 'website';
 	}
-
-	$title = wp_get_document_title();
-	$description = timeliner_get_option( 'seo_description' );
-	$url = home_url( '/' );
-	$image = timeliner_get_option( 'seo_social_image' );
-
-	if ( is_singular() ) {
-		$post_id = get_the_ID();
-		$url = get_permalink( $post_id );
-		$excerpt = trim( wp_strip_all_tags( get_the_excerpt( $post_id ) ) );
-		if ( '' !== $excerpt ) {
-			$description = $excerpt;
-		}
-		if ( has_post_thumbnail( $post_id ) ) {
-			$thumb_url = get_the_post_thumbnail_url( $post_id, 'full' );
-			if ( ! empty( $thumb_url ) ) {
-				$image = $thumb_url;
-			}
-		}
-	}
+	$title = $context_meta['title'];
+	$description = $context_meta['description'];
+	$url = $context_meta['url'];
+	$image = $context_meta['image'];
 
 	$twitter_card = timeliner_get_option( 'seo_twitter_card' );
 	if ( ! in_array( $twitter_card, array( 'summary', 'summary_large_image' ), true ) ) {

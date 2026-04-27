@@ -68,6 +68,8 @@ Exit criteria:
 
 ## Milestone 5: SEO & Schema Expansion (`M`)
 
+Status: In progress (context-aware social meta + optional Article/Breadcrumb schema added)
+
 Scope:
 - Extend JSON-LD with optional `Article` and `BreadcrumbList`
 - Improve fallback logic for title/description/image per page context

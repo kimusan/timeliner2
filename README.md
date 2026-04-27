@@ -66,6 +66,7 @@ You may still want to review:
 - Appearance
 - Typography
 - SEO
+- Schema
 - Integrations
 - Contact
 - Social
@@ -94,7 +95,9 @@ You can now manage:
   - `Strict`: blocks third-party requests (Google Fonts, legacy CDN shims, map embeds)
   - `Local Mirror`: uses locally mirrored copies of supported external assets
 - SEO social metadata defaults (Open Graph + X card + fallback image)
-- JSON-LD schema controls (Organization/Person + WebSite, SearchAction, sameAs)
+- Context-aware social metadata fallback logic for home, archive, search, singular, and 404 contexts
+- JSON-LD schema controls (Organization/Person + WebSite, SearchAction, sameAs, optional Article + BreadcrumbList)
+- Schema validation guidance in settings to streamline Rich Results and Schema.org checks
 
 ## Contact Page Enhancements
 

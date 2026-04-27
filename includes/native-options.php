@@ -50,6 +50,8 @@ function timeliner_default_options() {
 		'schema_org_description' => '',
 		'schema_enable_search_action' => '1',
 		'schema_inherit_social_profiles' => '1',
+		'schema_enable_article_schema' => '1',
+		'schema_enable_breadcrumb_schema' => '1',
 		'schema_custom_sameas' => '',
 		'footer_show_social' => '0',
 		'performance_disable_google_fonts' => '0',
@@ -113,6 +115,8 @@ function timeliner_sanitize_options( $input ) {
 		'footer_show_social',
 		'schema_enable_search_action',
 		'schema_inherit_social_profiles',
+		'schema_enable_article_schema',
+		'schema_enable_breadcrumb_schema',
 		'performance_disable_google_fonts',
 		'performance_disable_modernizr',
 		'performance_disable_preloader',
@@ -421,6 +425,16 @@ function timeliner_option_tabs() {
 					'type' => 'checkbox',
 				),
 				array(
+					'id' => 'schema_enable_article_schema',
+					'label' => __( 'Include Article Schema On Single Posts', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'schema_enable_breadcrumb_schema',
+					'label' => __( 'Include BreadcrumbList Schema', 'timeliner' ),
+					'type' => 'checkbox',
+				),
+				array(
 					'id' => 'schema_inherit_social_profiles',
 					'label' => __( 'Use Social URLs As sameAs', 'timeliner' ),
 					'type' => 'checkbox',
@@ -430,6 +444,12 @@ function timeliner_option_tabs() {
 					'label' => __( 'Additional sameAs URLs', 'timeliner' ),
 					'type' => 'textarea',
 					'description' => __( 'One URL per line.', 'timeliner' ),
+				),
+				array(
+					'id' => 'schema_validation_tips',
+					'label' => __( 'Schema Validation Tips', 'timeliner' ),
+					'type' => 'info',
+					'content' => __( 'After saving, test your site with Google Rich Results Test and Schema.org Validator. Ensure logo URL is public and sameAs URLs are valid profile links.', 'timeliner' ),
 				),
 			),
 		),
@@ -915,6 +935,9 @@ function timeliner_render_option_field( $field ) {
 		echo '<p><strong>' . esc_html__( 'Mirrored Text Font CSS', 'timeliner' ) . ':</strong> ' . esc_html( $diag['text_font_mirror'] ? __( 'Present', 'timeliner' ) : __( 'Missing', 'timeliner' ) ) . '</p>';
 		echo '<p><strong>' . esc_html__( 'Mirrored Legacy Shims', 'timeliner' ) . ':</strong> ' . esc_html( ( $diag['shim_html5'] && $diag['shim_respond'] ) ? __( 'Present', 'timeliner' ) : __( 'Missing', 'timeliner' ) ) . '</p>';
 		echo '</div>';
+	} elseif ( 'info' === $type ) {
+		$content = isset( $args['content'] ) ? $args['content'] : '';
+		echo '<div class="timeliner-option-info"><p class="description">' . esc_html( $content ) . '</p></div>';
 	} elseif ( 'textarea' === $type ) {
 		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
 	} else {

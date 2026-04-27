@@ -1478,3 +1478,38 @@ msgstr ""
 msgid "Sync"
 msgstr ""
 
+msgid "Include Article Schema On Single Posts"
+msgstr ""
+
+msgid "Include BreadcrumbList Schema"
+msgstr ""
+
+msgid "Schema Validation Tips"
+msgstr ""
+
+msgid "After saving, test your site with Google Rich Results Test and Schema.org Validator. Ensure logo URL is public and sameAs URLs are valid profile links."
+msgstr ""
+
+msgid "Search results for \"%s\""
+msgstr ""
+
+msgid "Search results archive on %s."
+msgstr ""
+
+msgid "Archive listing on %s."
+msgstr ""
+
+msgid "Author archive on %s."
+msgstr ""
+
+msgid "Date-based archive on %s."
+msgstr ""
+
+msgid "Page not found"
+msgstr ""
+
+msgid "The requested page could not be found on %s."
+msgstr ""
+
+msgid "Blog"
+msgstr ""

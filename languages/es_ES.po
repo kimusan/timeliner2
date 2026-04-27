@@ -1477,3 +1477,38 @@ msgstr "Lazy"
 msgid "Sync"
 msgstr "Sync"
 
+msgid "Include Article Schema On Single Posts"
+msgstr "Incluir esquema Article en entradas individuales"
+
+msgid "Include BreadcrumbList Schema"
+msgstr "Incluir esquema BreadcrumbList"
+
+msgid "Schema Validation Tips"
+msgstr "Consejos de validación de schema"
+
+msgid "After saving, test your site with Google Rich Results Test and Schema.org Validator. Ensure logo URL is public and sameAs URLs are valid profile links."
+msgstr "Después de guardar, prueba tu sitio con Google Rich Results Test y el validador de Schema.org. Asegúrate de que la URL del logotipo sea pública y de que las URL sameAs sean enlaces de perfil válidos."
+
+msgid "Search results for \"%s\""
+msgstr "Resultados de búsqueda para \"%s\""
+
+msgid "Search results archive on %s."
+msgstr "Archivo de resultados de búsqueda en %s."
+
+msgid "Archive listing on %s."
+msgstr "Listado de archivo en %s."
+
+msgid "Author archive on %s."
+msgstr "Archivo de autor en %s."
+
+msgid "Date-based archive on %s."
+msgstr "Archivo por fecha en %s."
+
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+msgid "The requested page could not be found on %s."
+msgstr "La página solicitada no se pudo encontrar en %s."
+
+msgid "Blog"
+msgstr "Blog"

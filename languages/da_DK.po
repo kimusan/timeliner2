@@ -1512,3 +1512,18 @@ msgstr "Den ønskede side kunne ikke findes på %s."
 
 msgid "Blog"
 msgstr "Blog"
+
+msgid "Timeline"
+msgstr "Tidslinje"
+
+msgid "Archive Navigation Mode"
+msgstr "Arkivnavigeringstilstand"
+
+msgid "Load More Button"
+msgstr "Indlæs mere-knap"
+
+msgid "Numbered Pagination"
+msgstr "Nummereret sideinddeling"
+
+msgid "How archive pages navigate between older entries."
+msgstr "Hvordan arkivsider navigerer mellem ældre indlæg."

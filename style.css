@@ -1202,6 +1202,15 @@ a.post-title:focus,
 .load-more{
 	display: block;
 	color: #ffffff;
+	background: transparent;
+	border: none;
+	padding: 0;
+	width: 100%;
+}
+
+.timeline-pagination{
+	text-align: center;
+	margin-top: 25px;
 }
 
 /* =WordPress Core

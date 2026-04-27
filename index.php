@@ -6,6 +6,10 @@ get_header();
 global $wp_query;
 $cur_page = ( get_query_var( 'paged' ) ) ? get_query_var( 'paged' ) : 1; //get curent page
 $page_links_total =  $wp_query->max_num_pages;
+$timeline_navigation_mode = timeliner_get_option( 'timeline_navigation_mode' );
+if ( ! in_array( $timeline_navigation_mode, array( 'load_more', 'pagination' ), true ) ) {
+	$timeline_navigation_mode = 'load_more';
+}
 $page_links = paginate_links( 
 	array(
 		'base' => esc_url( add_query_arg( 'paged', '%#%' ) ),
@@ -176,24 +180,31 @@ $pagination = timeliner_format_pagination( $page_links );
 						<?php
 						$counter == 2 ? $counter = 1 : $counter++;
 					}
-					if( !empty( $pagination ) ){
-						$next = get_next_posts_link();
-						$next_link = '';
-						if ( ! empty( $next ) && preg_match( '/href="([^"]+)"/', $next, $matches ) ) {
-							$next_link = $matches[1];
+						if ( ! empty( $pagination ) && 'load_more' === $timeline_navigation_mode ) {
+							$next = get_next_posts_link();
+							$next_link = '';
+							if ( ! empty( $next ) && preg_match( '/href="([^"]+)"/', $next, $matches ) ) {
+								$next_link = $matches[1];
+							}
+							if ( ! empty( $next_link ) ) {
+								?> 
+								<div class="cd-timeline-block load-more-block">
+									<div class="cd-timeline-year">
+										<h2><button type="button" class="load-more" data-next_link="<?php echo esc_url( $next_link ); ?>"><i class="fa fa-angle-double-down"></i></button></h2>
+									</div> <!-- cd-timeline-img -->
+								</div> <!-- cd-timeline-block -->
+								<?php
+							}
 						}
-						?> 
-						<div class="cd-timeline-block load-more-block">
-							<div class="cd-timeline-year">
-								<h2><a href="javascript:;" class="load-more" data-next_link="<?php echo esc_url( $next_link ); ?>"><i class="fa fa-angle-double-down"></i></a></h2>
-							</div> <!-- cd-timeline-img -->
-						</div> <!-- cd-timeline-block -->
+						?>
+						</section>
+						<?php if ( ! empty( $pagination ) && 'pagination' === $timeline_navigation_mode ) : ?>
+							<nav class="pagination timeline-pagination">
+								<?php echo wp_kses_post( $pagination ); ?>
+							</nav>
+						<?php endif; ?>
 						<?php
 					}
-					?>
-					</section>
-					<?php
-				}
 				else{
 					?>
 					<div class="row">

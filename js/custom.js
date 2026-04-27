@@ -102,10 +102,13 @@ jQuery(document).ready(function($){
 		var $this = $(this);
 		var $parent = $this.parents( '.load-more-block' );
 		var next_link = $this.data('next_link');
+		if( !next_link ){
+			return;
+		}
 		$this.find('i').attr( 'class', 'fa fa-spin fa-spinner' );
 		var last_class = $('.cd-timeline-block:not(.load-more-block):last').attr('class');
 		var counter = 2;		
-		if( last_class.indexOf( 'even' ) !== -1 ){
+		if( last_class && last_class.indexOf( 'even' ) !== -1 ){
 			counter = 1;
 		}
 		var last_year = $('.year-block:last h2').text();
@@ -129,10 +132,10 @@ jQuery(document).ready(function($){
 				
 				var $link = $(response).find( '.load-more' ).attr( 'data-next_link' );
 				
-				if( $link != "" ){
-					$this.data( 'next_link', $link );
-				}
-				else{
+					if( $link != "" ){
+						$this.data( 'next_link', $link );
+					}
+					else{
 					$parent.remove();
 				}
 

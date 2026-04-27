@@ -1512,3 +1512,18 @@ msgstr "Die angeforderte Seite konnte auf %s nicht gefunden werden."
 
 msgid "Blog"
 msgstr "Blog"
+
+msgid "Timeline"
+msgstr "Timeline"
+
+msgid "Archive Navigation Mode"
+msgstr "Archiv-Navigationsmodus"
+
+msgid "Load More Button"
+msgstr "Mehr laden-Schaltfläche"
+
+msgid "Numbered Pagination"
+msgstr "Nummerierte Seitennavigation"
+
+msgid "How archive pages navigate between older entries."
+msgstr "Legt fest, wie Archivseiten zwischen älteren Einträgen navigieren."

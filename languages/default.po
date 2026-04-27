@@ -1513,3 +1513,18 @@ msgstr ""
 
 msgid "Blog"
 msgstr ""
+
+msgid "Timeline"
+msgstr ""
+
+msgid "Archive Navigation Mode"
+msgstr ""
+
+msgid "Load More Button"
+msgstr ""
+
+msgid "Numbered Pagination"
+msgstr ""
+
+msgid "How archive pages navigate between older entries."
+msgstr ""

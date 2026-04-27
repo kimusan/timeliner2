@@ -72,6 +72,8 @@ You may still want to review:
 - Contact
 - Social
 - Footer
+- Timeline
+- Images
 - Performance
 
 ### New Contact and Social Options
@@ -99,6 +101,7 @@ You can now manage:
 - Context-aware social metadata fallback logic for home, archive, search, singular, and 404 contexts
 - JSON-LD schema controls (Organization/Person + WebSite, SearchAction, sameAs, optional Article + BreadcrumbList)
 - Schema validation guidance in settings to streamline Rich Results and Schema.org checks
+- Timeline archive navigation mode setting (`Load More Button` or `Numbered Pagination`)
 
 ## Contact Page Enhancements
 

@@ -64,10 +64,11 @@ function timeliner_default_options() {
 		'performance_preload_key_images' => '0',
 		'image_loading_mode' => 'lazy',
 		'image_decoding_mode' => 'async',
-		'image_fetchpriority_mode' => 'high_first',
-		'image_skip_lazy_first_count' => '1',
-	);
-}
+			'image_fetchpriority_mode' => 'high_first',
+			'image_skip_lazy_first_count' => '1',
+			'timeline_navigation_mode' => 'load_more',
+		);
+	}
 
 function timeliner_defaults( $id ) {
 	$defaults = timeliner_default_options();
@@ -156,12 +157,15 @@ function timeliner_sanitize_options( $input ) {
 			case 'image_fetchpriority_mode':
 				$output[ $key ] = in_array( $value, array( 'high_first', 'auto' ), true ) ? $value : 'high_first';
 				break;
-			case 'image_skip_lazy_first_count':
-				$output[ $key ] = (string) max( 0, min( 5, absint( $value ) ) );
-				break;
-			case 'seo_og_type':
-				$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
-				break;
+				case 'image_skip_lazy_first_count':
+					$output[ $key ] = (string) max( 0, min( 5, absint( $value ) ) );
+					break;
+				case 'timeline_navigation_mode':
+					$output[ $key ] = in_array( $value, array( 'load_more', 'pagination' ), true ) ? $value : 'load_more';
+					break;
+				case 'seo_og_type':
+					$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
+					break;
 			case 'schema_org_type':
 				$output[ $key ] = in_array( $value, array( 'Organization', 'Person' ), true ) ? $value : 'Organization';
 				break;
@@ -570,9 +574,9 @@ function timeliner_option_tabs() {
 				),
 			),
 		),
-		'footer' => array(
-			'title' => __( 'Footer', 'timeliner' ),
-			'fields' => array(
+			'footer' => array(
+				'title' => __( 'Footer', 'timeliner' ),
+				'fields' => array(
 				array(
 					'id' => 'footer_copyrights',
 					'label' => __( 'Footer Text', 'timeliner' ),
@@ -582,12 +586,27 @@ function timeliner_option_tabs() {
 					'id' => 'footer_show_social',
 					'label' => __( 'Show Social Links In Footer', 'timeliner' ),
 					'type' => 'checkbox',
+					),
 				),
 			),
-		),
-		'images' => array(
-			'title' => __( 'Images', 'timeliner' ),
-			'fields' => array(
+			'timeline' => array(
+				'title' => __( 'Timeline', 'timeliner' ),
+				'fields' => array(
+					array(
+						'id' => 'timeline_navigation_mode',
+						'label' => __( 'Archive Navigation Mode', 'timeliner' ),
+						'type' => 'select',
+						'options' => array(
+							'load_more' => __( 'Load More Button', 'timeliner' ),
+							'pagination' => __( 'Numbered Pagination', 'timeliner' ),
+						),
+						'description' => __( 'How archive pages navigate between older entries.', 'timeliner' ),
+					),
+				),
+			),
+			'images' => array(
+				'title' => __( 'Images', 'timeliner' ),
+				'fields' => array(
 				array(
 					'id' => 'image_loading_mode',
 					'label' => __( 'Image Loading Mode', 'timeliner' ),

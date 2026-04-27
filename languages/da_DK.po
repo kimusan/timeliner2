@@ -1327,3 +1327,33 @@ msgstr "Hurtige visuelle kontroller til live-forhåndsvisning. Værdier gemmes i
 msgid "Timeliner Live Design"
 msgstr "Timeliner live-design"
 
+msgid "Apply a predefined performance profile to quickly tune optimization behavior."
+msgstr "Anvend en foruddefineret ydelsesprofil for hurtigt at tilpasse optimeringsadfærden."
+
+msgid "Balanced (Recommended)"
+msgstr "Balanceret (anbefalet)"
+
+msgid "Blocks external resources and keeps optimization enabled."
+msgstr "Blokerer eksterne ressourcer og holder optimering aktiveret."
+
+msgid "Failed to apply performance profile."
+msgstr "Kunne ikke anvende ydelsesprofil."
+
+msgid "Fast"
+msgstr "Hurtig"
+
+msgid "Keeps the default visual experience with conditional loading enabled."
+msgstr "Bevarer standard visuelt udtryk med betinget indlæsning aktiveret."
+
+msgid "Performance Profiles"
+msgstr "Ydelsesprofiler"
+
+msgid "Performance profile applied: %s"
+msgstr "Ydelsesprofil anvendt: %s"
+
+msgid "Privacy First"
+msgstr "Privatliv først"
+
+msgid "Reduces payload and effects while keeping core media features."
+msgstr "Reducerer payload og effekter, mens centrale mediefunktioner bevares."
+

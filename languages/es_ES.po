@@ -1327,3 +1327,33 @@ msgstr "Controles visuales rápidos para vista previa en vivo. Los valores se gu
 msgid "Timeliner Live Design"
 msgstr "Diseño en vivo de Timeliner"
 
+msgid "Apply a predefined performance profile to quickly tune optimization behavior."
+msgstr "Aplica un perfil de rendimiento predefinido para ajustar rápidamente el comportamiento de optimización."
+
+msgid "Balanced (Recommended)"
+msgstr "Equilibrado (recomendado)"
+
+msgid "Blocks external resources and keeps optimization enabled."
+msgstr "Bloquea recursos externos y mantiene la optimización activada."
+
+msgid "Failed to apply performance profile."
+msgstr "No se pudo aplicar el perfil de rendimiento."
+
+msgid "Fast"
+msgstr "Rápido"
+
+msgid "Keeps the default visual experience with conditional loading enabled."
+msgstr "Mantiene la experiencia visual predeterminada con carga condicional activada."
+
+msgid "Performance Profiles"
+msgstr "Perfiles de rendimiento"
+
+msgid "Performance profile applied: %s"
+msgstr "Perfil de rendimiento aplicado: %s"
+
+msgid "Privacy First"
+msgstr "Privacidad primero"
+
+msgid "Reduces payload and effects while keeping core media features."
+msgstr "Reduce carga y efectos manteniendo funciones multimedia principales."
+

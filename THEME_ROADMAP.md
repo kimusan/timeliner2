@@ -25,6 +25,8 @@ Exit criteria:
 
 ## Milestone 2: Performance Profiles (`M`)
 
+Status: In progress (core profile actions added)
+
 Scope:
 - Add one-click profiles: `Balanced`, `Fast`, `Privacy First`
 - Map profiles to existing toggles:

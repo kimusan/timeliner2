@@ -553,6 +553,12 @@ function timeliner_option_tabs() {
 			'title' => __( 'Performance', 'timeliner' ),
 			'fields' => array(
 				array(
+					'id' => 'performance_profile_action',
+					'label' => __( 'Performance Profiles', 'timeliner' ),
+					'type' => 'profile_action',
+					'description' => __( 'Apply a predefined performance profile to quickly tune optimization behavior.', 'timeliner' ),
+				),
+				array(
 					'id' => 'performance_privacy_mode_profile',
 					'label' => __( 'Privacy Mode Profile', 'timeliner' ),
 					'type' => 'select',
@@ -645,6 +651,92 @@ function timeliner_enqueue_options_assets( $hook_suffix ) {
 }
 add_action( 'admin_enqueue_scripts', 'timeliner_enqueue_options_assets' );
 
+function timeliner_performance_profiles() {
+	return array(
+		'balanced' => array(
+			'label' => __( 'Balanced (Recommended)', 'timeliner' ),
+			'description' => __( 'Keeps the default visual experience with conditional loading enabled.', 'timeliner' ),
+			'values' => array(
+				'performance_privacy_mode_profile' => 'off',
+				'performance_disable_google_fonts' => '0',
+				'performance_disable_modernizr' => '0',
+				'performance_disable_preloader' => '0',
+				'performance_optimize_asset_loading' => '1',
+				'performance_disable_gallery_assets' => '0',
+				'performance_disable_slider_assets' => '0',
+				'performance_preload_key_images' => '0',
+			),
+		),
+		'fast' => array(
+			'label' => __( 'Fast', 'timeliner' ),
+			'description' => __( 'Reduces payload and effects while keeping core media features.', 'timeliner' ),
+			'values' => array(
+				'performance_privacy_mode_profile' => 'off',
+				'performance_disable_google_fonts' => '1',
+				'performance_disable_modernizr' => '1',
+				'performance_disable_preloader' => '1',
+				'performance_optimize_asset_loading' => '1',
+				'performance_disable_gallery_assets' => '0',
+				'performance_disable_slider_assets' => '0',
+				'performance_preload_key_images' => '1',
+			),
+		),
+		'privacy_first' => array(
+			'label' => __( 'Privacy First', 'timeliner' ),
+			'description' => __( 'Blocks external resources and keeps optimization enabled.', 'timeliner' ),
+			'values' => array(
+				'performance_privacy_mode_profile' => 'strict',
+				'performance_disable_google_fonts' => '1',
+				'performance_disable_modernizr' => '1',
+				'performance_disable_preloader' => '1',
+				'performance_optimize_asset_loading' => '1',
+				'performance_disable_gallery_assets' => '0',
+				'performance_disable_slider_assets' => '0',
+				'performance_preload_key_images' => '0',
+			),
+		),
+	);
+}
+
+function timeliner_apply_performance_profile( $profile_key ) {
+	$profile_key = sanitize_key( $profile_key );
+	$profiles = timeliner_performance_profiles();
+	if ( ! isset( $profiles[ $profile_key ] ) ) {
+		return false;
+	}
+
+	$options = timeliner_get_options();
+	foreach ( $profiles[ $profile_key ]['values'] as $key => $value ) {
+		$options[ $key ] = $value;
+	}
+
+	update_option( 'timeliner', $options );
+	return true;
+}
+
+function timeliner_handle_apply_performance_profile() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You do not have permission to perform this action.', 'timeliner' ) );
+	}
+
+	check_admin_referer( 'timeliner_apply_performance_profile' );
+	$profile = isset( $_GET['profile'] ) ? sanitize_key( wp_unslash( $_GET['profile'] ) ) : '';
+	$ok = timeliner_apply_performance_profile( $profile );
+
+	wp_safe_redirect(
+		add_query_arg(
+			array(
+				'page' => 'timeliner_theme_options',
+				'timeliner_profile_status' => $ok ? 'ok' : 'error',
+				'timeliner_profile' => $profile,
+			),
+			admin_url( 'themes.php' )
+		)
+	);
+	exit;
+}
+add_action( 'admin_post_timeliner_apply_performance_profile', 'timeliner_handle_apply_performance_profile' );
+
 function timeliner_collect_performance_diagnostics() {
 	$privacy_profile = timeliner_privacy_mode_profile();
 	$mirror_base = timeliner_local_mirror_dir_path();
@@ -728,6 +820,24 @@ function timeliner_render_option_field( $field ) {
 			'timeliner_refresh_local_mirror'
 		);
 		echo '<a class="button button-secondary" href="' . esc_url( $mirror_url ) . '">' . esc_html__( 'Refresh Local Mirror', 'timeliner' ) . '</a>';
+	} elseif ( 'profile_action' === $type ) {
+		$profiles = timeliner_performance_profiles();
+		echo '<div class="timeliner-performance-profiles">';
+		foreach ( $profiles as $profile_key => $profile ) {
+			$profile_url = wp_nonce_url(
+				add_query_arg(
+					array(
+						'action' => 'timeliner_apply_performance_profile',
+						'profile' => $profile_key,
+					),
+					admin_url( 'admin-post.php' )
+				),
+				'timeliner_apply_performance_profile'
+			);
+			echo '<p><a class="button button-secondary" href="' . esc_url( $profile_url ) . '">' . esc_html( $profile['label'] ) . '</a> ';
+			echo '<span class="description">' . esc_html( $profile['description'] ) . '</span></p>';
+		}
+		echo '</div>';
 	} elseif ( 'diagnostics' === $type ) {
 		$diag = timeliner_collect_performance_diagnostics();
 		$privacy_label_map = array(
@@ -781,6 +891,18 @@ function timeliner_render_options_page() {
 			echo '<div class="notice notice-success"><p>' . esc_html__( 'Local mirror assets refreshed successfully.', 'timeliner' ) . '</p></div>';
 		} elseif ( 'error' === $status ) {
 			echo '<div class="notice notice-error"><p>' . esc_html__( 'Local mirror refresh failed. Check write permissions and try again.', 'timeliner' ) . '</p></div>';
+		}
+	}
+	if ( isset( $_GET['timeliner_profile_status'] ) ) {
+		$status = sanitize_text_field( wp_unslash( $_GET['timeliner_profile_status'] ) );
+		$profile = isset( $_GET['timeliner_profile'] ) ? sanitize_key( wp_unslash( $_GET['timeliner_profile'] ) ) : '';
+		$profiles = timeliner_performance_profiles();
+		$profile_label = isset( $profiles[ $profile ] ) ? $profiles[ $profile ]['label'] : $profile;
+
+		if ( 'ok' === $status ) {
+			echo '<div class="notice notice-success"><p>' . sprintf( esc_html__( 'Performance profile applied: %s', 'timeliner' ), esc_html( $profile_label ) ) . '</p></div>';
+		} elseif ( 'error' === $status ) {
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Failed to apply performance profile.', 'timeliner' ) . '</p></div>';
 		}
 	}
 	echo '<form method="post" action="options.php">';

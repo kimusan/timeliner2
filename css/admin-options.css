@@ -68,3 +68,11 @@
 .timeliner-performance-diagnostics p:last-child {
 	margin-bottom: 0;
 }
+
+.timeliner-performance-profiles p {
+	margin: 0 0 10px;
+}
+
+.timeliner-performance-profiles p:last-child {
+	margin-bottom: 0;
+}

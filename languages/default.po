@@ -1328,3 +1328,33 @@ msgstr ""
 msgid "Timeliner Live Design"
 msgstr ""
 
+msgid "Apply a predefined performance profile to quickly tune optimization behavior."
+msgstr ""
+
+msgid "Balanced (Recommended)"
+msgstr ""
+
+msgid "Blocks external resources and keeps optimization enabled."
+msgstr ""
+
+msgid "Failed to apply performance profile."
+msgstr ""
+
+msgid "Fast"
+msgstr ""
+
+msgid "Keeps the default visual experience with conditional loading enabled."
+msgstr ""
+
+msgid "Performance Profiles"
+msgstr ""
+
+msgid "Performance profile applied: %s"
+msgstr ""
+
+msgid "Privacy First"
+msgstr ""
+
+msgid "Reduces payload and effects while keeping core media features."
+msgstr ""
+

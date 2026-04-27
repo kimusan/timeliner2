@@ -1306,3 +1306,24 @@ msgstr "Recursos de slider"
 msgid "Strict"
 msgstr "Estricto"
 
+msgid "0 to 100"
+msgstr "0 a 100"
+
+msgid "0 to 30"
+msgstr "0 a 30"
+
+msgid "Header Display"
+msgstr "Visualización de cabecera"
+
+msgid "Navigation Blur (px)"
+msgstr "Desenfoque de navegación (px)"
+
+msgid "Navigation Overlay Opacity"
+msgstr "Opacidad de superposición de navegación"
+
+msgid "Quick visual controls for live preview. Values are saved to Timeliner theme options."
+msgstr "Controles visuales rápidos para vista previa en vivo. Los valores se guardan en las opciones del tema Timeliner."
+
+msgid "Timeliner Live Design"
+msgstr "Diseño en vivo de Timeliner"
+

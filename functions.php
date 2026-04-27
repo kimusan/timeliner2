@@ -10,6 +10,7 @@ require_once( locate_template( 'includes/widgets.php' ) );
 require_once( locate_template( 'includes/fonts.php' ) );
 require_once( locate_template( 'includes/gallery.php' ) );
 require_once( locate_template( 'includes/native-options.php' ) );
+require_once( locate_template( 'includes/customizer.php' ) );
 require_once( locate_template( 'includes/native-post-meta.php' ) );
 
 function timeliner_register_optional_component_status( $component_key, $loaded, $reason = '' ) {

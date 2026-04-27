@@ -1,0 +1,210 @@
+<?php
+
+function timeliner_customize_sanitize_color( $value ) {
+	$color = sanitize_hex_color( $value );
+	return $color ? $color : '';
+}
+
+function timeliner_customize_sanitize_select( $value, $setting ) {
+	$control = $setting->manager->get_control( $setting->id );
+	if ( ! $control || empty( $control->choices ) ) {
+		return $setting->default;
+	}
+
+	return array_key_exists( $value, $control->choices ) ? $value : $setting->default;
+}
+
+function timeliner_customize_sanitize_range_0_100( $value ) {
+	return (string) max( 0, min( 100, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_0_30( $value ) {
+	return (string) max( 0, min( 30, absint( $value ) ) );
+}
+
+function timeliner_customize_register( $wp_customize ) {
+	$wp_customize->add_section(
+		'timeliner_live_design',
+		array(
+			'title'       => __( 'Timeliner Live Design', 'timeliner' ),
+			'priority'    => 30,
+			'description' => __( 'Quick visual controls for live preview. Values are saved to Timeliner theme options.', 'timeliner' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner[site_logo]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'site_logo' ),
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'timeliner_site_logo_control',
+			array(
+				'label'    => __( 'Site Logo', 'timeliner' ),
+				'section'  => 'timeliner_live_design',
+				'settings' => 'timeliner[site_logo]',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner[site_header]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'site_header' ),
+			'sanitize_callback' => 'timeliner_customize_sanitize_select',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_site_header_control',
+		array(
+			'label'    => __( 'Header Display', 'timeliner' ),
+			'section'  => 'timeliner_live_design',
+			'settings' => 'timeliner[site_header]',
+			'type'     => 'select',
+			'choices'  => array(
+				'text'      => __( 'Only Text', 'timeliner' ),
+				'logo'      => __( 'Only Logo', 'timeliner' ),
+				'logo_text' => __( 'Logo And Text', 'timeliner' ),
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner[header_bg_image]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'header_bg_image' ),
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'timeliner_header_bg_image_control',
+			array(
+				'label'    => __( 'Header Background Image', 'timeliner' ),
+				'section'  => 'timeliner_live_design',
+				'settings' => 'timeliner[header_bg_image]',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner[body_bg_image]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'body_bg_image' ),
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'timeliner_body_bg_image_control',
+			array(
+				'label'    => __( 'Body Background Image', 'timeliner' ),
+				'section'  => 'timeliner_live_design',
+				'settings' => 'timeliner[body_bg_image]',
+			)
+		)
+	);
+
+	$color_settings = array(
+		'header_bg_color'        => __( 'Header Background Color', 'timeliner' ),
+		'body_bg_color'          => __( 'Body Background Color', 'timeliner' ),
+		'main_color'             => __( 'Main Color', 'timeliner' ),
+		'maincolor_btn_font_clr' => __( 'Main Color Button Font', 'timeliner' ),
+	);
+
+	foreach ( $color_settings as $setting_key => $label ) {
+		$setting_id = 'timeliner[' . $setting_key . ']';
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'default'           => timeliner_defaults( $setting_key ),
+				'sanitize_callback' => 'timeliner_customize_sanitize_color',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				'timeliner_' . $setting_key . '_control',
+				array(
+					'label'    => $label,
+					'section'  => 'timeliner_live_design',
+					'settings' => $setting_id,
+				)
+			)
+		);
+	}
+
+	$wp_customize->add_setting(
+		'timeliner[navigation_overlay_opacity]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'navigation_overlay_opacity' ),
+			'sanitize_callback' => 'timeliner_customize_sanitize_range_0_100',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_navigation_overlay_opacity_control',
+		array(
+			'label'       => __( 'Navigation Overlay Opacity', 'timeliner' ),
+			'description' => __( '0 to 100', 'timeliner' ),
+			'section'     => 'timeliner_live_design',
+			'settings'    => 'timeliner[navigation_overlay_opacity]',
+			'type'        => 'range',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 100,
+				'step' => 1,
+			),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner[navigation_blur_px]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'navigation_blur_px' ),
+			'sanitize_callback' => 'timeliner_customize_sanitize_range_0_30',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_navigation_blur_px_control',
+		array(
+			'label'       => __( 'Navigation Blur (px)', 'timeliner' ),
+			'description' => __( '0 to 30', 'timeliner' ),
+			'section'     => 'timeliner_live_design',
+			'settings'    => 'timeliner[navigation_blur_px]',
+			'type'        => 'range',
+			'input_attrs' => array(
+				'min'  => 0,
+				'max'  => 30,
+				'step' => 1,
+			),
+		)
+	);
+}
+add_action( 'customize_register', 'timeliner_customize_register' );

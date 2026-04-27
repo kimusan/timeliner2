@@ -6,6 +6,8 @@
 	/* MAINCOLOR */
 	$main_color = timeliner_get_option( 'main_color' ); //#E74C3C
 	$maincolor_btn_font_clr = timeliner_get_option( 'maincolor_btn_font_clr' ); //#FFFFFF
+	$navigation_overlay_opacity = max( 0, min( 100, absint( timeliner_get_option( 'navigation_overlay_opacity' ) ) ) );
+	$navigation_blur_px = max( 0, min( 30, absint( timeliner_get_option( 'navigation_blur_px' ) ) ) );
 	
 	/* BODY BACKGROUND */
 	
@@ -22,6 +24,12 @@
 .top-bar{
 	background-color: <?php echo $header_bg_color ?>;
 	background-image: url(<?php echo $header_bg_image ?>);
+}
+
+#navigation{
+	background: rgba(0, 0, 0, <?php echo $navigation_overlay_opacity / 100; ?>);
+	backdrop-filter: blur(<?php echo $navigation_blur_px; ?>px);
+	-webkit-backdrop-filter: blur(<?php echo $navigation_blur_px; ?>px);
 }
 
 .main-listing{
@@ -116,4 +124,3 @@ table th a, table th a:hover, table th a:focus, table th a:active,
 .spinner > div{
 	background-color: <?php echo $maincolor_btn_font_clr ?>;
 }
-

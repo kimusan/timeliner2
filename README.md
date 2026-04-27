@@ -16,6 +16,7 @@ This fork keeps the visual design of Timeliner while modernizing internals for c
 
 - Native WordPress settings page (no legacy options framework dependency)
 - Tabbed settings UI with logical groups
+- Live design controls in WordPress Customizer (`Appearance -> Customize -> Timeliner Live Design`)
 - WordPress media picker for image fields
 - WordPress color picker for color fields
 - Image previews in settings UI
@@ -121,6 +122,10 @@ When adding or changing translatable strings:
 - Keep option sanitization aligned with field type
 - Prefer native WordPress APIs for admin UI and media handling
 - Keep backward compatibility for stored option keys where possible
+
+## Roadmap
+
+- Milestone roadmap with effort estimates: `THEME_ROADMAP.md`
 
 ## License
 

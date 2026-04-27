@@ -1306,3 +1306,24 @@ msgstr "Slider-assets"
 msgid "Strict"
 msgstr "Streng"
 
+msgid "0 to 100"
+msgstr "0 til 100"
+
+msgid "0 to 30"
+msgstr "0 til 30"
+
+msgid "Header Display"
+msgstr "Header-visning"
+
+msgid "Navigation Blur (px)"
+msgstr "Navigation blur (px)"
+
+msgid "Navigation Overlay Opacity"
+msgstr "Navigation overlay-opacitet"
+
+msgid "Quick visual controls for live preview. Values are saved to Timeliner theme options."
+msgstr "Hurtige visuelle kontroller til live-forhåndsvisning. Værdier gemmes i Timeliner temaindstillinger."
+
+msgid "Timeliner Live Design"
+msgstr "Timeliner live-design"
+

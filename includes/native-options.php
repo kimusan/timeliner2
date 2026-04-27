@@ -19,6 +19,8 @@ function timeliner_default_options() {
 		'body_bg_color' => '#555555',
 		'main_color' => '#E74C3C',
 		'maincolor_btn_font_clr' => '#FFFFFF',
+		'navigation_overlay_opacity' => '45',
+		'navigation_blur_px' => '8',
 		'contact_form_email' => '',
 		'contact_phone' => '',
 		'contact_email' => '',
@@ -153,6 +155,12 @@ function timeliner_sanitize_options( $input ) {
 				$sanitized_color = sanitize_hex_color( $value );
 				$output[ $key ] = $sanitized_color ? $sanitized_color : $default_value;
 				break;
+			case 'navigation_overlay_opacity':
+				$output[ $key ] = (string) max( 0, min( 100, absint( $value ) ) );
+				break;
+			case 'navigation_blur_px':
+				$output[ $key ] = (string) max( 0, min( 30, absint( $value ) ) );
+				break;
 			case 'contact_form_email':
 			case 'contact_email':
 				$output[ $key ] = sanitize_email( $value );
@@ -282,6 +290,18 @@ function timeliner_option_tabs() {
 					'id' => 'maincolor_btn_font_clr',
 					'label' => __( 'Main Color Button Font', 'timeliner' ),
 					'type' => 'color',
+				),
+				array(
+					'id' => 'navigation_overlay_opacity',
+					'label' => __( 'Navigation Overlay Opacity', 'timeliner' ),
+					'type' => 'number',
+					'description' => __( '0 to 100', 'timeliner' ),
+				),
+				array(
+					'id' => 'navigation_blur_px',
+					'label' => __( 'Navigation Blur (px)', 'timeliner' ),
+					'type' => 'number',
+					'description' => __( '0 to 30', 'timeliner' ),
 				),
 			),
 		),
@@ -732,7 +752,7 @@ function timeliner_render_option_field( $field ) {
 	} elseif ( 'textarea' === $type ) {
 		echo '<textarea id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" rows="3" cols="60">' . esc_textarea( $value ) . '</textarea>';
 	} else {
-		$input_type = in_array( $type, array( 'text', 'email', 'url' ), true ) ? $type : 'text';
+		$input_type = in_array( $type, array( 'text', 'email', 'url', 'number' ), true ) ? $type : 'text';
 		echo '<input type="' . esc_attr( $input_type ) . '" class="regular-text" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" />';
 	}
 

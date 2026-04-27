@@ -1442,3 +1442,39 @@ msgstr ""
 msgid "Use your newsletter or subscribe page URL to keep readers connected with every new story."
 msgstr ""
 
+msgid "Async"
+msgstr ""
+
+msgid "Browser Default"
+msgstr ""
+
+msgid "Eager"
+msgstr ""
+
+msgid "Eager Images At Top"
+msgstr ""
+
+msgid "Fetch Priority Mode"
+msgstr ""
+
+msgid "High For First Meaningful Image"
+msgstr ""
+
+msgid "How many initial attachment images should skip lazy loading (0-5)."
+msgstr ""
+
+msgid "Image Decoding Mode"
+msgstr ""
+
+msgid "Image Loading Mode"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Lazy"
+msgstr ""
+
+msgid "Sync"
+msgstr ""
+

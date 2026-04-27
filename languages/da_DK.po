@@ -1441,3 +1441,39 @@ msgstr "Brug denne hero-sektion til at introducere din tidslinje og guide besøg
 msgid "Use your newsletter or subscribe page URL to keep readers connected with every new story."
 msgstr "Brug URL til dit nyhedsbrev eller din abonnementside for at holde læserne forbundet med hver ny historie."
 
+msgid "Async"
+msgstr "Async"
+
+msgid "Browser Default"
+msgstr "Browser-standard"
+
+msgid "Eager"
+msgstr "Eager"
+
+msgid "Eager Images At Top"
+msgstr "Eager-billeder øverst"
+
+msgid "Fetch Priority Mode"
+msgstr "Fetch-prioritetstilstand"
+
+msgid "High For First Meaningful Image"
+msgstr "Høj for første betydningsfulde billede"
+
+msgid "How many initial attachment images should skip lazy loading (0-5)."
+msgstr "Hvor mange indledende vedhæftede billeder der skal springe lazy loading over (0-5)."
+
+msgid "Image Decoding Mode"
+msgstr "Billed-dekodningstilstand"
+
+msgid "Image Loading Mode"
+msgstr "Billed-indlæsningstilstand"
+
+msgid "Images"
+msgstr "Billeder"
+
+msgid "Lazy"
+msgstr "Lazy"
+
+msgid "Sync"
+msgstr "Sync"
+

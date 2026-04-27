@@ -60,6 +60,10 @@ function timeliner_default_options() {
 		'performance_disable_gallery_assets' => '0',
 		'performance_disable_slider_assets' => '0',
 		'performance_preload_key_images' => '0',
+		'image_loading_mode' => 'lazy',
+		'image_decoding_mode' => 'async',
+		'image_fetchpriority_mode' => 'high_first',
+		'image_skip_lazy_first_count' => '1',
 	);
 }
 
@@ -138,6 +142,18 @@ function timeliner_sanitize_options( $input ) {
 				break;
 			case 'performance_privacy_mode_profile':
 				$output[ $key ] = in_array( $value, array( 'off', 'strict', 'mirror' ), true ) ? $value : 'off';
+				break;
+			case 'image_loading_mode':
+				$output[ $key ] = in_array( $value, array( 'lazy', 'eager', 'auto' ), true ) ? $value : 'lazy';
+				break;
+			case 'image_decoding_mode':
+				$output[ $key ] = in_array( $value, array( 'async', 'sync', 'auto' ), true ) ? $value : 'async';
+				break;
+			case 'image_fetchpriority_mode':
+				$output[ $key ] = in_array( $value, array( 'high_first', 'auto' ), true ) ? $value : 'high_first';
+				break;
+			case 'image_skip_lazy_first_count':
+				$output[ $key ] = (string) max( 0, min( 5, absint( $value ) ) );
 				break;
 			case 'seo_og_type':
 				$output[ $key ] = in_array( $value, array( 'website', 'article' ), true ) ? $value : 'website';
@@ -546,6 +562,46 @@ function timeliner_option_tabs() {
 					'id' => 'footer_show_social',
 					'label' => __( 'Show Social Links In Footer', 'timeliner' ),
 					'type' => 'checkbox',
+				),
+			),
+		),
+		'images' => array(
+			'title' => __( 'Images', 'timeliner' ),
+			'fields' => array(
+				array(
+					'id' => 'image_loading_mode',
+					'label' => __( 'Image Loading Mode', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'lazy' => __( 'Lazy', 'timeliner' ),
+						'eager' => __( 'Eager', 'timeliner' ),
+						'auto' => __( 'Browser Default', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'image_decoding_mode',
+					'label' => __( 'Image Decoding Mode', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'async' => __( 'Async', 'timeliner' ),
+						'sync' => __( 'Sync', 'timeliner' ),
+						'auto' => __( 'Browser Default', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'image_fetchpriority_mode',
+					'label' => __( 'Fetch Priority Mode', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'high_first' => __( 'High For First Meaningful Image', 'timeliner' ),
+						'auto' => __( 'Browser Default', 'timeliner' ),
+					),
+				),
+				array(
+					'id' => 'image_skip_lazy_first_count',
+					'label' => __( 'Eager Images At Top', 'timeliner' ),
+					'type' => 'number',
+					'description' => __( 'How many initial attachment images should skip lazy loading (0-5).', 'timeliner' ),
 				),
 			),
 		),

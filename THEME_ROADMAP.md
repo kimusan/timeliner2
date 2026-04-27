@@ -56,6 +56,8 @@ Exit criteria:
 
 ## Milestone 4: Image Delivery Controls (`M`)
 
+Status: In progress (core controls and runtime hooks added)
+
 Scope:
 - Add settings for lazy-loading behavior and image decoding/fetchpriority hints
 - Optional placeholder strategy for major images

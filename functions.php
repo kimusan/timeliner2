@@ -187,6 +187,124 @@ function timeliner_option_enabled( $option_key ) {
 	return '1' === timeliner_get_option( $option_key );
 }
 
+function timeliner_consume_high_fetchpriority_slot() {
+	static $used = false;
+	if ( $used ) {
+		return false;
+	}
+
+	$used = true;
+	return true;
+}
+
+function timeliner_filter_attachment_image_attributes( $attr, $attachment, $size ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $attr;
+	}
+
+	$loading_mode = timeliner_get_option( 'image_loading_mode' );
+	$decoding_mode = timeliner_get_option( 'image_decoding_mode' );
+	$fetchpriority_mode = timeliner_get_option( 'image_fetchpriority_mode' );
+	$skip_lazy_count = max( 0, min( 5, absint( timeliner_get_option( 'image_skip_lazy_first_count' ) ) ) );
+
+	if ( in_array( $loading_mode, array( 'lazy', 'eager' ), true ) ) {
+		$attr['loading'] = $loading_mode;
+	}
+
+	static $image_index = 0;
+	$image_index++;
+	if ( $image_index <= $skip_lazy_count ) {
+		$attr['loading'] = 'eager';
+	}
+
+	if ( in_array( $decoding_mode, array( 'async', 'sync' ), true ) ) {
+		$attr['decoding'] = $decoding_mode;
+	}
+
+	if ( 'high_first' === $fetchpriority_mode && timeliner_consume_high_fetchpriority_slot() ) {
+		$attr['fetchpriority'] = 'high';
+		$attr['loading'] = 'eager';
+	}
+
+	return $attr;
+}
+add_filter( 'wp_get_attachment_image_attributes', 'timeliner_filter_attachment_image_attributes', 20, 3 );
+
+function timeliner_filter_img_tag_loading_attr( $value, $image, $context ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $value;
+	}
+
+	$loading_mode = timeliner_get_option( 'image_loading_mode' );
+	$skip_lazy_count = max( 0, min( 5, absint( timeliner_get_option( 'image_skip_lazy_first_count' ) ) ) );
+	static $img_tag_index = 0;
+	$img_tag_index++;
+	if ( $img_tag_index <= $skip_lazy_count ) {
+		return 'eager';
+	}
+
+	if ( in_array( $loading_mode, array( 'lazy', 'eager' ), true ) ) {
+		return $loading_mode;
+	}
+
+	return $value;
+}
+add_filter( 'wp_img_tag_add_loading_attr', 'timeliner_filter_img_tag_loading_attr', 20, 3 );
+
+function timeliner_filter_img_tag_decoding_attr( $value, $image, $context ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $value;
+	}
+
+	$decoding_mode = timeliner_get_option( 'image_decoding_mode' );
+	if ( in_array( $decoding_mode, array( 'async', 'sync' ), true ) ) {
+		return $decoding_mode;
+	}
+
+	return $value;
+}
+add_filter( 'wp_img_tag_add_decoding_attr', 'timeliner_filter_img_tag_decoding_attr', 20, 3 );
+
+function timeliner_filter_img_tag_fetchpriority_attr( $value, $image, $context ) {
+	if ( is_admin() && ! wp_doing_ajax() ) {
+		return $value;
+	}
+
+	if ( 'high_first' === timeliner_get_option( 'image_fetchpriority_mode' ) && timeliner_consume_high_fetchpriority_slot() ) {
+		return 'high';
+	}
+
+	return $value;
+}
+add_filter( 'wp_img_tag_add_fetchpriority_attr', 'timeliner_filter_img_tag_fetchpriority_attr', 20, 3 );
+
+function timeliner_get_manual_image_attrs( $is_critical = false ) {
+	$attrs = array();
+	$loading_mode = timeliner_get_option( 'image_loading_mode' );
+	$decoding_mode = timeliner_get_option( 'image_decoding_mode' );
+	$fetchpriority_mode = timeliner_get_option( 'image_fetchpriority_mode' );
+
+	if ( $is_critical ) {
+		$attrs['loading'] = 'eager';
+		if ( 'high_first' === $fetchpriority_mode && timeliner_consume_high_fetchpriority_slot() ) {
+			$attrs['fetchpriority'] = 'high';
+		}
+	} elseif ( in_array( $loading_mode, array( 'lazy', 'eager' ), true ) ) {
+		$attrs['loading'] = $loading_mode;
+	}
+
+	if ( in_array( $decoding_mode, array( 'async', 'sync' ), true ) ) {
+		$attrs['decoding'] = $decoding_mode;
+	}
+
+	$parts = array();
+	foreach ( $attrs as $key => $val ) {
+		$parts[] = $key . '="' . esc_attr( $val ) . '"';
+	}
+
+	return implode( ' ', $parts );
+}
+
 function timeliner_privacy_mode_profile() {
 	$profile = timeliner_get_option( 'performance_privacy_mode_profile' );
 	if ( in_array( $profile, array( 'off', 'strict', 'mirror' ), true ) ) {

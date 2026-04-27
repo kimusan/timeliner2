@@ -89,6 +89,7 @@ You can now manage:
 - Performance diagnostics panel in theme settings (asset toggles + local mirror health)
 - One-click performance profiles: `Balanced`, `Fast`, `Privacy First`
 - Timeliner block pattern category with starter content patterns
+- Image delivery controls for loading, decoding, fetchpriority, and eager-above-fold count
 - Privacy mode profiles:
   - `Strict`: blocks third-party requests (Google Fonts, legacy CDN shims, map embeds)
   - `Local Mirror`: uses locally mirrored copies of supported external assets

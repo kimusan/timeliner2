@@ -91,17 +91,19 @@ if( $site_header_inner == 'featured' ){
 								) );
 							}
 
-							if ( is_active_sidebar( 'top-menu-right' ) ) {
-								echo '<div class="timeliner-top-menu-widget">';
-								dynamic_sidebar( 'top-menu-right' );
-								echo '</div>';
-							}
-							?>
+								?>
+							</div>
 						</div>
+						<?php
+						if ( is_active_sidebar( 'top-menu-right' ) ) {
+							echo '<div class="timeliner-top-menu-widget">';
+							dynamic_sidebar( 'top-menu-right' );
+							echo '</div>';
+						}
+						?>
 					</div>
-				</div>
-			</div>			
-		</div>	
+				</div>			
+			</div>	
 		<div class="row">
 			<div class="col-sm-12">
 	
@@ -115,9 +117,10 @@ if( $site_header_inner == 'featured' ){
 			if( $site_header == 'logo' || $site_header == 'logo_text' ){
 				$site_logo = timeliner_get_option( 'site_logo' );
 				if( !empty( $site_logo ) ){
+					$site_logo_attrs = timeliner_get_manual_image_attrs( true );
 					?>
 					<a href="<?php echo home_url('/'); ?>">
-						<img src="<?php  echo esc_url($site_logo); ?>" alt="site_logo">
+						<img src="<?php  echo esc_url($site_logo); ?>" alt="site_logo" <?php echo $site_logo_attrs; ?>>
 					</a>
 					<?php
 				}

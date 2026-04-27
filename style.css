@@ -889,12 +889,17 @@ table td{
 	text-decoration: none;
 }
 
+#navigation .navbar{
+	flex: 1 1 auto;
+}
+
 .timeliner-top-menu-widget{
-	float: right;
+	float: none;
 	margin-top: 8px;
-	margin-left: 16px;
+	margin-left: auto;
 	max-width: 320px;
 	text-align: right;
+	flex: 0 0 auto;
 }
 
 .timeliner-top-menu-widget .top-menu-widget-item{

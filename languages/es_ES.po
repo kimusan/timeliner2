@@ -1441,3 +1441,39 @@ msgstr "Usa esta sección hero para presentar tu cronología y guiar a los visit
 msgid "Use your newsletter or subscribe page URL to keep readers connected with every new story."
 msgstr "Usa la URL de tu boletín o página de suscripción para mantener a los lectores conectados con cada nueva historia."
 
+msgid "Async"
+msgstr "Async"
+
+msgid "Browser Default"
+msgstr "Predeterminado del navegador"
+
+msgid "Eager"
+msgstr "Eager"
+
+msgid "Eager Images At Top"
+msgstr "Imágenes eager al inicio"
+
+msgid "Fetch Priority Mode"
+msgstr "Modo de prioridad de carga"
+
+msgid "High For First Meaningful Image"
+msgstr "Alta para la primera imagen relevante"
+
+msgid "How many initial attachment images should skip lazy loading (0-5)."
+msgstr "Cuántas imágenes adjuntas iniciales deben omitir la carga diferida (0-5)."
+
+msgid "Image Decoding Mode"
+msgstr "Modo de decodificación de imagen"
+
+msgid "Image Loading Mode"
+msgstr "Modo de carga de imagen"
+
+msgid "Images"
+msgstr "Imágenes"
+
+msgid "Lazy"
+msgstr "Lazy"
+
+msgid "Sync"
+msgstr "Sync"
+

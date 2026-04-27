@@ -1572,3 +1572,39 @@ msgstr "Déjalo vacío para usar el encabezado predeterminado."
 
 msgid "Related Posts"
 msgstr "Entradas relacionadas"
+
+msgid "Timeliner Live Search"
+msgstr "Búsqueda en vivo de Timeliner"
+
+msgid "Adds a live search form with instant results."
+msgstr "Añade un formulario de búsqueda en vivo con resultados instantáneos."
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Placeholder text:"
+msgstr "Texto de marcador:"
+
+msgid "Number of results:"
+msgstr "Número de resultados:"
+
+msgid "Minimum characters:"
+msgstr "Caracteres mínimos:"
+
+msgid "Search content type:"
+msgstr "Tipo de contenido a buscar:"
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Posts and Pages"
+msgstr "Entradas y páginas"
+
+msgid "No results found."
+msgstr "No se encontraron resultados."
+
+msgid "Type at least %d characters to search."
+msgstr "Escribe al menos %d caracteres para buscar."
+
+msgid "Search is temporarily unavailable. Please try again."
+msgstr "La búsqueda no está disponible temporalmente. Inténtalo de nuevo."

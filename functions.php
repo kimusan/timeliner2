@@ -1249,6 +1249,11 @@ function timeliner_scripts_styles(){
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'timeliner_ajax' ),
+			'liveSearch' => array(
+				'noResults' => __( 'No results found.', 'timeliner' ),
+				'typeMore' => __( 'Type at least %d characters to search.', 'timeliner' ),
+				'error' => __( 'Search is temporarily unavailable. Please try again.', 'timeliner' ),
+			),
 		)
 	);
 
@@ -1764,6 +1769,76 @@ function timeliner_get_related_posts( $post_id ) {
 
 	return is_array( $posts ) ? $posts : array();
 }
+
+function timeliner_get_string_length( $value ) {
+	$value = (string) $value;
+	if ( function_exists( 'mb_strlen' ) ) {
+		return mb_strlen( $value );
+	}
+	return strlen( $value );
+}
+
+function timeliner_live_search_ajax() {
+	timeliner_verify_ajax_nonce();
+
+	$query = isset( $_POST['query'] ) ? sanitize_text_field( wp_unslash( $_POST['query'] ) ) : '';
+	$query = trim( $query );
+	$limit = isset( $_POST['limit'] ) ? absint( wp_unslash( $_POST['limit'] ) ) : 5;
+	$min_chars = isset( $_POST['minChars'] ) ? absint( wp_unslash( $_POST['minChars'] ) ) : 2;
+	$post_type = isset( $_POST['postType'] ) ? sanitize_key( wp_unslash( $_POST['postType'] ) ) : 'post';
+
+	$limit = max( 1, min( 10, $limit ) );
+	$min_chars = max( 1, min( 5, $min_chars ) );
+	if ( ! in_array( $post_type, array( 'post', 'page', 'any' ), true ) ) {
+		$post_type = 'post';
+	}
+
+	if ( timeliner_get_string_length( $query ) < $min_chars ) {
+		wp_send_json(
+			array(
+				'results' => array(),
+			)
+		);
+	}
+
+	$args = array(
+		's' => $query,
+		'post_type' => 'any' === $post_type ? array( 'post', 'page' ) : $post_type,
+		'post_status' => 'publish',
+		'posts_per_page' => $limit,
+		'no_found_rows' => true,
+		'ignore_sticky_posts' => true,
+		'suppress_filters' => false,
+	);
+
+	$search = new WP_Query( $args );
+	$results = array();
+	if ( ! empty( $search->posts ) ) {
+		foreach ( $search->posts as $search_post ) {
+			$post_id = (int) $search_post->ID;
+			$excerpt = wp_strip_all_tags( get_the_excerpt( $post_id ) );
+			if ( '' === $excerpt ) {
+				$excerpt = wp_strip_all_tags( get_post_field( 'post_content', $post_id ) );
+			}
+			$results[] = array(
+				'id' => $post_id,
+				'title' => get_the_title( $post_id ),
+				'url' => get_permalink( $post_id ),
+				'date' => get_the_date( '', $post_id ),
+				'excerpt' => wp_trim_words( $excerpt, 14, '...' ),
+			);
+		}
+	}
+	wp_reset_postdata();
+
+	wp_send_json(
+		array(
+			'results' => $results,
+		)
+	);
+}
+add_action( 'wp_ajax_timeliner_live_search', 'timeliner_live_search_ajax' );
+add_action( 'wp_ajax_nopriv_timeliner_live_search', 'timeliner_live_search_ajax' );
 
 
 /*======================CONTACT FUNCTIONS==============*/

@@ -1572,3 +1572,39 @@ msgstr "Leer lassen, um die Standardüberschrift zu verwenden."
 
 msgid "Related Posts"
 msgstr "Verwandte Beiträge"
+
+msgid "Timeliner Live Search"
+msgstr "Timeliner Live-Suche"
+
+msgid "Adds a live search form with instant results."
+msgstr "Fügt ein Live-Suchformular mit sofortigen Ergebnissen hinzu."
+
+msgid "Search"
+msgstr "Suche"
+
+msgid "Placeholder text:"
+msgstr "Platzhaltertext:"
+
+msgid "Number of results:"
+msgstr "Anzahl der Ergebnisse:"
+
+msgid "Minimum characters:"
+msgstr "Mindestanzahl Zeichen:"
+
+msgid "Search content type:"
+msgstr "Zu durchsuchender Inhaltstyp:"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Posts and Pages"
+msgstr "Beiträge und Seiten"
+
+msgid "No results found."
+msgstr "Keine Ergebnisse gefunden."
+
+msgid "Type at least %d characters to search."
+msgstr "Geben Sie mindestens %d Zeichen für die Suche ein."
+
+msgid "Search is temporarily unavailable. Please try again."
+msgstr "Die Suche ist vorübergehend nicht verfügbar. Bitte versuchen Sie es erneut."

@@ -1651,6 +1651,77 @@ a img.aligncenter {
 	margin-top: 10px;
 }
 
+.timeliner-live-search{
+	position: relative;
+}
+
+.timeliner-live-search-results{
+	display: none;
+	margin-top: 8px;
+	background: #ffffff;
+	border: 1px solid #eeeeee;
+	border-radius: 8px;
+	max-height: 320px;
+	overflow-y: auto;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	text-align: left;
+}
+
+.timeliner-live-search-results.is-open{
+	display: block;
+}
+
+.timeliner-live-search-results.is-loading{
+	min-height: 40px;
+}
+
+.timeliner-live-search-list{
+	list-style: none;
+	margin: 0px;
+	padding: 0px;
+}
+
+.timeliner-live-search-item{
+	border-bottom: 1px solid #f2f2f2;
+}
+
+.timeliner-live-search-item:last-child{
+	border-bottom: none;
+}
+
+.timeliner-live-search-link{
+	display: block;
+	padding: 10px 12px;
+}
+
+.timeliner-live-search-title{
+	display: block;
+	line-height: 1.3;
+	margin-bottom: 2px;
+}
+
+.timeliner-live-search-date{
+	display: block;
+	color: #999999;
+	margin-bottom: 2px;
+}
+
+.timeliner-live-search-excerpt{
+	display: block;
+	color: #777777;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.timeliner-live-search-message{
+	padding: 10px 12px;
+	color: #777777;
+}
+
+.timeliner-top-menu-widget .timeliner-live-search{
+	text-align: left;
+}
+
 .alert{
 	border-radius: 0px;
 	-moz-border-radius: 0px;

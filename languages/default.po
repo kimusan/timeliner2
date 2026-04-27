@@ -1573,3 +1573,39 @@ msgstr ""
 
 msgid "Related Posts"
 msgstr ""
+
+msgid "Timeliner Live Search"
+msgstr ""
+
+msgid "Adds a live search form with instant results."
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Placeholder text:"
+msgstr ""
+
+msgid "Number of results:"
+msgstr ""
+
+msgid "Minimum characters:"
+msgstr ""
+
+msgid "Search content type:"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Posts and Pages"
+msgstr ""
+
+msgid "No results found."
+msgstr ""
+
+msgid "Type at least %d characters to search."
+msgstr ""
+
+msgid "Search is temporarily unavailable. Please try again."
+msgstr ""

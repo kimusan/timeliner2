@@ -1572,3 +1572,39 @@ msgstr "Lad stå tomt for at bruge standardoverskrift."
 
 msgid "Related Posts"
 msgstr "Relaterede indlæg"
+
+msgid "Timeliner Live Search"
+msgstr "Timeliner live-søgning"
+
+msgid "Adds a live search form with instant results."
+msgstr "Tilføjer en live-søgeformular med øjeblikkelige resultater."
+
+msgid "Search"
+msgstr "Søg"
+
+msgid "Placeholder text:"
+msgstr "Pladsholdertekst:"
+
+msgid "Number of results:"
+msgstr "Antal resultater:"
+
+msgid "Minimum characters:"
+msgstr "Minimum antal tegn:"
+
+msgid "Search content type:"
+msgstr "Søg i indholdstype:"
+
+msgid "Pages"
+msgstr "Sider"
+
+msgid "Posts and Pages"
+msgstr "Indlæg og sider"
+
+msgid "No results found."
+msgstr "Ingen resultater fundet."
+
+msgid "Type at least %d characters to search."
+msgstr "Skriv mindst %d tegn for at søge."
+
+msgid "Search is temporarily unavailable. Please try again."
+msgstr "Søgning er midlertidigt utilgængelig. Prøv igen."

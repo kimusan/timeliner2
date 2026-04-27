@@ -163,6 +163,125 @@ jQuery(document).ready(function($){
 
 	start_post_slider();
 
+	function timelinerEscapeHtml(text){
+		return $('<div>').text(text || '').html();
+	}
+
+	function initLiveSearchWidgets(){
+		var liveSearchI18n = ( window.timelinerData && window.timelinerData.liveSearch ) ? window.timelinerData.liveSearch : {};
+		$('.timeliner-live-search').each(function(){
+			var $widget = $(this);
+			var $input = $widget.find('.timeliner-live-search-input');
+			var $results = $widget.find('.timeliner-live-search-results');
+			var debounceTimer = null;
+			var requestIndex = 0;
+			var minChars = parseInt( $widget.data('min-chars'), 10 ) || 2;
+			var limit = parseInt( $widget.data('limit'), 10 ) || 5;
+			var postType = $widget.data('post-type') || 'post';
+
+			function clearResults(){
+				$results.removeClass('is-open is-loading').empty();
+			}
+
+			function renderResults(items){
+				var html = '<ul class="timeliner-live-search-list">';
+				$.each(items, function(_, item){
+					html += '<li class="timeliner-live-search-item">';
+					html += '<a href="' + timelinerEscapeHtml(item.url) + '" class="timeliner-live-search-link">';
+					html += '<strong class="timeliner-live-search-title">' + timelinerEscapeHtml(item.title) + '</strong>';
+					if( item.date ){
+						html += '<small class="timeliner-live-search-date">' + timelinerEscapeHtml(item.date) + '</small>';
+					}
+					if( item.excerpt ){
+						html += '<span class="timeliner-live-search-excerpt">' + timelinerEscapeHtml(item.excerpt) + '</span>';
+					}
+					html += '</a>';
+					html += '</li>';
+				});
+				html += '</ul>';
+				$results.html(html).addClass('is-open').removeClass('is-loading');
+			}
+
+			function renderMessage(message){
+				$results
+					.html('<div class="timeliner-live-search-message">' + timelinerEscapeHtml(message) + '</div>')
+					.addClass('is-open')
+					.removeClass('is-loading');
+			}
+
+			function performSearch(){
+				var query = $.trim( $input.val() || '' );
+				requestIndex++;
+				var currentRequest = requestIndex;
+
+				if( query.length < minChars ){
+					if( query.length === 0 ){
+						clearResults();
+					}
+					else{
+						renderMessage( (liveSearchI18n.typeMore || 'Type at least %d characters to search.').replace('%d', minChars) );
+					}
+					return;
+				}
+
+				$results.addClass('is-open is-loading').html('');
+				$.ajax({
+					url: ajaxUrl,
+					method: "POST",
+					dataType: "JSON",
+					data: {
+						action: 'timeliner_live_search',
+						query: query,
+						limit: limit,
+						minChars: minChars,
+						postType: postType,
+						nonce: ajaxNonce
+					},
+					success: function(response){
+						if( currentRequest !== requestIndex ){
+							return;
+						}
+						if( response && $.isArray( response.results ) && response.results.length ){
+							renderResults(response.results);
+						}
+						else{
+							renderMessage( liveSearchI18n.noResults || 'No results found.' );
+						}
+					},
+					error: function(){
+						if( currentRequest !== requestIndex ){
+							return;
+						}
+						renderMessage( liveSearchI18n.error || 'Search is temporarily unavailable. Please try again.' );
+					}
+				});
+			}
+
+			$input.on('input', function(){
+				if( debounceTimer ){
+					clearTimeout(debounceTimer);
+				}
+				debounceTimer = setTimeout(performSearch, 250);
+			});
+
+			$input.on('keydown', function(e){
+				if( e.key === 'Escape' ){
+					clearResults();
+				}
+			});
+
+			$widget.on('focusout', function(){
+				setTimeout(function(){
+					if( !$widget.find(':focus').length ){
+						clearResults();
+					}
+				}, 120);
+			});
+		});
+	}
+
+	initLiveSearchWidgets();
+
 	/* SUBMIT FORMS */
 	$('.submit_form').click(function(){
 		$(this).parents('form').submit();

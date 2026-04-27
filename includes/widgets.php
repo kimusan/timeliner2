@@ -513,6 +513,102 @@ class Custom_Text extends WP_Widget{
 	}
 }
 
+class Custom_Live_Search extends WP_Widget{
+	function __construct() {
+		parent::__construct(
+			'widget_live_search',
+			__( 'Timeliner Live Search', 'timeliner' ),
+			array( 'description' => __( 'Adds a live search form with instant results.', 'timeliner' ) )
+		);
+	}
+
+	function widget( $args, $instance ) {
+		$title = ! empty( $instance['title'] ) ? $instance['title'] : __( 'Search', 'timeliner' );
+		$title = apply_filters( 'widget_title', $title, $instance, $this->id_base );
+		$placeholder = ! empty( $instance['placeholder'] ) ? $instance['placeholder'] : __( 'Search for...', 'timeliner' );
+		$limit = isset( $instance['limit'] ) ? absint( $instance['limit'] ) : 5;
+		if ( $limit < 1 || $limit > 10 ) {
+			$limit = 5;
+		}
+		$min_chars = isset( $instance['min_chars'] ) ? absint( $instance['min_chars'] ) : 2;
+		if ( $min_chars < 1 || $min_chars > 5 ) {
+			$min_chars = 2;
+		}
+		$post_type = isset( $instance['post_type'] ) ? $instance['post_type'] : 'post';
+		if ( ! in_array( $post_type, array( 'post', 'page', 'any' ), true ) ) {
+			$post_type = 'post';
+		}
+
+		$input_id = $this->id . '-search';
+
+		echo $args['before_widget'];
+		if ( ! empty( $title ) ) {
+			echo $args['before_title'] . esc_html( $title ) . $args['after_title'];
+		}
+		?>
+		<div class="timeliner-live-search" data-limit="<?php echo esc_attr( (string) $limit ); ?>" data-min-chars="<?php echo esc_attr( (string) $min_chars ); ?>" data-post-type="<?php echo esc_attr( $post_type ); ?>">
+			<form class="timeliner-live-search-form" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+				<div class="timeliner-form">
+					<label class="screen-reader-text" for="<?php echo esc_attr( $input_id ); ?>"><?php esc_html_e( 'Search for...', 'timeliner' ); ?></label>
+					<input id="<?php echo esc_attr( $input_id ); ?>" type="search" name="s" class="form-control timeliner-live-search-input" placeholder="<?php echo esc_attr( $placeholder ); ?>" autocomplete="off" />
+					<button type="submit" class="btn btn-default timeliner-live-search-submit" aria-label="<?php esc_attr_e( 'Search for...', 'timeliner' ); ?>"><i class="fa fa-search" aria-hidden="true"></i></button>
+				</div>
+				<?php if ( 'page' === $post_type ) : ?>
+					<input type="hidden" name="post_type" value="page" />
+				<?php endif; ?>
+			</form>
+			<div class="timeliner-live-search-results" role="status" aria-live="polite"></div>
+		</div>
+		<?php
+		echo $args['after_widget'];
+	}
+
+	function update( $new_instance, $old_instance ) {
+		$instance = $old_instance;
+		$instance['title'] = isset( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
+		$instance['placeholder'] = isset( $new_instance['placeholder'] ) ? sanitize_text_field( $new_instance['placeholder'] ) : '';
+		$instance['limit'] = isset( $new_instance['limit'] ) ? max( 1, min( 10, absint( $new_instance['limit'] ) ) ) : 5;
+		$instance['min_chars'] = isset( $new_instance['min_chars'] ) ? max( 1, min( 5, absint( $new_instance['min_chars'] ) ) ) : 2;
+		$post_type = isset( $new_instance['post_type'] ) ? sanitize_key( $new_instance['post_type'] ) : 'post';
+		$instance['post_type'] = in_array( $post_type, array( 'post', 'page', 'any' ), true ) ? $post_type : 'post';
+		return $instance;
+	}
+
+	function form( $instance ) {
+		$title = isset( $instance['title'] ) ? $instance['title'] : __( 'Search', 'timeliner' );
+		$placeholder = isset( $instance['placeholder'] ) ? $instance['placeholder'] : __( 'Search for...', 'timeliner' );
+		$limit = isset( $instance['limit'] ) ? absint( $instance['limit'] ) : 5;
+		$min_chars = isset( $instance['min_chars'] ) ? absint( $instance['min_chars'] ) : 2;
+		$post_type = isset( $instance['post_type'] ) ? $instance['post_type'] : 'post';
+		?>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title:', 'timeliner' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'title' ) ); ?>" type="text" value="<?php echo esc_attr( $title ); ?>" />
+		</p>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'placeholder' ) ); ?>"><?php esc_html_e( 'Placeholder text:', 'timeliner' ); ?></label>
+			<input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'placeholder' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'placeholder' ) ); ?>" type="text" value="<?php echo esc_attr( $placeholder ); ?>" />
+		</p>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'limit' ) ); ?>"><?php esc_html_e( 'Number of results:', 'timeliner' ); ?></label>
+			<input class="tiny-text" id="<?php echo esc_attr( $this->get_field_id( 'limit' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'limit' ) ); ?>" type="number" step="1" min="1" max="10" value="<?php echo esc_attr( (string) $limit ); ?>" />
+		</p>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'min_chars' ) ); ?>"><?php esc_html_e( 'Minimum characters:', 'timeliner' ); ?></label>
+			<input class="tiny-text" id="<?php echo esc_attr( $this->get_field_id( 'min_chars' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'min_chars' ) ); ?>" type="number" step="1" min="1" max="5" value="<?php echo esc_attr( (string) $min_chars ); ?>" />
+		</p>
+		<p>
+			<label for="<?php echo esc_attr( $this->get_field_id( 'post_type' ) ); ?>"><?php esc_html_e( 'Search content type:', 'timeliner' ); ?></label>
+			<select class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'post_type' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'post_type' ) ); ?>">
+				<option value="post" <?php selected( $post_type, 'post' ); ?>><?php esc_html_e( 'Posts', 'timeliner' ); ?></option>
+				<option value="page" <?php selected( $post_type, 'page' ); ?>><?php esc_html_e( 'Pages', 'timeliner' ); ?></option>
+				<option value="any" <?php selected( $post_type, 'any' ); ?>><?php esc_html_e( 'Posts and Pages', 'timeliner' ); ?></option>
+			</select>
+		</p>
+		<?php
+	}
+}
+
 function custom_widgets_init() {
 	if ( !is_blog_installed() ){
 		return;
@@ -524,6 +620,7 @@ function custom_widgets_init() {
 	register_widget('Custom_Social');
 	register_widget('Custom_Subscribe');
 	register_widget('Custom_Text');
+	register_widget('Custom_Live_Search');
 }
 
 add_action('widgets_init', 'custom_widgets_init', 1);

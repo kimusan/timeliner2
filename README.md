@@ -25,6 +25,7 @@ This fork keeps the visual design of Timeliner while modernizing internals for c
 - Accessibility baseline improvements (visible keyboard focus, reduced-motion handling, better form semantics)
 - Better resilience around optional legacy components
 - Additional widget area in top menu (right side)
+- Bundled `Timeliner Live Search` widget with AJAX-powered instant results
 - Translation catalogs for:
   - English (default)
   - Danish (`da_DK`)

@@ -1528,3 +1528,18 @@ msgstr ""
 
 msgid "How archive pages navigate between older entries."
 msgstr ""
+
+msgid "Enable Year Filter On Archives"
+msgstr ""
+
+msgid "Filter Timeline By Year"
+msgstr ""
+
+msgid "All Years"
+msgstr ""
+
+msgid "Apply Filter"
+msgstr ""
+
+msgid "Clear Filter"
+msgstr ""

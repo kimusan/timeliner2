@@ -67,6 +67,7 @@ function timeliner_default_options() {
 			'image_fetchpriority_mode' => 'high_first',
 			'image_skip_lazy_first_count' => '1',
 			'timeline_navigation_mode' => 'load_more',
+			'timeline_enable_year_filter' => '0',
 		);
 	}
 
@@ -123,9 +124,10 @@ function timeliner_sanitize_options( $input ) {
 		'performance_disable_preloader',
 		'performance_optimize_asset_loading',
 		'performance_disable_gallery_assets',
-		'performance_disable_slider_assets',
-		'performance_preload_key_images',
-	);
+			'performance_disable_slider_assets',
+			'performance_preload_key_images',
+			'timeline_enable_year_filter',
+		);
 
 	foreach ( $defaults as $key => $default_value ) {
 		if ( in_array( $key, $checkbox_keys, true ) ) {
@@ -601,6 +603,11 @@ function timeliner_option_tabs() {
 							'pagination' => __( 'Numbered Pagination', 'timeliner' ),
 						),
 						'description' => __( 'How archive pages navigate between older entries.', 'timeliner' ),
+					),
+					array(
+						'id' => 'timeline_enable_year_filter',
+						'label' => __( 'Enable Year Filter On Archives', 'timeliner' ),
+						'type' => 'checkbox',
 					),
 				),
 			),

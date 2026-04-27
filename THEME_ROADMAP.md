@@ -92,7 +92,7 @@ Exit criteria:
 
 ## Milestone 7: Timeline UX Enhancements (`M`)
 
-Status: In progress (archive navigation mode setting added: load-more or pagination)
+Status: In progress (archive navigation mode + optional year filter controls added)
 
 Scope:
 - Optional filter controls (year/category/tag)

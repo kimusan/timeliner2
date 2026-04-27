@@ -10,6 +10,19 @@ $timeline_navigation_mode = timeliner_get_option( 'timeline_navigation_mode' );
 if ( ! in_array( $timeline_navigation_mode, array( 'load_more', 'pagination' ), true ) ) {
 	$timeline_navigation_mode = 'load_more';
 }
+$timeline_enable_year_filter = timeliner_option_enabled( 'timeline_enable_year_filter' );
+$timeline_years = $timeline_enable_year_filter ? timeliner_get_archive_year_options() : array();
+$current_year_filter = absint( get_query_var( 'year' ) );
+$filter_action_url = remove_query_arg( array( 'year', 'paged' ) );
+$filter_preserve = array();
+if ( isset( $_GET ) && is_array( $_GET ) ) {
+	foreach ( $_GET as $query_key => $query_value ) {
+		if ( in_array( $query_key, array( 'year', 'paged' ), true ) ) {
+			continue;
+		}
+		$filter_preserve[ sanitize_key( $query_key ) ] = sanitize_text_field( wp_unslash( (string) $query_value ) );
+	}
+}
 $page_links = paginate_links( 
 	array(
 		'base' => esc_url( add_query_arg( 'paged', '%#%' ) ),
@@ -26,10 +39,32 @@ $pagination = timeliner_format_pagination( $page_links );
 ?>
 <section class="main-listing">
 	<div class="container">
-		<div class="row">
-			<div class="col-md-12">
-				<?php 
-				if( have_posts() ){
+			<div class="row">
+				<div class="col-md-12">
+					<?php if ( ! empty( $timeline_years ) ) : ?>
+						<div class="timeline-filters white-block">
+							<div class="post-inner">
+								<form class="timeline-year-filter-form" method="get" action="<?php echo esc_url( $filter_action_url ); ?>">
+									<label for="timeline-year-filter"><?php esc_html_e( 'Filter Timeline By Year', 'timeliner' ); ?></label>
+									<select id="timeline-year-filter" name="year">
+										<option value=""><?php esc_html_e( 'All Years', 'timeliner' ); ?></option>
+										<?php foreach ( $timeline_years as $timeline_year ) : ?>
+											<option value="<?php echo esc_attr( (string) $timeline_year ); ?>" <?php selected( $current_year_filter, $timeline_year ); ?>><?php echo esc_html( (string) $timeline_year ); ?></option>
+										<?php endforeach; ?>
+									</select>
+									<?php foreach ( $filter_preserve as $preserve_key => $preserve_value ) : ?>
+										<input type="hidden" name="<?php echo esc_attr( $preserve_key ); ?>" value="<?php echo esc_attr( $preserve_value ); ?>" />
+									<?php endforeach; ?>
+									<button type="submit" class="btn btn-default"><?php esc_html_e( 'Apply Filter', 'timeliner' ); ?></button>
+									<?php if ( $current_year_filter > 0 ) : ?>
+										<a class="btn btn-default" href="<?php echo esc_url( $filter_action_url ); ?>"><?php esc_html_e( 'Clear Filter', 'timeliner' ); ?></a>
+									<?php endif; ?>
+								</form>
+							</div>
+						</div>
+					<?php endif; ?>
+					<?php 
+					if( have_posts() ){
 					$year = '';
 					$counter = 1;
 					?>

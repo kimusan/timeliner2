@@ -1213,6 +1213,26 @@ a.post-title:focus,
 	margin-top: 25px;
 }
 
+.timeline-filters{
+	margin-top: 20px;
+	margin-bottom: 20px;
+}
+
+.timeline-year-filter-form{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+}
+
+.timeline-year-filter-form label{
+	margin: 0px;
+}
+
+.timeline-year-filter-form select{
+	min-width: 140px;
+}
+
 /* =WordPress Core
 -------------------------------------------------------------- */
 .alignnone {

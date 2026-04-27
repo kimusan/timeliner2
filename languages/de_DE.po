@@ -1527,3 +1527,18 @@ msgstr "Nummerierte Seitennavigation"
 
 msgid "How archive pages navigate between older entries."
 msgstr "Legt fest, wie Archivseiten zwischen älteren Einträgen navigieren."
+
+msgid "Enable Year Filter On Archives"
+msgstr "Jahresfilter in Archiven aktivieren"
+
+msgid "Filter Timeline By Year"
+msgstr "Timeline nach Jahr filtern"
+
+msgid "All Years"
+msgstr "Alle Jahre"
+
+msgid "Apply Filter"
+msgstr "Filter anwenden"
+
+msgid "Clear Filter"
+msgstr "Filter zurücksetzen"

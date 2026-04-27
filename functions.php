@@ -1685,6 +1685,31 @@ function timeliner_format_pagination( $page_links ){
 	return $list;
 }
 
+function timeliner_get_archive_year_options() {
+	global $wpdb;
+
+	$results = $wpdb->get_col(
+		$wpdb->prepare(
+			"SELECT DISTINCT YEAR(post_date) AS post_year
+			FROM {$wpdb->posts}
+			WHERE post_status = 'publish'
+				AND post_type = %s
+			ORDER BY post_year DESC",
+			'post'
+		)
+	);
+
+	if ( ! is_array( $results ) ) {
+		return array();
+	}
+
+	return array_values(
+		array_filter(
+			array_map( 'absint', $results )
+		)
+	);
+}
+
 
 /*======================CONTACT FUNCTIONS==============*/
 function timeliner_send_contact(){

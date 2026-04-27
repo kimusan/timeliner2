@@ -1527,3 +1527,18 @@ msgstr "Nummereret sideinddeling"
 
 msgid "How archive pages navigate between older entries."
 msgstr "Hvordan arkivsider navigerer mellem ældre indlæg."
+
+msgid "Enable Year Filter On Archives"
+msgstr "Aktivér årsfilter på arkiver"
+
+msgid "Filter Timeline By Year"
+msgstr "Filtrer tidslinje efter år"
+
+msgid "All Years"
+msgstr "Alle år"
+
+msgid "Apply Filter"
+msgstr "Anvend filter"
+
+msgid "Clear Filter"
+msgstr "Ryd filter"

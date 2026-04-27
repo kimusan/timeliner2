@@ -102,6 +102,7 @@ You can now manage:
 - JSON-LD schema controls (Organization/Person + WebSite, SearchAction, sameAs, optional Article + BreadcrumbList)
 - Schema validation guidance in settings to streamline Rich Results and Schema.org checks
 - Timeline archive navigation mode setting (`Load More Button` or `Numbered Pagination`)
+- Optional timeline year filter control for archive views
 
 ## Contact Page Enhancements
 

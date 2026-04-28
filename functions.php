@@ -1778,6 +1778,26 @@ function timeliner_get_string_length( $value ) {
 	return strlen( $value );
 }
 
+function timeliner_normalize_plain_text( $value ) {
+	$value = wp_specialchars_decode( (string) $value, ENT_QUOTES );
+	$value = html_entity_decode( $value, ENT_QUOTES, get_bloginfo( 'charset' ) );
+
+	// Normalize typographic quotes/dashes for predictable widget output.
+	$value = strtr(
+		$value,
+		array(
+			"\xE2\x80\x9C" => '"',
+			"\xE2\x80\x9D" => '"',
+			"\xE2\x80\x98" => "'",
+			"\xE2\x80\x99" => "'",
+			"\xE2\x80\x93" => '-',
+			"\xE2\x80\x94" => '-',
+		)
+	);
+
+	return $value;
+}
+
 function timeliner_live_search_ajax() {
 	timeliner_verify_ajax_nonce();
 
@@ -1822,10 +1842,10 @@ function timeliner_live_search_ajax() {
 			}
 			$results[] = array(
 				'id' => $post_id,
-				'title' => get_the_title( $post_id ),
+				'title' => timeliner_normalize_plain_text( get_the_title( $post_id ) ),
 				'url' => get_permalink( $post_id ),
 				'date' => get_the_date( '', $post_id ),
-				'excerpt' => wp_trim_words( $excerpt, 14, '...' ),
+				'excerpt' => timeliner_normalize_plain_text( wp_trim_words( $excerpt, 14, '...' ) ),
 			);
 		}
 	}

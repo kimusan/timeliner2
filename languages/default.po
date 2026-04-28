@@ -1636,3 +1636,54 @@ msgstr ""
 
 msgid "Body Text Color"
 msgstr ""
+
+msgid "Maintenance"
+msgstr ""
+
+msgid "Export Settings"
+msgstr ""
+
+msgid "Copy JSON or download a backup file before major changes."
+msgstr ""
+
+msgid "Import Settings"
+msgstr ""
+
+msgid "Paste a previously exported JSON payload and import it."
+msgstr ""
+
+msgid "Reset Section"
+msgstr ""
+
+msgid "Reset one settings tab to its defaults."
+msgstr ""
+
+msgid "Support Notes"
+msgstr ""
+
+msgid "Tip: Export settings before using reset/import. If import fails, verify the JSON is complete and valid."
+msgstr ""
+
+msgid "Download Export File"
+msgstr ""
+
+msgid "Paste exported JSON here..."
+msgstr ""
+
+msgid "Reset %s"
+msgstr ""
+
+msgid "Settings import completed successfully."
+msgstr ""
+
+msgid "Settings import failed. Please verify JSON format and try again."
+msgstr ""
+
+msgid "Section reset completed: %s"
+msgstr ""
+
+msgid "Section reset failed. Invalid section or permissions."
+msgstr ""
+
+msgid "Settings export failed. Please try again."
+msgstr ""

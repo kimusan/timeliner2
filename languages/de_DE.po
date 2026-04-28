@@ -1635,3 +1635,54 @@ msgstr "Überschriftenfarbe"
 
 msgid "Body Text Color"
 msgstr "Fließtextfarbe"
+
+msgid "Maintenance"
+msgstr "Wartung"
+
+msgid "Export Settings"
+msgstr "Einstellungen exportieren"
+
+msgid "Copy JSON or download a backup file before major changes."
+msgstr "Kopieren Sie JSON oder laden Sie vor größeren Änderungen eine Sicherungsdatei herunter."
+
+msgid "Import Settings"
+msgstr "Einstellungen importieren"
+
+msgid "Paste a previously exported JSON payload and import it."
+msgstr "Fügen Sie eine zuvor exportierte JSON-Payload ein und importieren Sie sie."
+
+msgid "Reset Section"
+msgstr "Bereich zurücksetzen"
+
+msgid "Reset one settings tab to its defaults."
+msgstr "Setzt einen Einstellungs-Tab auf Standardwerte zurück."
+
+msgid "Support Notes"
+msgstr "Support-Hinweise"
+
+msgid "Tip: Export settings before using reset/import. If import fails, verify the JSON is complete and valid."
+msgstr "Tipp: Exportieren Sie Einstellungen vor dem Zurücksetzen/Importieren. Wenn der Import fehlschlägt, prüfen Sie, ob die JSON vollständig und gültig ist."
+
+msgid "Download Export File"
+msgstr "Exportdatei herunterladen"
+
+msgid "Paste exported JSON here..."
+msgstr "Exportierte JSON hier einfügen..."
+
+msgid "Reset %s"
+msgstr "%s zurücksetzen"
+
+msgid "Settings import completed successfully."
+msgstr "Import der Einstellungen erfolgreich abgeschlossen."
+
+msgid "Settings import failed. Please verify JSON format and try again."
+msgstr "Import der Einstellungen fehlgeschlagen. Bitte JSON-Format prüfen und erneut versuchen."
+
+msgid "Section reset completed: %s"
+msgstr "Bereich zurückgesetzt: %s"
+
+msgid "Section reset failed. Invalid section or permissions."
+msgstr "Zurücksetzen des Bereichs fehlgeschlagen. Ungültiger Bereich oder fehlende Berechtigungen."
+
+msgid "Settings export failed. Please try again."
+msgstr "Export der Einstellungen fehlgeschlagen. Bitte erneut versuchen."

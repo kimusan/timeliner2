@@ -124,6 +124,8 @@ Exit criteria:
 
 ## Milestone 10: Maintenance Tools (`M`)
 
+Status: In progress (maintenance tab with export/import/reset actions added)
+
 Scope:
 - Add option export/import and per-section reset
 - Add a changelog/help/admin diagnostics section

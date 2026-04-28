@@ -76,3 +76,18 @@
 .timeliner-performance-profiles p:last-child {
 	margin-bottom: 0;
 }
+
+.timeliner-maintenance-reset-grid {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	max-width: 760px;
+}
+
+.timeliner-maintenance-reset-grid p {
+	margin: 0;
+}
+
+.timeliner-options-panel .code.large-text {
+	font-family: Consolas, Monaco, monospace;
+}

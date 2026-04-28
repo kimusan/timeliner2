@@ -77,6 +77,7 @@ You may still want to review:
 - Timeline
 - Images
 - Performance
+- Maintenance
 
 ### New Contact and Social Options
 
@@ -106,6 +107,7 @@ You can now manage:
 - Timeline archive navigation mode setting (`Load More Button` or `Numbered Pagination`)
 - Optional timeline year filter control for archive views
 - Configurable related-posts section on single posts (same-category first with random fallback)
+- Maintenance tab with settings export/import and per-section reset actions
 
 ## Contact Page Enhancements
 

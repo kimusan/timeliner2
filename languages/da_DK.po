@@ -1635,3 +1635,54 @@ msgstr "Overskriftsfarve"
 
 msgid "Body Text Color"
 msgstr "Brødtekstfarve"
+
+msgid "Maintenance"
+msgstr "Vedligeholdelse"
+
+msgid "Export Settings"
+msgstr "Eksportér indstillinger"
+
+msgid "Copy JSON or download a backup file before major changes."
+msgstr "Kopiér JSON eller download en backupfil før større ændringer."
+
+msgid "Import Settings"
+msgstr "Importér indstillinger"
+
+msgid "Paste a previously exported JSON payload and import it."
+msgstr "Indsæt en tidligere eksporteret JSON-payload og importér den."
+
+msgid "Reset Section"
+msgstr "Nulstil sektion"
+
+msgid "Reset one settings tab to its defaults."
+msgstr "Nulstil én indstillingsfane til standardværdier."
+
+msgid "Support Notes"
+msgstr "Supportnoter"
+
+msgid "Tip: Export settings before using reset/import. If import fails, verify the JSON is complete and valid."
+msgstr "Tip: Eksportér indstillinger før nulstilling/import. Hvis import fejler, så bekræft at JSON er komplet og gyldig."
+
+msgid "Download Export File"
+msgstr "Download eksportfil"
+
+msgid "Paste exported JSON here..."
+msgstr "Indsæt eksporteret JSON her..."
+
+msgid "Reset %s"
+msgstr "Nulstil %s"
+
+msgid "Settings import completed successfully."
+msgstr "Import af indstillinger blev gennemført."
+
+msgid "Settings import failed. Please verify JSON format and try again."
+msgstr "Import af indstillinger mislykkedes. Kontroller JSON-format og prøv igen."
+
+msgid "Section reset completed: %s"
+msgstr "Sektion nulstillet: %s"
+
+msgid "Section reset failed. Invalid section or permissions."
+msgstr "Nulstilling af sektion mislykkedes. Ugyldig sektion eller manglende rettigheder."
+
+msgid "Settings export failed. Please try again."
+msgstr "Eksport af indstillinger mislykkedes. Prøv igen."

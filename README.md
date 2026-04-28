@@ -17,6 +17,7 @@ This fork keeps the visual design of Timeliner while modernizing internals for c
 - Native WordPress settings page (no legacy options framework dependency)
 - Tabbed settings UI with logical groups
 - Live design controls in WordPress Customizer (`Appearance -> Customize -> Timeliner Live Design`)
+- Extended Customizer typography controls for title/headline/body size and color
 - WordPress media picker for image fields
 - WordPress color picker for color fields
 - Image previews in settings UI

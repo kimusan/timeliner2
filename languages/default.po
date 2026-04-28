@@ -1609,3 +1609,30 @@ msgstr ""
 
 msgid "Search is temporarily unavailable. Please try again."
 msgstr ""
+
+msgid "Site Title Size (px)"
+msgstr ""
+
+msgid "Headlines Base Size (px)"
+msgstr ""
+
+msgid "Body Text Size (px)"
+msgstr ""
+
+msgid "24 to 120"
+msgstr ""
+
+msgid "16 to 72"
+msgstr ""
+
+msgid "12 to 28"
+msgstr ""
+
+msgid "Site Title Color"
+msgstr ""
+
+msgid "Headlines Color"
+msgstr ""
+
+msgid "Body Text Color"
+msgstr ""

@@ -1608,3 +1608,30 @@ msgstr "Escribe al menos %d caracteres para buscar."
 
 msgid "Search is temporarily unavailable. Please try again."
 msgstr "La búsqueda no está disponible temporalmente. Inténtalo de nuevo."
+
+msgid "Site Title Size (px)"
+msgstr "Tamaño del título del sitio (px)"
+
+msgid "Headlines Base Size (px)"
+msgstr "Tamaño base de encabezados (px)"
+
+msgid "Body Text Size (px)"
+msgstr "Tamaño del texto del cuerpo (px)"
+
+msgid "24 to 120"
+msgstr "24 a 120"
+
+msgid "16 to 72"
+msgstr "16 a 72"
+
+msgid "12 to 28"
+msgstr "12 a 28"
+
+msgid "Site Title Color"
+msgstr "Color del título del sitio"
+
+msgid "Headlines Color"
+msgstr "Color de encabezados"
+
+msgid "Body Text Color"
+msgstr "Color del texto del cuerpo"

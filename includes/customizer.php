@@ -22,6 +22,18 @@ function timeliner_customize_sanitize_range_0_30( $value ) {
 	return (string) max( 0, min( 30, absint( $value ) ) );
 }
 
+function timeliner_customize_sanitize_range_12_28( $value ) {
+	return (string) max( 12, min( 28, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_16_72( $value ) {
+	return (string) max( 16, min( 72, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_24_120( $value ) {
+	return (string) max( 24, min( 120, absint( $value ) ) );
+}
+
 function timeliner_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'timeliner_live_design',
@@ -128,6 +140,9 @@ function timeliner_customize_register( $wp_customize ) {
 		'body_bg_color'          => __( 'Body Background Color', 'timeliner' ),
 		'main_color'             => __( 'Main Color', 'timeliner' ),
 		'maincolor_btn_font_clr' => __( 'Main Color Button Font', 'timeliner' ),
+		'title_font_color'       => __( 'Site Title Color', 'timeliner' ),
+		'headline_font_color'    => __( 'Headlines Color', 'timeliner' ),
+		'body_font_color'        => __( 'Body Text Color', 'timeliner' ),
 	);
 
 	foreach ( $color_settings as $setting_key => $label ) {
@@ -204,7 +219,60 @@ function timeliner_customize_register( $wp_customize ) {
 				'max'  => 30,
 				'step' => 1,
 			),
-		)
+			)
+		);
+
+	$size_settings = array(
+		'title_font_size' => array(
+			'label' => __( 'Site Title Size (px)', 'timeliner' ),
+			'description' => __( '24 to 120', 'timeliner' ),
+			'sanitize' => 'timeliner_customize_sanitize_range_24_120',
+			'min' => 24,
+			'max' => 120,
+		),
+		'headline_font_size' => array(
+			'label' => __( 'Headlines Base Size (px)', 'timeliner' ),
+			'description' => __( '16 to 72', 'timeliner' ),
+			'sanitize' => 'timeliner_customize_sanitize_range_16_72',
+			'min' => 16,
+			'max' => 72,
+		),
+		'body_font_size' => array(
+			'label' => __( 'Body Text Size (px)', 'timeliner' ),
+			'description' => __( '12 to 28', 'timeliner' ),
+			'sanitize' => 'timeliner_customize_sanitize_range_12_28',
+			'min' => 12,
+			'max' => 28,
+		),
 	);
-}
+
+	foreach ( $size_settings as $setting_key => $cfg ) {
+		$setting_id = 'timeliner[' . $setting_key . ']';
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'type'              => 'option',
+				'capability'        => 'edit_theme_options',
+				'default'           => timeliner_defaults( $setting_key ),
+				'sanitize_callback' => $cfg['sanitize'],
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'timeliner_' . $setting_key . '_control',
+			array(
+				'label'       => $cfg['label'],
+				'description' => $cfg['description'],
+				'section'     => 'timeliner_live_design',
+				'settings'    => $setting_id,
+				'type'        => 'range',
+				'input_attrs' => array(
+					'min'  => $cfg['min'],
+					'max'  => $cfg['max'],
+					'step' => 1,
+				),
+			)
+		);
+	}
+	}
 add_action( 'customize_register', 'timeliner_customize_register' );

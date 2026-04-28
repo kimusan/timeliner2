@@ -18,8 +18,23 @@
 	
 	/* TEXT FONT */
 	$text_font = timeliner_get_option( 'text_font' );//Roboto Slab
+	$title_font_size = max( 24, min( 120, absint( timeliner_get_option( 'title_font_size' ) ) ) );
+	$headline_font_size = max( 16, min( 72, absint( timeliner_get_option( 'headline_font_size' ) ) ) );
+	$body_font_size = max( 12, min( 28, absint( timeliner_get_option( 'body_font_size' ) ) ) );
+	$title_font_color = sanitize_hex_color( timeliner_get_option( 'title_font_color' ) );
+	$headline_font_color = sanitize_hex_color( timeliner_get_option( 'headline_font_color' ) );
+	$body_font_color = sanitize_hex_color( timeliner_get_option( 'body_font_color' ) );
+	if ( empty( $title_font_color ) ) {
+		$title_font_color = '#E74C3C';
+	}
+	if ( empty( $headline_font_color ) ) {
+		$headline_font_color = '#454545';
+	}
+	if ( empty( $body_font_color ) ) {
+		$body_font_color = '#717171';
+	}
 
-?>
+	?>
 
 .top-bar{
 	background-color: <?php echo $header_bg_color ?>;
@@ -38,10 +53,50 @@
 
 body{
 	font-family: "<?php echo str_replace( "+", " ", $text_font ); ?>", sans-serif;
+	font-size: <?php echo $body_font_size; ?>px;
+	color: <?php echo $body_font_color; ?>;
 }
 
 h1, h2, h3, h4, h5, h6{
 	font-family: "<?php echo str_replace( "+", " ", $title_font ); ?>", sans-serif;
+	color: <?php echo $headline_font_color; ?>;
+}
+
+h1{
+	font-size: <?php echo $headline_font_size; ?>px;
+}
+
+h2{
+	font-size: <?php echo max( 14, $headline_font_size - 4 ); ?>px;
+}
+
+h3{
+	font-size: <?php echo max( 13, $headline_font_size - 8 ); ?>px;
+}
+
+h4{
+	font-size: <?php echo max( 12, $headline_font_size - 14 ); ?>px;
+}
+
+h5{
+	font-size: <?php echo max( 11, $headline_font_size - 18 ); ?>px;
+}
+
+h6{
+	font-size: <?php echo max( 10, $headline_font_size - 20 ); ?>px;
+}
+
+p{
+	font-size: <?php echo $body_font_size; ?>px;
+}
+
+.blog-title h1,
+.blog-title small{
+	color: <?php echo $title_font_color; ?>;
+}
+
+.blog-title h1{
+	font-size: <?php echo $title_font_size; ?>px;
 }
 
 a, a:hover, a:focus, a:active, a:visited,

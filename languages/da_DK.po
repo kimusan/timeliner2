@@ -1608,3 +1608,30 @@ msgstr "Skriv mindst %d tegn for at søge."
 
 msgid "Search is temporarily unavailable. Please try again."
 msgstr "Søgning er midlertidigt utilgængelig. Prøv igen."
+
+msgid "Site Title Size (px)"
+msgstr "Sitetitels størrelse (px)"
+
+msgid "Headlines Base Size (px)"
+msgstr "Grundstørrelse for overskrifter (px)"
+
+msgid "Body Text Size (px)"
+msgstr "Brødtekstens størrelse (px)"
+
+msgid "24 to 120"
+msgstr "24 til 120"
+
+msgid "16 to 72"
+msgstr "16 til 72"
+
+msgid "12 to 28"
+msgstr "12 til 28"
+
+msgid "Site Title Color"
+msgstr "Sitetitel-farve"
+
+msgid "Headlines Color"
+msgstr "Overskriftsfarve"
+
+msgid "Body Text Color"
+msgstr "Brødtekstfarve"

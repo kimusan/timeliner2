@@ -13,10 +13,16 @@ function timeliner_default_options() {
 		'mail_chimp_list_id' => '',
 		'header_bg_image' => '',
 		'header_bg_color' => '#666666',
-		'title_font' => 'Roboto+Slab',
-		'text_font' => 'Roboto+Slab',
-		'body_bg_image' => '',
-		'body_bg_color' => '#555555',
+			'title_font' => 'Roboto+Slab',
+			'text_font' => 'Roboto+Slab',
+			'title_font_size' => '72',
+			'headline_font_size' => '38',
+			'body_font_size' => '16',
+			'title_font_color' => '#E74C3C',
+			'headline_font_color' => '#454545',
+			'body_font_color' => '#717171',
+			'body_bg_image' => '',
+			'body_bg_color' => '#555555',
 		'main_color' => '#E74C3C',
 		'maincolor_btn_font_clr' => '#FFFFFF',
 		'navigation_overlay_opacity' => '45',
@@ -185,22 +191,34 @@ function timeliner_sanitize_options( $input ) {
 			case 'seo_twitter_card':
 				$output[ $key ] = in_array( $value, array( 'summary', 'summary_large_image' ), true ) ? $value : 'summary_large_image';
 				break;
-			case 'header_bg_color':
-			case 'body_bg_color':
-			case 'main_color':
-			case 'maincolor_btn_font_clr':
-				$sanitized_color = sanitize_hex_color( $value );
-				$output[ $key ] = $sanitized_color ? $sanitized_color : $default_value;
-				break;
+				case 'header_bg_color':
+				case 'body_bg_color':
+				case 'main_color':
+				case 'maincolor_btn_font_clr':
+				case 'title_font_color':
+				case 'headline_font_color':
+				case 'body_font_color':
+					$sanitized_color = sanitize_hex_color( $value );
+					$output[ $key ] = $sanitized_color ? $sanitized_color : $default_value;
+					break;
 			case 'navigation_overlay_opacity':
 				$output[ $key ] = (string) max( 0, min( 100, absint( $value ) ) );
 				break;
-			case 'navigation_blur_px':
-				$output[ $key ] = (string) max( 0, min( 30, absint( $value ) ) );
-				break;
-			case 'contact_form_email':
-			case 'contact_email':
-				$output[ $key ] = sanitize_email( $value );
+				case 'navigation_blur_px':
+					$output[ $key ] = (string) max( 0, min( 30, absint( $value ) ) );
+					break;
+				case 'title_font_size':
+					$output[ $key ] = (string) max( 24, min( 120, absint( $value ) ) );
+					break;
+				case 'headline_font_size':
+					$output[ $key ] = (string) max( 16, min( 72, absint( $value ) ) );
+					break;
+				case 'body_font_size':
+					$output[ $key ] = (string) max( 12, min( 28, absint( $value ) ) );
+					break;
+				case 'contact_form_email':
+				case 'contact_email':
+					$output[ $key ] = sanitize_email( $value );
 				break;
 			case 'seo_description':
 			case 'footer_copyrights':
@@ -342,23 +360,56 @@ function timeliner_option_tabs() {
 				),
 			),
 		),
-		'typography' => array(
-			'title' => __( 'Typography', 'timeliner' ),
-			'fields' => array(
+			'typography' => array(
+				'title' => __( 'Typography', 'timeliner' ),
+				'fields' => array(
 				array(
 					'id' => 'title_font',
 					'label' => __( 'Title Font', 'timeliner' ),
 					'type' => 'select',
 					'options' => timeliner_all_google_fonts(),
 				),
-				array(
-					'id' => 'text_font',
-					'label' => __( 'Text Font', 'timeliner' ),
-					'type' => 'select',
-					'options' => timeliner_all_google_fonts(),
+					array(
+						'id' => 'text_font',
+						'label' => __( 'Text Font', 'timeliner' ),
+						'type' => 'select',
+						'options' => timeliner_all_google_fonts(),
+					),
+					array(
+						'id' => 'title_font_size',
+						'label' => __( 'Site Title Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 120', 'timeliner' ),
+					),
+					array(
+						'id' => 'headline_font_size',
+						'label' => __( 'Headlines Base Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '16 to 72', 'timeliner' ),
+					),
+					array(
+						'id' => 'body_font_size',
+						'label' => __( 'Body Text Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '12 to 28', 'timeliner' ),
+					),
+					array(
+						'id' => 'title_font_color',
+						'label' => __( 'Site Title Color', 'timeliner' ),
+						'type' => 'color',
+					),
+					array(
+						'id' => 'headline_font_color',
+						'label' => __( 'Headlines Color', 'timeliner' ),
+						'type' => 'color',
+					),
+					array(
+						'id' => 'body_font_color',
+						'label' => __( 'Body Text Color', 'timeliner' ),
+						'type' => 'color',
+					),
 				),
 			),
-		),
 		'seo' => array(
 			'title' => __( 'SEO', 'timeliner' ),
 			'fields' => array(

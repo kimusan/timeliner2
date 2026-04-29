@@ -2254,6 +2254,10 @@ function timeliner_login_branding_css() {
 	$button_bg = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_button_color', '#E74C3C' ) );
 	$button_text = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_button_text_color', '#ffffff' ) );
 	$link_color = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_link_color', '#E74C3C' ) );
+	$logo_width = max( 120, min( 420, absint( get_theme_mod( 'timeliner_login_logo_width', '320' ) ) ) );
+	$logo_height = max( 40, min( 200, absint( get_theme_mod( 'timeliner_login_logo_height', '90' ) ) ) );
+	$form_width = max( 240, min( 520, absint( get_theme_mod( 'timeliner_login_form_width', '320' ) ) ) );
+	$top_spacing = max( 10, min( 120, absint( get_theme_mod( 'timeliner_login_top_spacing', '60' ) ) ) );
 
 	if ( empty( $bg_color ) ) {
 		$bg_color = '#f1f1f1';
@@ -2277,12 +2281,14 @@ function timeliner_login_branding_css() {
 		echo 'background-image:url("' . esc_url( $bg_image ) . '");background-size:cover;background-position:center center;background-repeat:no-repeat;';
 	}
 	echo '}';
+	echo 'body.login #login{padding-top:' . esc_attr( (string) $top_spacing ) . 'px;}';
 	echo 'body.login #login h1 a{';
 	if ( ! empty( $logo ) ) {
-		echo 'background-image:url("' . esc_url( $logo ) . '");background-size:contain;background-position:center center;width:320px;height:90px;';
+		echo 'background-image:url("' . esc_url( $logo ) . '");background-size:contain;background-position:center center;width:' . esc_attr( (string) $logo_width ) . 'px;height:' . esc_attr( (string) $logo_height ) . 'px;';
 	}
 	echo '}';
-	echo 'body.login form{background:' . esc_attr( $form_bg ) . ';border-radius:8px;}';
+	echo 'body.login #loginform,body.login #registerform,body.login #lostpasswordform{background:' . esc_attr( $form_bg ) . ';border-radius:8px;}';
+	echo 'body.login #login{width:' . esc_attr( (string) $form_width ) . 'px;max-width:calc(100vw - 32px);}';
 	echo 'body.login .button-primary{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';color:' . esc_attr( $button_text ) . ';box-shadow:none;text-shadow:none;}';
 	echo 'body.login .button-primary:hover,body.login .button-primary:focus{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';opacity:.92;}';
 	echo 'body.login #nav a,body.login #backtoblog a,body.login a{color:' . esc_attr( $link_color ) . ';}';

@@ -1800,3 +1800,27 @@ msgstr "Color del texto del botón de inicio de sesión"
 
 msgid "Login Link Color"
 msgstr "Color de enlaces de inicio de sesión"
+
+msgid "Login Logo Width (px)"
+msgstr "Ancho del logo de inicio de sesión (px)"
+
+msgid "120 to 420"
+msgstr "120 a 420"
+
+msgid "Login Logo Height (px)"
+msgstr "Alto del logo de inicio de sesión (px)"
+
+msgid "40 to 200"
+msgstr "40 a 200"
+
+msgid "Login Form Width (px)"
+msgstr "Ancho del formulario de inicio de sesión (px)"
+
+msgid "240 to 520"
+msgstr "240 a 520"
+
+msgid "Login Top Spacing (px)"
+msgstr "Espaciado superior del inicio de sesión (px)"
+
+msgid "10 to 120"
+msgstr "10 a 120"

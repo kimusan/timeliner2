@@ -34,6 +34,22 @@ function timeliner_customize_sanitize_range_24_120( $value ) {
 	return (string) max( 24, min( 120, absint( $value ) ) );
 }
 
+function timeliner_customize_sanitize_range_120_420( $value ) {
+	return (string) max( 120, min( 420, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_40_200( $value ) {
+	return (string) max( 40, min( 200, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_240_520( $value ) {
+	return (string) max( 240, min( 520, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_10_120( $value ) {
+	return (string) max( 10, min( 120, absint( $value ) ) );
+}
+
 function timeliner_customize_sanitize_checkbox( $value ) {
 	return ! empty( $value ) ? '1' : '0';
 }
@@ -420,6 +436,69 @@ function timeliner_customize_register( $wp_customize ) {
 					'section'  => 'timeliner_login_branding',
 					'settings' => $setting_id,
 				)
+			)
+		);
+	}
+
+	$login_sizes = array(
+		'timeliner_login_logo_width' => array(
+			'label' => __( 'Login Logo Width (px)', 'timeliner' ),
+			'description' => __( '120 to 420', 'timeliner' ),
+			'default' => '320',
+			'sanitize' => 'timeliner_customize_sanitize_range_120_420',
+			'min' => 120,
+			'max' => 420,
+		),
+		'timeliner_login_logo_height' => array(
+			'label' => __( 'Login Logo Height (px)', 'timeliner' ),
+			'description' => __( '40 to 200', 'timeliner' ),
+			'default' => '90',
+			'sanitize' => 'timeliner_customize_sanitize_range_40_200',
+			'min' => 40,
+			'max' => 200,
+		),
+		'timeliner_login_form_width' => array(
+			'label' => __( 'Login Form Width (px)', 'timeliner' ),
+			'description' => __( '240 to 520', 'timeliner' ),
+			'default' => '320',
+			'sanitize' => 'timeliner_customize_sanitize_range_240_520',
+			'min' => 240,
+			'max' => 520,
+		),
+		'timeliner_login_top_spacing' => array(
+			'label' => __( 'Login Top Spacing (px)', 'timeliner' ),
+			'description' => __( '10 to 120', 'timeliner' ),
+			'default' => '60',
+			'sanitize' => 'timeliner_customize_sanitize_range_10_120',
+			'min' => 10,
+			'max' => 120,
+		),
+	);
+
+	foreach ( $login_sizes as $setting_id => $cfg ) {
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'default'           => $cfg['default'],
+				'sanitize_callback' => $cfg['sanitize'],
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			$setting_id . '_control',
+			array(
+				'label'       => $cfg['label'],
+				'description' => $cfg['description'],
+				'section'     => 'timeliner_login_branding',
+				'settings'    => $setting_id,
+				'type'        => 'range',
+				'input_attrs' => array(
+					'min'  => $cfg['min'],
+					'max'  => $cfg['max'],
+					'step' => 1,
+				),
 			)
 		);
 	}

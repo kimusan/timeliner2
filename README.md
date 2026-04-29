@@ -114,7 +114,7 @@ You can now manage:
 - Extended diagnostics (WP debug state, memory limits, active plugin slugs)
 - Maintenance report copy-to-clipboard button in admin
 - Header layout variants (`Classic`, `Split Navigation`, `Compact Centered`) with default-preserving behavior
-- Optional WordPress login-page branding controls (logo, background image/color, form/button/link colors)
+- Optional WordPress login-page branding controls (logo, background image/color, form/button/link colors, logo size, form width, and top spacing)
 
 ## Contact Page Enhancements
 

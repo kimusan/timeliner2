@@ -137,7 +137,7 @@ Exit criteria:
 
 ## Milestone 11: Login Branding (`S`)
 
-Status: In progress (customizer section + optional runtime branding hooks added)
+Status: In progress (customizer section, optional runtime hooks, and advanced size/spacing controls added)
 
 Scope:
 - Add theme-based customization hooks for WordPress login page branding

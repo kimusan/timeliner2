@@ -1801,3 +1801,27 @@ msgstr ""
 
 msgid "Login Link Color"
 msgstr ""
+
+msgid "Login Logo Width (px)"
+msgstr ""
+
+msgid "120 to 420"
+msgstr ""
+
+msgid "Login Logo Height (px)"
+msgstr ""
+
+msgid "40 to 200"
+msgstr ""
+
+msgid "Login Form Width (px)"
+msgstr ""
+
+msgid "240 to 520"
+msgstr ""
+
+msgid "Login Top Spacing (px)"
+msgstr ""
+
+msgid "10 to 120"
+msgstr ""

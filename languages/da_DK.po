@@ -1800,3 +1800,27 @@ msgstr "Tekstfarve på login-knap"
 
 msgid "Login Link Color"
 msgstr "Farve på login-links"
+
+msgid "Login Logo Width (px)"
+msgstr "Login-logo bredde (px)"
+
+msgid "120 to 420"
+msgstr "120 til 420"
+
+msgid "Login Logo Height (px)"
+msgstr "Login-logo højde (px)"
+
+msgid "40 to 200"
+msgstr "40 til 200"
+
+msgid "Login Form Width (px)"
+msgstr "Login-formular bredde (px)"
+
+msgid "240 to 520"
+msgstr "240 til 520"
+
+msgid "Login Top Spacing (px)"
+msgstr "Topafstand på login (px)"
+
+msgid "10 to 120"
+msgstr "10 til 120"

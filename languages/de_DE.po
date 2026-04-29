@@ -1800,3 +1800,27 @@ msgstr "Login-Button-Textfarbe"
 
 msgid "Login Link Color"
 msgstr "Login-Linkfarbe"
+
+msgid "Login Logo Width (px)"
+msgstr "Login-Logo-Breite (px)"
+
+msgid "120 to 420"
+msgstr "120 bis 420"
+
+msgid "Login Logo Height (px)"
+msgstr "Login-Logo-Höhe (px)"
+
+msgid "40 to 200"
+msgstr "40 bis 200"
+
+msgid "Login Form Width (px)"
+msgstr "Login-Formularbreite (px)"
+
+msgid "240 to 520"
+msgstr "240 bis 520"
+
+msgid "Login Top Spacing (px)"
+msgstr "Login-Abstand oben (px)"
+
+msgid "10 to 120"
+msgstr "10 bis 120"

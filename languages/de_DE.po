@@ -1722,3 +1722,24 @@ msgstr "Steuerungen für SEO/Schema, Barrierefreiheit, Datenschutz und Bildausli
 
 msgid "Share this report when requesting support."
 msgstr "Teilen Sie diesen Bericht bei Supportanfragen."
+
+msgid "Header Layout Variant"
+msgstr "Header-Layoutvariante"
+
+msgid "Classic (Current Default)"
+msgstr "Klassisch (aktueller Standard)"
+
+msgid "Split Navigation"
+msgstr "Geteilte Navigation"
+
+msgid "Compact Centered"
+msgstr "Kompakt zentriert"
+
+msgid "Copy Report"
+msgstr "Bericht kopieren"
+
+msgid "Report copied to clipboard."
+msgstr "Bericht in die Zwischenablage kopiert."
+
+msgid "Copy failed. Please copy the report manually."
+msgstr "Kopieren fehlgeschlagen. Bitte kopieren Sie den Bericht manuell."

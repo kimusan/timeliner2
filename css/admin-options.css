@@ -111,3 +111,11 @@
 .timeliner-maintenance-report ul {
 	margin: 8px 0 8px 20px;
 }
+
+.timeliner-copy-report-status {
+	margin-left: 8px;
+}
+
+.timeliner-copy-report-status.is-error {
+	color: #b32d2e;
+}

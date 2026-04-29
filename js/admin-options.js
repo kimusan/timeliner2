@@ -123,9 +123,60 @@
 		$('.timeliner-color-field').wpColorPicker();
 	}
 
+	function copyText(text) {
+		if (navigator.clipboard && navigator.clipboard.writeText) {
+			return navigator.clipboard.writeText(text);
+		}
+
+		return new Promise(function(resolve, reject) {
+			var $tmp = $('<textarea>')
+				.css({
+					position: 'absolute',
+					left: '-9999px',
+					top: '0'
+				})
+				.val(text)
+				.appendTo('body');
+			$tmp[0].select();
+			try {
+				var ok = document.execCommand('copy');
+				$tmp.remove();
+				if (ok) {
+					resolve();
+				} else {
+					reject(new Error('copy-failed'));
+				}
+			} catch (err) {
+				$tmp.remove();
+				reject(err);
+			}
+		});
+	}
+
+	function initReportCopy() {
+		$('.timeliner-maintenance-report .timeliner-copy-report').on('click', function() {
+			var $button = $(this);
+			var $report = $button.closest('.timeliner-maintenance-report');
+			var $textarea = $report.find('textarea.code').first();
+			var $status = $report.find('.timeliner-copy-report-status').first();
+			var successText = (window.timelinerOptionsUi && window.timelinerOptionsUi.copySuccess) || 'Report copied to clipboard.';
+			var errorText = (window.timelinerOptionsUi && window.timelinerOptionsUi.copyError) || 'Copy failed. Please copy the report manually.';
+			if (!$textarea.length) {
+				return;
+			}
+
+			copyText($textarea.val()).then(function() {
+				$status.text(successText).removeClass('is-error');
+			}).catch(function() {
+				$status.text(errorText).addClass('is-error');
+			});
+		});
+	}
+
 	$(function() {
 		initTabs();
 		initMediaFields();
 		initColorPickers();
+		initReportCopy();
 	});
 })(jQuery);

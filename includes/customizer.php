@@ -157,6 +157,31 @@ function timeliner_customize_register( $wp_customize ) {
 				'transport'         => 'refresh',
 			)
 		);
+
+	$wp_customize->add_setting(
+		'timeliner[header_layout_variant]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'header_layout_variant' ),
+			'sanitize_callback' => 'timeliner_customize_sanitize_select',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_header_layout_variant_control',
+		array(
+			'label'    => __( 'Header Layout Variant', 'timeliner' ),
+			'section'  => 'timeliner_live_design',
+			'settings' => 'timeliner[header_layout_variant]',
+			'type'     => 'select',
+			'choices'  => array(
+				'classic' => __( 'Classic (Current Default)', 'timeliner' ),
+				'split'   => __( 'Split Navigation', 'timeliner' ),
+				'compact' => __( 'Compact Centered', 'timeliner' ),
+			),
+		)
+	);
 		$wp_customize->add_control(
 			new WP_Customize_Color_Control(
 				$wp_customize,

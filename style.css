@@ -859,6 +859,32 @@ table td{
 	align-items: center;
 }
 
+#navigation.header-layout-classic{
+	justify-content: center;
+}
+
+#navigation.header-layout-split{
+	justify-content: space-between;
+}
+
+#navigation.header-layout-split .navbar .nav.navbar-nav{
+	margin-left: 0;
+}
+
+#navigation.header-layout-compact{
+	justify-content: center;
+	padding: 6px 10px;
+	max-width: 920px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+#navigation.header-layout-compact .nav.navbar-nav > li > a{
+	font-size: 13px;
+	padding-left: 12px;
+	padding-right: 12px;
+}
+
 #navigation .dropdown-menu{
 	margin:0px;	
 	box-shadow: none;
@@ -924,6 +950,14 @@ table td{
 	max-width: 320px;
 	text-align: right;
 	flex: 0 0 auto;
+}
+
+#navigation.header-layout-split .timeliner-top-menu-widget{
+	margin-left: 16px;
+}
+
+#navigation.header-layout-compact .timeliner-top-menu-widget{
+	max-width: 260px;
 }
 
 .timeliner-top-menu-widget .top-menu-widget-item{
@@ -1043,12 +1077,18 @@ a.post-title:focus,
 	.nav.navbar-nav > li > a{
 		line-height: 20px;
 	}
-	#navigation{
-		text-align: center;
-	}
-	#navigation .navbar-nav li a{
-		text-align: center;
-	}
+		#navigation{
+			text-align: center;
+		}
+		#navigation.header-layout-split,
+		#navigation.header-layout-compact{
+			justify-content: center;
+			max-width: none;
+			padding: 10px 16px;
+		}
+		#navigation .navbar-nav li a{
+			text-align: center;
+		}
 	.timeliner-top-menu-widget{
 		float: none;
 		margin: 10px auto 0px;

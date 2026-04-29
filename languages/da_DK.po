@@ -1722,3 +1722,24 @@ msgstr "Udvidede kontroller for SEO/Schema, tilgængelighed, privatliv og billed
 
 msgid "Share this report when requesting support."
 msgstr "Del denne rapport, når du anmoder om support."
+
+msgid "Header Layout Variant"
+msgstr "Header-layoutvariant"
+
+msgid "Classic (Current Default)"
+msgstr "Klassisk (nuværende standard)"
+
+msgid "Split Navigation"
+msgstr "Delt navigation"
+
+msgid "Compact Centered"
+msgstr "Kompakt centreret"
+
+msgid "Copy Report"
+msgstr "Kopiér rapport"
+
+msgid "Report copied to clipboard."
+msgstr "Rapport kopieret til udklipsholder."
+
+msgid "Copy failed. Please copy the report manually."
+msgstr "Kopiering mislykkedes. Kopiér rapporten manuelt."

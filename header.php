@@ -58,6 +58,10 @@ TOP BAR
 
 <?php
 $site_header_inner = timeliner_get_option( 'site_header_inner' );
+$header_layout_variant = timeliner_get_option( 'header_layout_variant' );
+if ( ! in_array( $header_layout_variant, array( 'classic', 'split', 'compact' ), true ) ) {
+	$header_layout_variant = 'classic';
+}
 $site_description = get_bloginfo( 'description', 'display' );
 $style = '';
 if( $site_header_inner == 'featured' ){
@@ -68,11 +72,11 @@ if( $site_header_inner == 'featured' ){
 }
 ?>
 
-<section class="top-bar" style="<?php echo esc_attr( $style ); ?>">
+<section class="top-bar top-bar-layout-<?php echo esc_attr( $header_layout_variant ); ?>" style="<?php echo esc_attr( $style ); ?>">
 	<div class="container">
 		<div class="row">
 			<div class="col-md-12">
-				<div id="navigation">
+					<div id="navigation" class="header-layout-<?php echo esc_attr( $header_layout_variant ); ?>">
 					<button class="navbar-toggle button-white menu" data-toggle="collapse" data-target=".navbar-collapse">
 						<span class="sr-only"><?php _e( 'Toggle navigation', 'timeliner' ) ?></span>
 						<i class="fa fa-bars fa-3x"></i>

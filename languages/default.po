@@ -1723,3 +1723,24 @@ msgstr ""
 
 msgid "Share this report when requesting support."
 msgstr ""
+
+msgid "Header Layout Variant"
+msgstr ""
+
+msgid "Classic (Current Default)"
+msgstr ""
+
+msgid "Split Navigation"
+msgstr ""
+
+msgid "Compact Centered"
+msgstr ""
+
+msgid "Copy Report"
+msgstr ""
+
+msgid "Report copied to clipboard."
+msgstr ""
+
+msgid "Copy failed. Please copy the report manually."
+msgstr ""

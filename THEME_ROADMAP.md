@@ -115,6 +115,8 @@ Exit criteria:
 
 ## Milestone 9: Header Variants (`M`)
 
+Status: In progress (header layout variants added: classic, split, compact)
+
 Scope:
 - Add 2-3 header layout variants while preserving current default
 - Keep compatibility with top-menu-right widget area
@@ -124,7 +126,7 @@ Exit criteria:
 
 ## Milestone 10: Maintenance Tools (`M`)
 
-Status: In progress (maintenance tab with export/import/reset actions added)
+Status: In progress (maintenance tab + system report/changelog + copy report support added)
 
 Scope:
 - Add option export/import and per-section reset

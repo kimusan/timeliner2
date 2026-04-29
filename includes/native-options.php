@@ -4,7 +4,8 @@ function timeliner_default_options() {
 	return array(
 		'site_logo' => '',
 		'site_header' => 'text',
-		'site_header_inner' => 'main',
+			'site_header_inner' => 'main',
+			'header_layout_variant' => 'classic',
 		'site_favicon' => '',
 		'footer_copyrights' => '',
 		'seo_keywords' => '',
@@ -155,9 +156,12 @@ function timeliner_sanitize_options( $input ) {
 			case 'site_header':
 				$output[ $key ] = in_array( $value, array( 'text', 'logo', 'logo_text' ), true ) ? $value : 'text';
 				break;
-			case 'site_header_inner':
-				$output[ $key ] = in_array( $value, array( 'main', 'featured' ), true ) ? $value : 'main';
-				break;
+				case 'site_header_inner':
+					$output[ $key ] = in_array( $value, array( 'main', 'featured' ), true ) ? $value : 'main';
+					break;
+				case 'header_layout_variant':
+					$output[ $key ] = in_array( $value, array( 'classic', 'split', 'compact' ), true ) ? $value : 'classic';
+					break;
 			case 'performance_privacy_mode_profile':
 				$output[ $key ] = in_array( $value, array( 'off', 'strict', 'mirror' ), true ) ? $value : 'off';
 				break;
@@ -302,17 +306,27 @@ function timeliner_option_tabs() {
 						'logo_text' => __( 'Logo And Text', 'timeliner' ),
 					),
 				),
-				array(
-					'id' => 'site_header_inner',
-					'label' => __( 'Inner Header', 'timeliner' ),
-					'type' => 'select',
-					'options' => array(
-						'main' => __( 'Main Image', 'timeliner' ),
-						'featured' => __( 'Featured Image', 'timeliner' ),
+					array(
+						'id' => 'site_header_inner',
+						'label' => __( 'Inner Header', 'timeliner' ),
+						'type' => 'select',
+						'options' => array(
+							'main' => __( 'Main Image', 'timeliner' ),
+							'featured' => __( 'Featured Image', 'timeliner' ),
+						),
+					),
+					array(
+						'id' => 'header_layout_variant',
+						'label' => __( 'Header Layout Variant', 'timeliner' ),
+						'type' => 'select',
+						'options' => array(
+							'classic' => __( 'Classic (Current Default)', 'timeliner' ),
+							'split' => __( 'Split Navigation', 'timeliner' ),
+							'compact' => __( 'Compact Centered', 'timeliner' ),
+						),
 					),
 				),
 			),
-		),
 		'appearance' => array(
 			'title' => __( 'Appearance', 'timeliner' ),
 			'fields' => array(
@@ -869,14 +883,16 @@ function timeliner_enqueue_options_assets( $hook_suffix ) {
 		timeliner_asset_version( 'js/admin-options.js' ),
 		true
 	);
-	wp_localize_script(
-		'timeliner-options-admin',
-		'timelinerOptionsUi',
-		array(
-			'mediaTitle' => __( 'Select or Upload Image', 'timeliner' ),
-			'mediaButton' => __( 'Use This Image', 'timeliner' ),
-		)
-	);
+		wp_localize_script(
+			'timeliner-options-admin',
+			'timelinerOptionsUi',
+			array(
+				'mediaTitle' => __( 'Select or Upload Image', 'timeliner' ),
+				'mediaButton' => __( 'Use This Image', 'timeliner' ),
+				'copySuccess' => __( 'Report copied to clipboard.', 'timeliner' ),
+				'copyError' => __( 'Copy failed. Please copy the report manually.', 'timeliner' ),
+			)
+		);
 }
 add_action( 'admin_enqueue_scripts', 'timeliner_enqueue_options_assets' );
 
@@ -1278,6 +1294,7 @@ function timeliner_render_option_field( $field ) {
 			echo '</ul>';
 			echo '</details>';
 			echo '<textarea readonly rows="14" cols="80" class="large-text code">' . esc_textarea( (string) $report_json ) . '</textarea>';
+			echo '<p><button type="button" class="button button-secondary timeliner-copy-report">' . esc_html__( 'Copy Report', 'timeliner' ) . '</button> <span class="timeliner-copy-report-status" aria-live="polite"></span></p>';
 			echo '<p class="description">' . esc_html__( 'Share this report when requesting support.', 'timeliner' ) . '</p>';
 			echo '</div>';
 		} elseif ( 'diagnostics' === $type ) {

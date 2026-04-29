@@ -1722,3 +1722,24 @@ msgstr "Se ampliaron los controles de SEO/Schema, accesibilidad, privacidad y en
 
 msgid "Share this report when requesting support."
 msgstr "Comparte este informe cuando solicites soporte."
+
+msgid "Header Layout Variant"
+msgstr "Variante de diseño del encabezado"
+
+msgid "Classic (Current Default)"
+msgstr "Clásico (predeterminado actual)"
+
+msgid "Split Navigation"
+msgstr "Navegación dividida"
+
+msgid "Compact Centered"
+msgstr "Compacto centrado"
+
+msgid "Copy Report"
+msgstr "Copiar informe"
+
+msgid "Report copied to clipboard."
+msgstr "Informe copiado al portapapeles."
+
+msgid "Copy failed. Please copy the report manually."
+msgstr "La copia falló. Copia el informe manualmente."

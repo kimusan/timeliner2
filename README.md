@@ -109,6 +109,8 @@ You can now manage:
 - Configurable related-posts section on single posts (same-category first with random fallback)
 - Maintenance tab with settings export/import and per-section reset actions
 - Maintenance system report/changelog panel for support diagnostics
+- Maintenance report copy-to-clipboard button in admin
+- Header layout variants (`Classic`, `Split Navigation`, `Compact Centered`) with default-preserving behavior
 
 ## Contact Page Enhancements
 

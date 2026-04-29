@@ -134,3 +134,13 @@ Scope:
 
 Exit criteria:
 - Safer upgrades and easier support workflows
+
+## Milestone 11: Login Branding (`S`)
+
+Scope:
+- Add theme-based customization hooks for WordPress login page branding
+- Expose settings for logo, background, and key colors
+- Keep customization optional and default-safe
+
+Exit criteria:
+- Login page can be branded from theme settings without code changes

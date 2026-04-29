@@ -1770,3 +1770,33 @@ msgstr "Todos los ajustes se restablecieron a los valores predeterminados."
 
 msgid "Reset all theme settings to defaults? This cannot be undone."
 msgstr "¿Restablecer todos los ajustes del tema a los valores predeterminados? Esto no se puede deshacer."
+
+msgid "Login Branding"
+msgstr "Marca de inicio de sesión"
+
+msgid "Optional styling for the WordPress login page."
+msgstr "Estilo opcional para la página de inicio de sesión de WordPress."
+
+msgid "Enable Login Branding"
+msgstr "Activar marca de inicio de sesión"
+
+msgid "Login Logo"
+msgstr "Logo de inicio de sesión"
+
+msgid "Login Background Image"
+msgstr "Imagen de fondo del inicio de sesión"
+
+msgid "Login Background Color"
+msgstr "Color de fondo del inicio de sesión"
+
+msgid "Login Form Background"
+msgstr "Fondo del formulario de inicio de sesión"
+
+msgid "Login Button Color"
+msgstr "Color del botón de inicio de sesión"
+
+msgid "Login Button Text Color"
+msgstr "Color del texto del botón de inicio de sesión"
+
+msgid "Login Link Color"
+msgstr "Color de enlaces de inicio de sesión"

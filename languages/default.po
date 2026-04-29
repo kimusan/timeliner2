@@ -1771,3 +1771,33 @@ msgstr ""
 
 msgid "Reset all theme settings to defaults? This cannot be undone."
 msgstr ""
+
+msgid "Login Branding"
+msgstr ""
+
+msgid "Optional styling for the WordPress login page."
+msgstr ""
+
+msgid "Enable Login Branding"
+msgstr ""
+
+msgid "Login Logo"
+msgstr ""
+
+msgid "Login Background Image"
+msgstr ""
+
+msgid "Login Background Color"
+msgstr ""
+
+msgid "Login Form Background"
+msgstr ""
+
+msgid "Login Button Color"
+msgstr ""
+
+msgid "Login Button Text Color"
+msgstr ""
+
+msgid "Login Link Color"
+msgstr ""

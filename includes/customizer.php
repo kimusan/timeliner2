@@ -34,6 +34,10 @@ function timeliner_customize_sanitize_range_24_120( $value ) {
 	return (string) max( 24, min( 120, absint( $value ) ) );
 }
 
+function timeliner_customize_sanitize_checkbox( $value ) {
+	return ! empty( $value ) ? '1' : '0';
+}
+
 function timeliner_customize_register( $wp_customize ) {
 	$wp_customize->add_section(
 		'timeliner_live_design',
@@ -299,5 +303,125 @@ function timeliner_customize_register( $wp_customize ) {
 			)
 		);
 	}
+
+	$wp_customize->add_section(
+		'timeliner_login_branding',
+		array(
+			'title'       => __( 'Login Branding', 'timeliner' ),
+			'priority'    => 35,
+			'description' => __( 'Optional styling for the WordPress login page.', 'timeliner' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner_login_branding_enable',
+		array(
+			'type'              => 'theme_mod',
+			'capability'        => 'edit_theme_options',
+			'default'           => '0',
+			'sanitize_callback' => 'timeliner_customize_sanitize_checkbox',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_login_branding_enable_control',
+		array(
+			'label'    => __( 'Enable Login Branding', 'timeliner' ),
+			'section'  => 'timeliner_login_branding',
+			'settings' => 'timeliner_login_branding_enable',
+			'type'     => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner_login_logo',
+		array(
+			'type'              => 'theme_mod',
+			'capability'        => 'edit_theme_options',
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'timeliner_login_logo_control',
+			array(
+				'label'    => __( 'Login Logo', 'timeliner' ),
+				'section'  => 'timeliner_login_branding',
+				'settings' => 'timeliner_login_logo',
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
+		'timeliner_login_background_image',
+		array(
+			'type'              => 'theme_mod',
+			'capability'        => 'edit_theme_options',
+			'default'           => '',
+			'sanitize_callback' => 'esc_url_raw',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Image_Control(
+			$wp_customize,
+			'timeliner_login_background_image_control',
+			array(
+				'label'    => __( 'Login Background Image', 'timeliner' ),
+				'section'  => 'timeliner_login_branding',
+				'settings' => 'timeliner_login_background_image',
+			)
+		)
+	);
+
+	$login_colors = array(
+		'timeliner_login_background_color' => array(
+			'label'   => __( 'Login Background Color', 'timeliner' ),
+			'default' => '#f1f1f1',
+		),
+		'timeliner_login_form_background_color' => array(
+			'label'   => __( 'Login Form Background', 'timeliner' ),
+			'default' => '#ffffff',
+		),
+		'timeliner_login_button_color' => array(
+			'label'   => __( 'Login Button Color', 'timeliner' ),
+			'default' => '#E74C3C',
+		),
+		'timeliner_login_button_text_color' => array(
+			'label'   => __( 'Login Button Text Color', 'timeliner' ),
+			'default' => '#ffffff',
+		),
+		'timeliner_login_link_color' => array(
+			'label'   => __( 'Login Link Color', 'timeliner' ),
+			'default' => '#E74C3C',
+		),
+	);
+
+	foreach ( $login_colors as $setting_id => $cfg ) {
+		$wp_customize->add_setting(
+			$setting_id,
+			array(
+				'type'              => 'theme_mod',
+				'capability'        => 'edit_theme_options',
+				'default'           => $cfg['default'],
+				'sanitize_callback' => 'timeliner_customize_sanitize_color',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			new WP_Customize_Color_Control(
+				$wp_customize,
+				$setting_id . '_control',
+				array(
+					'label'    => $cfg['label'],
+					'section'  => 'timeliner_login_branding',
+					'settings' => $setting_id,
+				)
+			)
+		);
 	}
+}
 add_action( 'customize_register', 'timeliner_customize_register' );

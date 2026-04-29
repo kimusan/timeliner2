@@ -2237,4 +2237,74 @@ function timeliner_increase_views(){
 	
 	update_post_meta( get_the_ID(), 'views', $count );
 }
+
+function timeliner_login_branding_enabled() {
+	return '1' === get_theme_mod( 'timeliner_login_branding_enable', '0' );
+}
+
+function timeliner_login_branding_css() {
+	if ( ! timeliner_login_branding_enabled() ) {
+		return;
+	}
+
+	$logo = esc_url( (string) get_theme_mod( 'timeliner_login_logo', '' ) );
+	$bg_image = esc_url( (string) get_theme_mod( 'timeliner_login_background_image', '' ) );
+	$bg_color = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_background_color', '#f1f1f1' ) );
+	$form_bg = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_form_background_color', '#ffffff' ) );
+	$button_bg = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_button_color', '#E74C3C' ) );
+	$button_text = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_button_text_color', '#ffffff' ) );
+	$link_color = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_link_color', '#E74C3C' ) );
+
+	if ( empty( $bg_color ) ) {
+		$bg_color = '#f1f1f1';
+	}
+	if ( empty( $form_bg ) ) {
+		$form_bg = '#ffffff';
+	}
+	if ( empty( $button_bg ) ) {
+		$button_bg = '#E74C3C';
+	}
+	if ( empty( $button_text ) ) {
+		$button_text = '#ffffff';
+	}
+	if ( empty( $link_color ) ) {
+		$link_color = '#E74C3C';
+	}
+
+	echo '<style id="timeliner-login-branding">';
+	echo 'body.login{background-color:' . esc_attr( $bg_color ) . ';';
+	if ( ! empty( $bg_image ) ) {
+		echo 'background-image:url("' . esc_url( $bg_image ) . '");background-size:cover;background-position:center center;background-repeat:no-repeat;';
+	}
+	echo '}';
+	echo 'body.login #login h1 a{';
+	if ( ! empty( $logo ) ) {
+		echo 'background-image:url("' . esc_url( $logo ) . '");background-size:contain;background-position:center center;width:320px;height:90px;';
+	}
+	echo '}';
+	echo 'body.login form{background:' . esc_attr( $form_bg ) . ';border-radius:8px;}';
+	echo 'body.login .button-primary{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';color:' . esc_attr( $button_text ) . ';box-shadow:none;text-shadow:none;}';
+	echo 'body.login .button-primary:hover,body.login .button-primary:focus{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';opacity:.92;}';
+	echo 'body.login #nav a,body.login #backtoblog a,body.login a{color:' . esc_attr( $link_color ) . ';}';
+	echo '</style>';
+}
+add_action( 'login_enqueue_scripts', 'timeliner_login_branding_css' );
+
+function timeliner_login_branding_header_url( $url ) {
+	if ( timeliner_login_branding_enabled() ) {
+		return home_url( '/' );
+	}
+
+	return $url;
+}
+add_filter( 'login_headerurl', 'timeliner_login_branding_header_url' );
+
+function timeliner_login_branding_header_text( $text ) {
+	if ( timeliner_login_branding_enabled() ) {
+		return get_bloginfo( 'name' );
+	}
+
+	return $text;
+}
+add_filter( 'login_headertext', 'timeliner_login_branding_header_text' );
 ?>

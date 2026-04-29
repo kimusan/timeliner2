@@ -1770,3 +1770,33 @@ msgstr "Alle indstillinger blev nulstillet til standardværdier."
 
 msgid "Reset all theme settings to defaults? This cannot be undone."
 msgstr "Nulstil alle temaindstillinger til standardværdier? Dette kan ikke fortrydes."
+
+msgid "Login Branding"
+msgstr "Login-branding"
+
+msgid "Optional styling for the WordPress login page."
+msgstr "Valgfri styling til WordPress-login-siden."
+
+msgid "Enable Login Branding"
+msgstr "Aktiver login-branding"
+
+msgid "Login Logo"
+msgstr "Login-logo"
+
+msgid "Login Background Image"
+msgstr "Login-baggrundsbillede"
+
+msgid "Login Background Color"
+msgstr "Login-baggrundsfarve"
+
+msgid "Login Form Background"
+msgstr "Login-formular baggrund"
+
+msgid "Login Button Color"
+msgstr "Farve på login-knap"
+
+msgid "Login Button Text Color"
+msgstr "Tekstfarve på login-knap"
+
+msgid "Login Link Color"
+msgstr "Farve på login-links"

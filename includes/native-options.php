@@ -1315,10 +1315,9 @@ function timeliner_render_option_field( $field ) {
 			echo '<p><a class="button button-secondary" href="' . esc_url( $export_url ) . '">' . esc_html__( 'Download Export File', 'timeliner' ) . '</a></p>';
 		} elseif ( 'maintenance_import' === $type ) {
 			echo '<textarea name="timeliner_import_payload" rows="10" cols="80" class="large-text code" placeholder="' . esc_attr__( 'Paste exported JSON here...', 'timeliner' ) . '"></textarea>';
-			echo '<input type="hidden" name="action" value="timeliner_import_options" />';
 			wp_nonce_field( 'timeliner_import_options', '_wpnonce_timeliner_import_options' );
-			echo '<p><button type="submit" class="button button-secondary" name="timeliner_import_mode" value="preview" formaction="' . esc_url( admin_url( 'admin-post.php' ) ) . '" formmethod="post">' . esc_html__( 'Preview Import Changes', 'timeliner' ) . '</button> ';
-			echo '<button type="submit" class="button button-primary" name="timeliner_import_mode" value="apply" formaction="' . esc_url( admin_url( 'admin-post.php' ) ) . '" formmethod="post">' . esc_html__( 'Import Settings', 'timeliner' ) . '</button></p>';
+			echo '<p><button type="submit" class="button button-secondary" name="timeliner_import_mode" value="preview" formaction="' . esc_url( admin_url( 'admin-post.php?action=timeliner_import_options' ) ) . '" formmethod="post">' . esc_html__( 'Preview Import Changes', 'timeliner' ) . '</button> ';
+			echo '<button type="submit" class="button button-primary" name="timeliner_import_mode" value="apply" formaction="' . esc_url( admin_url( 'admin-post.php?action=timeliner_import_options' ) ) . '" formmethod="post">' . esc_html__( 'Import Settings', 'timeliner' ) . '</button></p>';
 			$preview = get_transient( 'timeliner_import_preview_' . get_current_user_id() );
 			if ( is_array( $preview ) && isset( $preview['count'], $preview['keys'] ) ) {
 				echo '<div class="timeliner-import-preview">';

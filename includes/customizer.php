@@ -460,7 +460,7 @@ function timeliner_customize_register( $wp_customize ) {
 		'timeliner_login_form_width' => array(
 			'label' => __( 'Login Form Width (px)', 'timeliner' ),
 			'description' => __( '240 to 520', 'timeliner' ),
-			'default' => '320',
+			'default' => '360',
 			'sanitize' => 'timeliner_customize_sanitize_range_240_520',
 			'min' => 240,
 			'max' => 520,

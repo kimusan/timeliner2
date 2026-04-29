@@ -2254,9 +2254,10 @@ function timeliner_login_branding_css() {
 	$button_bg = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_button_color', '#E74C3C' ) );
 	$button_text = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_button_text_color', '#ffffff' ) );
 	$link_color = sanitize_hex_color( (string) get_theme_mod( 'timeliner_login_link_color', '#E74C3C' ) );
+	$accent_color = sanitize_hex_color( (string) timeliner_get_option( 'main_color' ) );
 	$logo_width = max( 120, min( 420, absint( get_theme_mod( 'timeliner_login_logo_width', '320' ) ) ) );
 	$logo_height = max( 40, min( 200, absint( get_theme_mod( 'timeliner_login_logo_height', '90' ) ) ) );
-	$form_width = max( 240, min( 520, absint( get_theme_mod( 'timeliner_login_form_width', '320' ) ) ) );
+	$form_width = max( 240, min( 520, absint( get_theme_mod( 'timeliner_login_form_width', '360' ) ) ) );
 	$top_spacing = max( 10, min( 120, absint( get_theme_mod( 'timeliner_login_top_spacing', '60' ) ) ) );
 
 	if ( empty( $bg_color ) ) {
@@ -2274,6 +2275,9 @@ function timeliner_login_branding_css() {
 	if ( empty( $link_color ) ) {
 		$link_color = '#E74C3C';
 	}
+	if ( empty( $accent_color ) ) {
+		$accent_color = $button_bg;
+	}
 
 	echo '<style id="timeliner-login-branding">';
 	echo 'body.login{background-color:' . esc_attr( $bg_color ) . ';';
@@ -2285,9 +2289,12 @@ function timeliner_login_branding_css() {
 	echo 'body.login #login h1 a{';
 	if ( ! empty( $logo ) ) {
 		echo 'background-image:url("' . esc_url( $logo ) . '");background-size:contain;background-position:center center;width:' . esc_attr( (string) $logo_width ) . 'px;height:' . esc_attr( (string) $logo_height ) . 'px;';
+	} else {
+		echo 'display:none;';
 	}
 	echo '}';
-	echo 'body.login #loginform,body.login #registerform,body.login #lostpasswordform{background:' . esc_attr( $form_bg ) . ';border-radius:8px;}';
+	echo 'body.login #loginform,body.login #registerform,body.login #lostpasswordform{background:' . esc_attr( $form_bg ) . ';border:2px solid ' . esc_attr( $accent_color ) . ';border-radius:10px;padding:28px 30px;box-shadow:0 14px 28px rgba(0,0,0,.18);}';
+	echo 'body.login .message,body.login #login_error,body.login .success{border-left:4px solid ' . esc_attr( $accent_color ) . ';border-radius:8px;}';
 	echo 'body.login #login{width:' . esc_attr( (string) $form_width ) . 'px;max-width:calc(100vw - 32px);}';
 	echo 'body.login .button-primary{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';color:' . esc_attr( $button_text ) . ';box-shadow:none;text-shadow:none;}';
 	echo 'body.login .button-primary:hover,body.login .button-primary:focus{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';opacity:.92;}';

@@ -173,10 +173,20 @@
 		});
 	}
 
+	function initResetAllConfirmation() {
+		$('.timeliner-reset-all-settings').on('click', function(e) {
+			var confirmText = (window.timelinerOptionsUi && window.timelinerOptionsUi.resetAllConfirm) || 'Reset all theme settings to defaults? This cannot be undone.';
+			if (!window.confirm(confirmText)) {
+				e.preventDefault();
+			}
+		});
+	}
+
 	$(function() {
 		initTabs();
 		initMediaFields();
 		initColorPickers();
 		initReportCopy();
+		initResetAllConfirmation();
 	});
 })(jQuery);

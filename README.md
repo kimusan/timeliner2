@@ -108,7 +108,10 @@ You can now manage:
 - Optional timeline year filter control for archive views
 - Configurable related-posts section on single posts (same-category first with random fallback)
 - Maintenance tab with settings export/import and per-section reset actions
+- Import preview mode showing changed keys before applying settings
+- Full "Reset All To Defaults" maintenance action with confirmation
 - Maintenance system report/changelog panel for support diagnostics
+- Extended diagnostics (WP debug state, memory limits, active plugin slugs)
 - Maintenance report copy-to-clipboard button in admin
 - Header layout variants (`Classic`, `Split Navigation`, `Compact Centered`) with default-preserving behavior
 

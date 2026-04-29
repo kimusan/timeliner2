@@ -126,11 +126,11 @@ Exit criteria:
 
 ## Milestone 10: Maintenance Tools (`M`)
 
-Status: In progress (maintenance tab + system report/changelog + copy report support added)
+Status: In progress (export/import with preview mode, full reset, extended diagnostics, and copy report support added)
 
 Scope:
-- Add option export/import and per-section reset
-- Add a changelog/help/admin diagnostics section
+- Add option export/import with change preview, full reset, and per-section reset
+- Add a changelog/help/admin diagnostics section with environment and plugin context
 
 Exit criteria:
 - Safer upgrades and easier support workflows

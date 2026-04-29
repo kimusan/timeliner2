@@ -1743,3 +1743,30 @@ msgstr "Informe copiado al portapapeles."
 
 msgid "Copy failed. Please copy the report manually."
 msgstr "La copia falló. Copia el informe manualmente."
+
+msgid "Reset All Settings"
+msgstr "Restablecer todos los ajustes"
+
+msgid "Reset all theme settings back to defaults."
+msgstr "Restablecer todos los ajustes del tema a los valores predeterminados."
+
+msgid "Preview Import Changes"
+msgstr "Previsualizar cambios de importación"
+
+msgid "Preview: %d setting(s) would change."
+msgstr "Vista previa: %d ajuste(s) cambiarían."
+
+msgid "Reset All To Defaults"
+msgstr "Restablecer todo a predeterminado"
+
+msgid "WP Max Memory Limit"
+msgstr "Límite máximo de memoria de WP"
+
+msgid "Import preview generated. Review the change summary below before applying."
+msgstr "Vista previa de importación generada. Revisa el resumen de cambios abajo antes de aplicar."
+
+msgid "All settings were reset to defaults."
+msgstr "Todos los ajustes se restablecieron a los valores predeterminados."
+
+msgid "Reset all theme settings to defaults? This cannot be undone."
+msgstr "¿Restablecer todos los ajustes del tema a los valores predeterminados? Esto no se puede deshacer."

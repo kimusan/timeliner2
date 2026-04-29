@@ -1744,3 +1744,30 @@ msgstr ""
 
 msgid "Copy failed. Please copy the report manually."
 msgstr ""
+
+msgid "Reset All Settings"
+msgstr ""
+
+msgid "Reset all theme settings back to defaults."
+msgstr ""
+
+msgid "Preview Import Changes"
+msgstr ""
+
+msgid "Preview: %d setting(s) would change."
+msgstr ""
+
+msgid "Reset All To Defaults"
+msgstr ""
+
+msgid "WP Max Memory Limit"
+msgstr ""
+
+msgid "Import preview generated. Review the change summary below before applying."
+msgstr ""
+
+msgid "All settings were reset to defaults."
+msgstr ""
+
+msgid "Reset all theme settings to defaults? This cannot be undone."
+msgstr ""

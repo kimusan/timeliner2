@@ -1743,3 +1743,30 @@ msgstr "Rapport kopieret til udklipsholder."
 
 msgid "Copy failed. Please copy the report manually."
 msgstr "Kopiering mislykkedes. Kopiér rapporten manuelt."
+
+msgid "Reset All Settings"
+msgstr "Nulstil alle indstillinger"
+
+msgid "Reset all theme settings back to defaults."
+msgstr "Nulstil alle temaindstillinger til standardværdier."
+
+msgid "Preview Import Changes"
+msgstr "Forhåndsvis importændringer"
+
+msgid "Preview: %d setting(s) would change."
+msgstr "Forhåndsvisning: %d indstilling(er) vil blive ændret."
+
+msgid "Reset All To Defaults"
+msgstr "Nulstil alt til standard"
+
+msgid "WP Max Memory Limit"
+msgstr "WP maks. hukommelsesgrænse"
+
+msgid "Import preview generated. Review the change summary below before applying."
+msgstr "Importforhåndsvisning oprettet. Gennemgå ændringsoversigten nedenfor, før du anvender."
+
+msgid "All settings were reset to defaults."
+msgstr "Alle indstillinger blev nulstillet til standardværdier."
+
+msgid "Reset all theme settings to defaults? This cannot be undone."
+msgstr "Nulstil alle temaindstillinger til standardværdier? Dette kan ikke fortrydes."

@@ -842,6 +842,12 @@ function timeliner_option_tabs() {
 						'description' => __( 'Paste a previously exported JSON payload and import it.', 'timeliner' ),
 					),
 					array(
+						'id' => 'maintenance_reset_all',
+						'label' => __( 'Reset All Settings', 'timeliner' ),
+						'type' => 'maintenance_reset_all',
+						'description' => __( 'Reset all theme settings back to defaults.', 'timeliner' ),
+					),
+					array(
 						'id' => 'maintenance_reset_section',
 						'label' => __( 'Reset Section', 'timeliner' ),
 						'type' => 'maintenance_reset_section',
@@ -883,7 +889,7 @@ function timeliner_enqueue_options_assets( $hook_suffix ) {
 		timeliner_asset_version( 'js/admin-options.js' ),
 		true
 	);
-		wp_localize_script(
+	wp_localize_script(
 			'timeliner-options-admin',
 			'timelinerOptionsUi',
 			array(
@@ -891,6 +897,7 @@ function timeliner_enqueue_options_assets( $hook_suffix ) {
 				'mediaButton' => __( 'Use This Image', 'timeliner' ),
 				'copySuccess' => __( 'Report copied to clipboard.', 'timeliner' ),
 				'copyError' => __( 'Copy failed. Please copy the report manually.', 'timeliner' ),
+				'resetAllConfirm' => __( 'Reset all theme settings to defaults? This cannot be undone.', 'timeliner' ),
 			)
 		);
 }
@@ -1049,6 +1056,37 @@ function timeliner_handle_import_options() {
 	}
 
 	$sanitized = timeliner_sanitize_options( $import_options );
+	$current = timeliner_get_options();
+	$changes = array();
+	foreach ( $sanitized as $key => $value ) {
+		$current_value = isset( $current[ $key ] ) ? $current[ $key ] : '';
+		if ( (string) $current_value !== (string) $value ) {
+			$changes[] = $key;
+		}
+	}
+
+	$mode = isset( $_POST['timeliner_import_mode'] ) ? sanitize_key( wp_unslash( $_POST['timeliner_import_mode'] ) ) : 'apply';
+	if ( 'preview' === $mode ) {
+		set_transient(
+			'timeliner_import_preview_' . get_current_user_id(),
+			array(
+				'count' => count( $changes ),
+				'keys' => array_slice( $changes, 0, 40 ),
+			),
+			5 * MINUTE_IN_SECONDS
+		);
+		wp_safe_redirect(
+			add_query_arg(
+				array(
+					'page' => 'timeliner_theme_options',
+					'timeliner_maintenance_status' => 'import_preview',
+				),
+				admin_url( 'themes.php' )
+			)
+		);
+		exit;
+	}
+
 	update_option( 'timeliner', $sanitized );
 
 	wp_safe_redirect(
@@ -1063,6 +1101,26 @@ function timeliner_handle_import_options() {
 	exit;
 }
 add_action( 'admin_post_timeliner_import_options', 'timeliner_handle_import_options' );
+
+function timeliner_handle_reset_all_settings() {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You do not have permission to perform this action.', 'timeliner' ) );
+	}
+
+	check_admin_referer( 'timeliner_reset_all_settings' );
+	update_option( 'timeliner', timeliner_default_options() );
+	wp_safe_redirect(
+		add_query_arg(
+			array(
+				'page' => 'timeliner_theme_options',
+				'timeliner_maintenance_status' => 'reset_all_ok',
+			),
+			admin_url( 'themes.php' )
+		)
+	);
+	exit;
+}
+add_action( 'admin_post_timeliner_reset_all_settings', 'timeliner_handle_reset_all_settings' );
 
 function timeliner_handle_reset_section() {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -1131,9 +1189,13 @@ function timeliner_collect_maintenance_report() {
 		'php_version' => PHP_VERSION,
 		'locale' => get_locale(),
 		'active_plugins_count' => count( $active_plugins ),
+		'active_plugins' => array_values( $active_plugins ),
 		'memory_limit' => $memory_limit ? $memory_limit : '',
 		'upload_max_filesize' => $upload_max ? $upload_max : '',
 		'post_max_size' => $post_max ? $post_max : '',
+		'wp_debug' => defined( 'WP_DEBUG' ) ? (bool) WP_DEBUG : false,
+		'wp_memory_limit' => defined( 'WP_MEMORY_LIMIT' ) ? (string) WP_MEMORY_LIMIT : '',
+		'wp_max_memory_limit' => defined( 'WP_MAX_MEMORY_LIMIT' ) ? (string) WP_MAX_MEMORY_LIMIT : '',
 		'privacy_profile' => timeliner_privacy_mode_profile(),
 		'performance_diagnostics' => timeliner_collect_performance_diagnostics(),
 	);
@@ -1255,7 +1317,23 @@ function timeliner_render_option_field( $field ) {
 			echo '<textarea name="timeliner_import_payload" rows="10" cols="80" class="large-text code" placeholder="' . esc_attr__( 'Paste exported JSON here...', 'timeliner' ) . '"></textarea>';
 			echo '<input type="hidden" name="action" value="timeliner_import_options" />';
 			wp_nonce_field( 'timeliner_import_options', '_wpnonce_timeliner_import_options' );
-			echo '<p><button type="submit" class="button button-primary" formaction="' . esc_url( admin_url( 'admin-post.php' ) ) . '" formmethod="post">' . esc_html__( 'Import Settings', 'timeliner' ) . '</button></p>';
+			echo '<p><button type="submit" class="button button-secondary" name="timeliner_import_mode" value="preview" formaction="' . esc_url( admin_url( 'admin-post.php' ) ) . '" formmethod="post">' . esc_html__( 'Preview Import Changes', 'timeliner' ) . '</button> ';
+			echo '<button type="submit" class="button button-primary" name="timeliner_import_mode" value="apply" formaction="' . esc_url( admin_url( 'admin-post.php' ) ) . '" formmethod="post">' . esc_html__( 'Import Settings', 'timeliner' ) . '</button></p>';
+			$preview = get_transient( 'timeliner_import_preview_' . get_current_user_id() );
+			if ( is_array( $preview ) && isset( $preview['count'], $preview['keys'] ) ) {
+				echo '<div class="timeliner-import-preview">';
+				echo '<p><strong>' . sprintf( esc_html__( 'Preview: %d setting(s) would change.', 'timeliner' ), absint( $preview['count'] ) ) . '</strong></p>';
+				if ( ! empty( $preview['keys'] ) ) {
+					echo '<p class="description">' . esc_html( implode( ', ', array_map( 'sanitize_key', (array) $preview['keys'] ) ) ) . '</p>';
+				}
+				echo '</div>';
+			}
+		} elseif ( 'maintenance_reset_all' === $type ) {
+			$reset_all_url = wp_nonce_url(
+				admin_url( 'admin-post.php?action=timeliner_reset_all_settings' ),
+				'timeliner_reset_all_settings'
+			);
+			echo '<p><a class="button button-secondary timeliner-reset-all-settings" href="' . esc_url( $reset_all_url ) . '">' . esc_html__( 'Reset All To Defaults', 'timeliner' ) . '</a></p>';
 		} elseif ( 'maintenance_reset_section' === $type ) {
 			$tabs = timeliner_option_tabs();
 			echo '<div class="timeliner-maintenance-reset-grid">';
@@ -1284,7 +1362,11 @@ function timeliner_render_option_field( $field ) {
 			echo '<p><strong>' . esc_html__( 'WordPress', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['wordpress_version'] ) . '</p>';
 			echo '<p><strong>' . esc_html__( 'PHP', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['php_version'] ) . '</p>';
 			echo '<p><strong>' . esc_html__( 'Active Plugins', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['active_plugins_count'] ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'WP Debug', 'timeliner' ) . ':</strong> ' . esc_html( $report['wp_debug'] ? __( 'Enabled', 'timeliner' ) : __( 'Disabled', 'timeliner' ) ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'WP Memory Limit', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['wp_memory_limit'] ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'WP Max Memory Limit', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['wp_max_memory_limit'] ) . '</p>';
 			echo '<p><strong>' . esc_html__( 'Current Privacy Profile', 'timeliner' ) . ':</strong> ' . esc_html( ucfirst( (string) $report['privacy_profile'] ) ) . '</p>';
+			echo '<details><summary>' . esc_html__( 'Active Plugin Slugs', 'timeliner' ) . '</summary><p class="description">' . esc_html( implode( ', ', array_map( 'sanitize_text_field', (array) $report['active_plugins'] ) ) ) . '</p></details>';
 			echo '<details><summary>' . esc_html__( 'Recent Theme Changelog Highlights', 'timeliner' ) . '</summary>';
 			echo '<ul>';
 			echo '<li>' . esc_html__( 'Added maintenance tools (export/import and per-section reset).', 'timeliner' ) . '</li>';
@@ -1369,10 +1451,12 @@ function timeliner_render_options_page() {
 		}
 		if ( isset( $_GET['timeliner_maintenance_status'] ) ) {
 			$status = sanitize_text_field( wp_unslash( $_GET['timeliner_maintenance_status'] ) );
-			if ( 'import_ok' === $status ) {
-				echo '<div class="notice notice-success"><p>' . esc_html__( 'Settings import completed successfully.', 'timeliner' ) . '</p></div>';
-			} elseif ( 'import_error' === $status ) {
-				echo '<div class="notice notice-error"><p>' . esc_html__( 'Settings import failed. Please verify JSON format and try again.', 'timeliner' ) . '</p></div>';
+				if ( 'import_ok' === $status ) {
+					echo '<div class="notice notice-success"><p>' . esc_html__( 'Settings import completed successfully.', 'timeliner' ) . '</p></div>';
+				} elseif ( 'import_preview' === $status ) {
+					echo '<div class="notice notice-info"><p>' . esc_html__( 'Import preview generated. Review the change summary below before applying.', 'timeliner' ) . '</p></div>';
+				} elseif ( 'import_error' === $status ) {
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'Settings import failed. Please verify JSON format and try again.', 'timeliner' ) . '</p></div>';
 			} elseif ( 'reset_ok' === $status ) {
 				$section = isset( $_GET['timeliner_maintenance_section'] ) ? sanitize_key( wp_unslash( $_GET['timeliner_maintenance_section'] ) ) : '';
 				$tabs = timeliner_option_tabs();
@@ -1380,10 +1464,12 @@ function timeliner_render_options_page() {
 				echo '<div class="notice notice-success"><p>' . sprintf( esc_html__( 'Section reset completed: %s', 'timeliner' ), esc_html( $section_label ) ) . '</p></div>';
 			} elseif ( 'reset_error' === $status ) {
 				echo '<div class="notice notice-error"><p>' . esc_html__( 'Section reset failed. Invalid section or permissions.', 'timeliner' ) . '</p></div>';
-			} elseif ( 'export_error' === $status ) {
-				echo '<div class="notice notice-error"><p>' . esc_html__( 'Settings export failed. Please try again.', 'timeliner' ) . '</p></div>';
+				} elseif ( 'export_error' === $status ) {
+					echo '<div class="notice notice-error"><p>' . esc_html__( 'Settings export failed. Please try again.', 'timeliner' ) . '</p></div>';
+				} elseif ( 'reset_all_ok' === $status ) {
+					echo '<div class="notice notice-success"><p>' . esc_html__( 'All settings were reset to defaults.', 'timeliner' ) . '</p></div>';
+				}
 			}
-		}
 	echo '<form method="post" action="options.php">';
 
 	settings_fields( 'timeliner_options_group' );

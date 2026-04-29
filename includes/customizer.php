@@ -350,6 +350,26 @@ function timeliner_customize_register( $wp_customize ) {
 	);
 
 	$wp_customize->add_setting(
+		'timeliner_login_show_language_selector',
+		array(
+			'type'              => 'theme_mod',
+			'capability'        => 'edit_theme_options',
+			'default'           => '1',
+			'sanitize_callback' => 'timeliner_customize_sanitize_checkbox',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_login_show_language_selector_control',
+		array(
+			'label'    => __( 'Show Language Selector', 'timeliner' ),
+			'section'  => 'timeliner_login_branding',
+			'settings' => 'timeliner_login_show_language_selector',
+			'type'     => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
 		'timeliner_login_logo',
 		array(
 			'type'              => 'theme_mod',

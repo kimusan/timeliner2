@@ -1824,3 +1824,6 @@ msgstr "Login-Abstand oben (px)"
 
 msgid "10 to 120"
 msgstr "10 bis 120"
+
+msgid "Show Language Selector"
+msgstr "Sprachauswahl anzeigen"

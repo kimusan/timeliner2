@@ -1824,3 +1824,6 @@ msgstr "Espaciado superior del inicio de sesión (px)"
 
 msgid "10 to 120"
 msgstr "10 a 120"
+
+msgid "Show Language Selector"
+msgstr "Mostrar selector de idioma"

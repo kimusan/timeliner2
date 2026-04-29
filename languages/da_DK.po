@@ -1824,3 +1824,6 @@ msgstr "Topafstand på login (px)"
 
 msgid "10 to 120"
 msgstr "10 til 120"
+
+msgid "Show Language Selector"
+msgstr "Vis sprogvalg"

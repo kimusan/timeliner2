@@ -2285,8 +2285,8 @@ function timeliner_login_branding_css() {
 		echo 'background-image:url("' . esc_url( $bg_image ) . '");background-size:cover;background-position:center center;background-repeat:no-repeat;';
 	}
 	echo '}';
-	echo 'body.login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px;box-sizing:border-box;}';
-	echo 'body.login #login{padding-top:0;margin:0 auto;}';
+	echo 'body.login{min-height:100vh;display:grid;place-items:center;padding:24px 16px;box-sizing:border-box;}';
+	echo 'body.login #login{padding-top:0;margin:0 auto;box-sizing:border-box;display:block;}';
 	echo 'body.login #login h1 a{';
 	if ( ! empty( $logo ) ) {
 		echo 'background-image:url("' . esc_url( $logo ) . '");background-size:contain;background-position:center center;width:' . esc_attr( (string) $logo_width ) . 'px;height:' . esc_attr( (string) $logo_height ) . 'px;';
@@ -2296,7 +2296,7 @@ function timeliner_login_branding_css() {
 	echo '}';
 	echo 'body.login #loginform,body.login #registerform,body.login #lostpasswordform{background:' . esc_attr( $form_bg ) . ';border:4px solid ' . esc_attr( $accent_color ) . ';border-radius:12px;padding:34px 36px;box-shadow:0 16px 32px rgba(0,0,0,.2);}';
 	echo 'body.login .message,body.login #login_error,body.login .success{border-left:4px solid ' . esc_attr( $accent_color ) . ';border-radius:8px;}';
-	echo 'body.login #login{width:' . esc_attr( (string) $form_width ) . 'px;max-width:calc(100vw - 32px);}';
+	echo 'body.login #login{width:min(' . esc_attr( (string) $form_width ) . 'px,calc(100vw - 32px));max-width:calc(100vw - 32px);}';
 	echo 'body.login .button-primary{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';color:' . esc_attr( $button_text ) . ';box-shadow:none;text-shadow:none;}';
 	echo 'body.login .button-primary:hover,body.login .button-primary:focus{background:' . esc_attr( $button_bg ) . ';border-color:' . esc_attr( $button_bg ) . ';opacity:.92;}';
 	echo 'body.login #nav a,body.login #backtoblog a,body.login a{color:' . esc_attr( $link_color ) . ';}';
@@ -2321,4 +2321,10 @@ function timeliner_login_branding_header_text( $text ) {
 	return $text;
 }
 add_filter( 'login_headertext', 'timeliner_login_branding_header_text' );
+
+function timeliner_login_show_language_selector() {
+	$show = get_theme_mod( 'timeliner_login_show_language_selector', '1' );
+	return '1' === (string) $show;
+}
+add_filter( 'login_display_language_dropdown', 'timeliner_login_show_language_selector' );
 ?>

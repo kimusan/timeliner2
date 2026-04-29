@@ -1825,3 +1825,6 @@ msgstr ""
 
 msgid "10 to 120"
 msgstr ""
+
+msgid "Show Language Selector"
+msgstr ""

@@ -133,6 +133,13 @@ Translation files are in `languages/`:
 - `de_DE.po` / `de_DE.mo`
 - `es_ES.po` / `es_ES.mo`
 
+## Quality Checks
+
+- GitHub Actions workflow: `.github/workflows/quality.yml`
+- Automated checks on push/PR:
+  - PHP lint across all `.php` files
+  - PO catalog validation via `msgfmt --check`
+
 When adding or changing translatable strings:
 
 1. Update all `.po` files

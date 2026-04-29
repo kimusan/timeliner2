@@ -1686,3 +1686,39 @@ msgstr "Zurücksetzen des Bereichs fehlgeschlagen. Ungültiger Bereich oder fehl
 
 msgid "Settings export failed. Please try again."
 msgstr "Export der Einstellungen fehlgeschlagen. Bitte erneut versuchen."
+
+msgid "System Report & Changelog"
+msgstr "Systembericht & Änderungsprotokoll"
+
+msgid "Theme"
+msgstr "Theme"
+
+msgid "WordPress"
+msgstr "WordPress"
+
+msgid "PHP"
+msgstr "PHP"
+
+msgid "Active Plugins"
+msgstr "Aktive Plugins"
+
+msgid "Current Privacy Profile"
+msgstr "Aktuelles Datenschutzprofil"
+
+msgid "Recent Theme Changelog Highlights"
+msgstr "Aktuelle Highlights im Theme-Änderungsprotokoll"
+
+msgid "Added maintenance tools (export/import and per-section reset)."
+msgstr "Wartungswerkzeuge hinzugefügt (Export/Import und Zurücksetzen pro Bereich)."
+
+msgid "Added bundled AJAX live-search widget for instant results."
+msgstr "Gebündeltes AJAX-Live-Such-Widget für sofortige Ergebnisse hinzugefügt."
+
+msgid "Added related-posts controls and optional timeline filters/navigation modes."
+msgstr "Steuerung für verwandte Beiträge und optionale Timeline-Filter/Navigationsmodi hinzugefügt."
+
+msgid "Expanded SEO/Schema, accessibility, privacy, and image delivery controls."
+msgstr "Steuerungen für SEO/Schema, Barrierefreiheit, Datenschutz und Bildauslieferung erweitert."
+
+msgid "Share this report when requesting support."
+msgstr "Teilen Sie diesen Bericht bei Supportanfragen."

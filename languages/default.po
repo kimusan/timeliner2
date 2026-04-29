@@ -1687,3 +1687,39 @@ msgstr ""
 
 msgid "Settings export failed. Please try again."
 msgstr ""
+
+msgid "System Report & Changelog"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "WordPress"
+msgstr ""
+
+msgid "PHP"
+msgstr ""
+
+msgid "Active Plugins"
+msgstr ""
+
+msgid "Current Privacy Profile"
+msgstr ""
+
+msgid "Recent Theme Changelog Highlights"
+msgstr ""
+
+msgid "Added maintenance tools (export/import and per-section reset)."
+msgstr ""
+
+msgid "Added bundled AJAX live-search widget for instant results."
+msgstr ""
+
+msgid "Added related-posts controls and optional timeline filters/navigation modes."
+msgstr ""
+
+msgid "Expanded SEO/Schema, accessibility, privacy, and image delivery controls."
+msgstr ""
+
+msgid "Share this report when requesting support."
+msgstr ""

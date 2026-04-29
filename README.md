@@ -108,6 +108,7 @@ You can now manage:
 - Optional timeline year filter control for archive views
 - Configurable related-posts section on single posts (same-category first with random fallback)
 - Maintenance tab with settings export/import and per-section reset actions
+- Maintenance system report/changelog panel for support diagnostics
 
 ## Contact Page Enhancements
 

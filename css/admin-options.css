@@ -91,3 +91,23 @@
 .timeliner-options-panel .code.large-text {
 	font-family: Consolas, Monaco, monospace;
 }
+
+.timeliner-maintenance-report {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	padding: 12px 14px;
+	border-radius: 4px;
+	max-width: 760px;
+}
+
+.timeliner-maintenance-report p {
+	margin: 0 0 8px;
+}
+
+.timeliner-maintenance-report details {
+	margin: 10px 0;
+}
+
+.timeliner-maintenance-report ul {
+	margin: 8px 0 8px 20px;
+}

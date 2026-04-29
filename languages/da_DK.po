@@ -1686,3 +1686,39 @@ msgstr "Nulstilling af sektion mislykkedes. Ugyldig sektion eller manglende rett
 
 msgid "Settings export failed. Please try again."
 msgstr "Eksport af indstillinger mislykkedes. Prøv igen."
+
+msgid "System Report & Changelog"
+msgstr "Systemrapport og ændringslog"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "WordPress"
+msgstr "WordPress"
+
+msgid "PHP"
+msgstr "PHP"
+
+msgid "Active Plugins"
+msgstr "Aktive plugins"
+
+msgid "Current Privacy Profile"
+msgstr "Nuværende privatlivsprofil"
+
+msgid "Recent Theme Changelog Highlights"
+msgstr "Seneste højdepunkter i temaets ændringslog"
+
+msgid "Added maintenance tools (export/import and per-section reset)."
+msgstr "Tilføjede vedligeholdelsesværktøjer (eksport/import og nulstilling pr. sektion)."
+
+msgid "Added bundled AJAX live-search widget for instant results."
+msgstr "Tilføjede indbygget AJAX-live-søgewidget for øjeblikkelige resultater."
+
+msgid "Added related-posts controls and optional timeline filters/navigation modes."
+msgstr "Tilføjede kontroller til relaterede indlæg og valgfrie tidslinjefiltre/navigeringstilstande."
+
+msgid "Expanded SEO/Schema, accessibility, privacy, and image delivery controls."
+msgstr "Udvidede kontroller for SEO/Schema, tilgængelighed, privatliv og billedlevering."
+
+msgid "Share this report when requesting support."
+msgstr "Del denne rapport, når du anmoder om support."

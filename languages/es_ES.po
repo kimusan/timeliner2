@@ -1686,3 +1686,39 @@ msgstr "El restablecimiento de sección falló. Sección no válida o permisos i
 
 msgid "Settings export failed. Please try again."
 msgstr "La exportación de ajustes falló. Inténtalo de nuevo."
+
+msgid "System Report & Changelog"
+msgstr "Informe del sistema y registro de cambios"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "WordPress"
+msgstr "WordPress"
+
+msgid "PHP"
+msgstr "PHP"
+
+msgid "Active Plugins"
+msgstr "Plugins activos"
+
+msgid "Current Privacy Profile"
+msgstr "Perfil de privacidad actual"
+
+msgid "Recent Theme Changelog Highlights"
+msgstr "Aspectos destacados recientes del registro de cambios del tema"
+
+msgid "Added maintenance tools (export/import and per-section reset)."
+msgstr "Se añadieron herramientas de mantenimiento (exportar/importar y restablecer por sección)."
+
+msgid "Added bundled AJAX live-search widget for instant results."
+msgstr "Se añadió un widget de búsqueda en vivo AJAX integrado para resultados instantáneos."
+
+msgid "Added related-posts controls and optional timeline filters/navigation modes."
+msgstr "Se añadieron controles de entradas relacionadas y filtros/modos de navegación opcionales para la cronología."
+
+msgid "Expanded SEO/Schema, accessibility, privacy, and image delivery controls."
+msgstr "Se ampliaron los controles de SEO/Schema, accesibilidad, privacidad y entrega de imágenes."
+
+msgid "Share this report when requesting support."
+msgstr "Comparte este informe cuando solicites soporte."

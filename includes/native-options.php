@@ -839,6 +839,11 @@ function timeliner_option_tabs() {
 						'type' => 'info',
 						'content' => __( 'Tip: Export settings before using reset/import. If import fails, verify the JSON is complete and valid.', 'timeliner' ),
 					),
+					array(
+						'id' => 'maintenance_system_report',
+						'label' => __( 'System Report & Changelog', 'timeliner' ),
+						'type' => 'maintenance_system_report',
+					),
 				),
 			),
 		);
@@ -1092,6 +1097,34 @@ function timeliner_handle_reset_section() {
 }
 add_action( 'admin_post_timeliner_reset_section', 'timeliner_handle_reset_section' );
 
+function timeliner_collect_maintenance_report() {
+	global $wp_version;
+
+	$theme = wp_get_theme();
+	$active_plugins = (array) get_option( 'active_plugins', array() );
+	$memory_limit = ini_get( 'memory_limit' );
+	$upload_max = ini_get( 'upload_max_filesize' );
+	$post_max = ini_get( 'post_max_size' );
+
+	$report = array(
+		'generated_at' => gmdate( 'c' ),
+		'site_url' => home_url( '/' ),
+		'theme_name' => $theme->get( 'Name' ),
+		'theme_version' => $theme->get( 'Version' ),
+		'wordpress_version' => (string) $wp_version,
+		'php_version' => PHP_VERSION,
+		'locale' => get_locale(),
+		'active_plugins_count' => count( $active_plugins ),
+		'memory_limit' => $memory_limit ? $memory_limit : '',
+		'upload_max_filesize' => $upload_max ? $upload_max : '',
+		'post_max_size' => $post_max ? $post_max : '',
+		'privacy_profile' => timeliner_privacy_mode_profile(),
+		'performance_diagnostics' => timeliner_collect_performance_diagnostics(),
+	);
+
+	return $report;
+}
+
 function timeliner_collect_performance_diagnostics() {
 	$privacy_profile = timeliner_privacy_mode_profile();
 	$mirror_base = timeliner_local_mirror_dir_path();
@@ -1226,6 +1259,26 @@ function timeliner_render_option_field( $field ) {
 				);
 				echo '<p><a class="button button-secondary" href="' . esc_url( $reset_url ) . '">' . sprintf( esc_html__( 'Reset %s', 'timeliner' ), esc_html( $tab_config['title'] ) ) . '</a></p>';
 			}
+			echo '</div>';
+		} elseif ( 'maintenance_system_report' === $type ) {
+			$report = timeliner_collect_maintenance_report();
+			$report_json = wp_json_encode( $report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE );
+			echo '<div class="timeliner-maintenance-report">';
+			echo '<p><strong>' . esc_html__( 'Theme', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['theme_name'] ) . ' ' . esc_html( (string) $report['theme_version'] ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'WordPress', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['wordpress_version'] ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'PHP', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['php_version'] ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'Active Plugins', 'timeliner' ) . ':</strong> ' . esc_html( (string) $report['active_plugins_count'] ) . '</p>';
+			echo '<p><strong>' . esc_html__( 'Current Privacy Profile', 'timeliner' ) . ':</strong> ' . esc_html( ucfirst( (string) $report['privacy_profile'] ) ) . '</p>';
+			echo '<details><summary>' . esc_html__( 'Recent Theme Changelog Highlights', 'timeliner' ) . '</summary>';
+			echo '<ul>';
+			echo '<li>' . esc_html__( 'Added maintenance tools (export/import and per-section reset).', 'timeliner' ) . '</li>';
+			echo '<li>' . esc_html__( 'Added bundled AJAX live-search widget for instant results.', 'timeliner' ) . '</li>';
+			echo '<li>' . esc_html__( 'Added related-posts controls and optional timeline filters/navigation modes.', 'timeliner' ) . '</li>';
+			echo '<li>' . esc_html__( 'Expanded SEO/Schema, accessibility, privacy, and image delivery controls.', 'timeliner' ) . '</li>';
+			echo '</ul>';
+			echo '</details>';
+			echo '<textarea readonly rows="14" cols="80" class="large-text code">' . esc_textarea( (string) $report_json ) . '</textarea>';
+			echo '<p class="description">' . esc_html__( 'Share this report when requesting support.', 'timeliner' ) . '</p>';
 			echo '</div>';
 		} elseif ( 'diagnostics' === $type ) {
 		$diag = timeliner_collect_performance_diagnostics();

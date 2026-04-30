@@ -1896,3 +1896,15 @@ msgstr "Indlægstitel størrelse (Mobil, px)"
 
 msgid "Page Title Size (Mobile, px)"
 msgstr "Sidetitel størrelse (Mobil, px)"
+
+msgid "Headlines Base Size (Tablet, px)"
+msgstr "Basisstørrelse for overskrifter (Tablet, px)"
+
+msgid "Body Text Size (Tablet, px)"
+msgstr "Brødtekst størrelse (Tablet, px)"
+
+msgid "Headlines Base Size (Mobile, px)"
+msgstr "Basisstørrelse for overskrifter (Mobil, px)"
+
+msgid "Body Text Size (Mobile, px)"
+msgstr "Brødtekst størrelse (Mobil, px)"

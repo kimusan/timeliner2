@@ -1897,3 +1897,15 @@ msgstr ""
 
 msgid "Page Title Size (Mobile, px)"
 msgstr ""
+
+msgid "Headlines Base Size (Tablet, px)"
+msgstr ""
+
+msgid "Body Text Size (Tablet, px)"
+msgstr ""
+
+msgid "Headlines Base Size (Mobile, px)"
+msgstr ""
+
+msgid "Body Text Size (Mobile, px)"
+msgstr ""

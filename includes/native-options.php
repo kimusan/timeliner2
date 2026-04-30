@@ -31,6 +31,10 @@ function timeliner_default_options() {
 			'frontpage_subtitle_font_size_mobile' => '14',
 			'headline_font_size' => '38',
 			'body_font_size' => '16',
+			'headline_font_size_tablet' => '34',
+			'body_font_size_tablet' => '15',
+			'headline_font_size_mobile' => '30',
+			'body_font_size_mobile' => '14',
 			'title_font_color' => '#E74C3C',
 			'headline_font_color' => '#454545',
 			'body_font_color' => '#717171',
@@ -240,9 +244,13 @@ function timeliner_sanitize_options( $input ) {
 					$output[ $key ] = (string) max( 10, min( 60, absint( $value ) ) );
 					break;
 				case 'headline_font_size':
+				case 'headline_font_size_tablet':
+				case 'headline_font_size_mobile':
 					$output[ $key ] = (string) max( 16, min( 72, absint( $value ) ) );
 					break;
 				case 'body_font_size':
+				case 'body_font_size_tablet':
+				case 'body_font_size_mobile':
 					$output[ $key ] = (string) max( 12, min( 28, absint( $value ) ) );
 					break;
 				case 'contact_form_email':
@@ -441,6 +449,18 @@ function timeliner_option_tabs() {
 						'description' => __( '24 to 140', 'timeliner' ),
 					),
 					array(
+						'id' => 'headline_font_size',
+						'label' => __( 'Headlines Base Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '16 to 72', 'timeliner' ),
+					),
+					array(
+						'id' => 'body_font_size',
+						'label' => __( 'Body Text Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '12 to 28', 'timeliner' ),
+					),
+					array(
 						'id' => 'typography_group_tablet',
 						'label' => __( 'Tablet Typography', 'timeliner' ),
 						'type' => 'info',
@@ -469,6 +489,18 @@ function timeliner_option_tabs() {
 						'label' => __( 'Page Title Size (Tablet, px)', 'timeliner' ),
 						'type' => 'number',
 						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'headline_font_size_tablet',
+						'label' => __( 'Headlines Base Size (Tablet, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '16 to 72', 'timeliner' ),
+					),
+					array(
+						'id' => 'body_font_size_tablet',
+						'label' => __( 'Body Text Size (Tablet, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '12 to 28', 'timeliner' ),
 					),
 					array(
 						'id' => 'typography_group_mobile',
@@ -501,14 +533,14 @@ function timeliner_option_tabs() {
 						'description' => __( '24 to 140', 'timeliner' ),
 					),
 					array(
-						'id' => 'headline_font_size',
-						'label' => __( 'Headlines Base Size (px)', 'timeliner' ),
+						'id' => 'headline_font_size_mobile',
+						'label' => __( 'Headlines Base Size (Mobile, px)', 'timeliner' ),
 						'type' => 'number',
 						'description' => __( '16 to 72', 'timeliner' ),
 					),
 					array(
-						'id' => 'body_font_size',
-						'label' => __( 'Body Text Size (px)', 'timeliner' ),
+						'id' => 'body_font_size_mobile',
+						'label' => __( 'Body Text Size (Mobile, px)', 'timeliner' ),
 						'type' => 'number',
 						'description' => __( '12 to 28', 'timeliner' ),
 					),

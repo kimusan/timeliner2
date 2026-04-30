@@ -1896,3 +1896,15 @@ msgstr "Tamaño del título de entrada (Móvil, px)"
 
 msgid "Page Title Size (Mobile, px)"
 msgstr "Tamaño del título de página (Móvil, px)"
+
+msgid "Headlines Base Size (Tablet, px)"
+msgstr "Tamaño base de titulares (Tablet, px)"
+
+msgid "Body Text Size (Tablet, px)"
+msgstr "Tamaño del texto del cuerpo (Tablet, px)"
+
+msgid "Headlines Base Size (Mobile, px)"
+msgstr "Tamaño base de titulares (Móvil, px)"
+
+msgid "Body Text Size (Mobile, px)"
+msgstr "Tamaño del texto del cuerpo (Móvil, px)"

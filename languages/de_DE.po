@@ -1896,3 +1896,15 @@ msgstr "Beitragstitelgröße (Mobil, px)"
 
 msgid "Page Title Size (Mobile, px)"
 msgstr "Seitentitelgröße (Mobil, px)"
+
+msgid "Headlines Base Size (Tablet, px)"
+msgstr "Überschriften-Basisgröße (Tablet, px)"
+
+msgid "Body Text Size (Tablet, px)"
+msgstr "Fließtextgröße (Tablet, px)"
+
+msgid "Headlines Base Size (Mobile, px)"
+msgstr "Überschriften-Basisgröße (Mobil, px)"
+
+msgid "Body Text Size (Mobile, px)"
+msgstr "Fließtextgröße (Mobil, px)"

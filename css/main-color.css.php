@@ -33,6 +33,10 @@
 	$frontpage_subtitle_font_size_mobile = max( 10, min( 60, absint( timeliner_get_option( 'frontpage_subtitle_font_size_mobile' ) ) ) );
 	$headline_font_size = max( 16, min( 72, absint( timeliner_get_option( 'headline_font_size' ) ) ) );
 	$body_font_size = max( 12, min( 28, absint( timeliner_get_option( 'body_font_size' ) ) ) );
+	$headline_font_size_tablet = max( 16, min( 72, absint( timeliner_get_option( 'headline_font_size_tablet' ) ) ) );
+	$body_font_size_tablet = max( 12, min( 28, absint( timeliner_get_option( 'body_font_size_tablet' ) ) ) );
+	$headline_font_size_mobile = max( 16, min( 72, absint( timeliner_get_option( 'headline_font_size_mobile' ) ) ) );
+	$body_font_size_mobile = max( 12, min( 28, absint( timeliner_get_option( 'body_font_size_mobile' ) ) ) );
 	$title_font_color = sanitize_hex_color( timeliner_get_option( 'title_font_color' ) );
 	$headline_font_color = sanitize_hex_color( timeliner_get_option( 'headline_font_color' ) );
 	$body_font_color = sanitize_hex_color( timeliner_get_option( 'body_font_color' ) );
@@ -130,6 +134,35 @@ body.page .blog-title h1{
 }
 
 @media only screen and (max-width: 1024px) {
+	body,
+	p{
+		font-size: <?php echo $body_font_size_tablet; ?>px;
+	}
+
+	h1{
+		font-size: <?php echo $headline_font_size_tablet; ?>px;
+	}
+
+	h2{
+		font-size: <?php echo max( 14, $headline_font_size_tablet - 4 ); ?>px;
+	}
+
+	h3{
+		font-size: <?php echo max( 13, $headline_font_size_tablet - 8 ); ?>px;
+	}
+
+	h4{
+		font-size: <?php echo max( 12, $headline_font_size_tablet - 14 ); ?>px;
+	}
+
+	h5{
+		font-size: <?php echo max( 11, $headline_font_size_tablet - 18 ); ?>px;
+	}
+
+	h6{
+		font-size: <?php echo max( 10, $headline_font_size_tablet - 20 ); ?>px;
+	}
+
 	body.home .blog-title h1,
 	body.blog .blog-title h1{
 		font-size: <?php echo $frontpage_title_font_size_tablet; ?>px;
@@ -150,6 +183,35 @@ body.page .blog-title h1{
 }
 
 @media only screen and (max-width: 768px) {
+	body,
+	p{
+		font-size: <?php echo $body_font_size_mobile; ?>px;
+	}
+
+	h1{
+		font-size: <?php echo $headline_font_size_mobile; ?>px;
+	}
+
+	h2{
+		font-size: <?php echo max( 14, $headline_font_size_mobile - 4 ); ?>px;
+	}
+
+	h3{
+		font-size: <?php echo max( 13, $headline_font_size_mobile - 8 ); ?>px;
+	}
+
+	h4{
+		font-size: <?php echo max( 12, $headline_font_size_mobile - 14 ); ?>px;
+	}
+
+	h5{
+		font-size: <?php echo max( 11, $headline_font_size_mobile - 18 ); ?>px;
+	}
+
+	h6{
+		font-size: <?php echo max( 10, $headline_font_size_mobile - 20 ); ?>px;
+	}
+
 	body.home .blog-title h1,
 	body.blog .blog-title h1{
 		font-size: <?php echo $frontpage_title_font_size_mobile; ?>px;

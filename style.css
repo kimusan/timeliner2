@@ -862,12 +862,16 @@ table td{
 
 #navigation.header-layout-classic{
 	justify-content: center;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
+	flex-direction: column;
+	align-items: center;
 }
 
 #navigation.header-layout-split{
 	justify-content: space-between;
 	flex-wrap: nowrap;
+	flex-direction: row;
+	align-items: center;
 }
 
 #navigation.header-layout-split .navbar .nav.navbar-nav{
@@ -877,10 +881,11 @@ table td{
 #navigation.header-layout-compact{
 	justify-content: center;
 	padding: 6px 10px;
-	max-width: 920px;
+	max-width: 760px;
 	margin-left: auto;
 	margin-right: auto;
 	gap: 10px;
+	flex-wrap: nowrap;
 }
 
 #navigation.header-layout-compact .nav.navbar-nav > li > a{
@@ -961,7 +966,13 @@ table td{
 }
 
 #navigation.header-layout-classic .timeliner-top-menu-widget{
-	margin-left: 14px;
+	margin-left: 0px;
+	max-width: 420px;
+	text-align: center;
+}
+
+#navigation.header-layout-classic .timeliner-top-menu-widget .top-menu-widget-item{
+	justify-content: center;
 }
 
 #navigation.header-layout-split .timeliner-top-menu-widget{
@@ -1271,19 +1282,38 @@ a.post-title:focus,
 	margin-bottom: 20px;
 }
 
+.timeline-filters.white-block{
+	background: rgba(0, 0, 0, 0.45);
+	backdrop-filter: blur(8px);
+	-webkit-backdrop-filter: blur(8px);
+	border-radius: 12px;
+	padding: 14px 16px;
+}
+
 .timeline-year-filter-form{
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 	align-items: center;
+	justify-content: center;
+	text-align: center;
 }
 
 .timeline-year-filter-form label{
 	margin: 0px;
+	color: #ffffff;
 }
 
 .timeline-year-filter-form select{
 	min-width: 140px;
+	background: rgba(255,255,255,0.92);
+	border: 0px;
+	border-radius: 8px;
+	padding: 8px 12px;
+}
+
+.timeline-year-filter-form .btn{
+	border-radius: 8px;
 }
 
 .related-posts-list{

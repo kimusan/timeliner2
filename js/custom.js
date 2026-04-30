@@ -7,11 +7,7 @@ jQuery(document).ready(function($){
 	
 	function hide_loader(){
 		if( !loaded ){
-			var isFrontPage = $('body').hasClass('home') || $('body').hasClass('blog') || $('body').hasClass('front-page');
 			var revealMode = ( window.timelinerData && window.timelinerData.heroRevealAnimation ) ? window.timelinerData.heroRevealAnimation : 'curtain';
-			if( !isFrontPage ){
-				revealMode = 'curtain';
-			}
 			$('body').css('overflow','visible');
 			if( revealMode === 'instant' ){
 				$('.spinner-wrap').remove();

@@ -17,18 +17,21 @@ jQuery(document).ready(function($){
 				$('.spinner-wrap').remove();
 			}
 			else{
-				// Always run curtain motion first to guarantee a visible reveal effect.
-				$(".leftside").stop().animate({width:'0px'}, 1000 );
-				$(".rightside").stop().animate({width:'0px'},1000 );
 				if( revealMode === 'fade' ){
 					$('.spinner').stop().fadeOut(450);
-					$('.spinner-wrap').stop().fadeOut(1100, function(){$(this).remove()});
+					$('.leftside, .rightside').stop().animate({opacity: 0}, 700);
+					$('.spinner-wrap').stop().fadeOut(900, function(){$(this).remove()});
 				}
 				else if( revealMode === 'slide_up' ){
+					$(".leftside").stop().animate({width:'0px'}, 1000 );
+					$(".rightside").stop().animate({width:'0px'},1000 );
 					$('.spinner').stop().animate({top: '-1000px', opacity: 0}, 800);
 					$('.spinner-wrap').delay(220).stop().animate({top: '-100%', opacity: 0}, 950, function(){$(this).remove()});
 				}
 				else{
+					// Default curtain reveal.
+					$(".leftside").stop().animate({width:'0px'}, 1000 );
+					$(".rightside").stop().animate({width:'0px'},1000 );
 					$('.spinner').stop().animate({top: '-1000px'}, 1000);
 					$('.spinner-wrap').fadeOut(1000, function(){$(this).remove()});
 				}

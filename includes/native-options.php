@@ -21,6 +21,14 @@ function timeliner_default_options() {
 			'post_title_font_size' => '72',
 			'page_title_font_size' => '72',
 			'frontpage_subtitle_font_size' => '16',
+			'frontpage_title_font_size_tablet' => '56',
+			'post_title_font_size_tablet' => '56',
+			'page_title_font_size_tablet' => '56',
+			'frontpage_subtitle_font_size_tablet' => '15',
+			'frontpage_title_font_size_mobile' => '42',
+			'post_title_font_size_mobile' => '42',
+			'page_title_font_size_mobile' => '42',
+			'frontpage_subtitle_font_size_mobile' => '14',
 			'headline_font_size' => '38',
 			'body_font_size' => '16',
 			'title_font_color' => '#E74C3C',
@@ -218,9 +226,17 @@ function timeliner_sanitize_options( $input ) {
 				case 'frontpage_title_font_size':
 				case 'post_title_font_size':
 				case 'page_title_font_size':
+				case 'frontpage_title_font_size_tablet':
+				case 'post_title_font_size_tablet':
+				case 'page_title_font_size_tablet':
+				case 'frontpage_title_font_size_mobile':
+				case 'post_title_font_size_mobile':
+				case 'page_title_font_size_mobile':
 					$output[ $key ] = (string) max( 24, min( 140, absint( $value ) ) );
 					break;
 				case 'frontpage_subtitle_font_size':
+				case 'frontpage_subtitle_font_size_tablet':
+				case 'frontpage_subtitle_font_size_mobile':
 					$output[ $key ] = (string) max( 10, min( 60, absint( $value ) ) );
 					break;
 				case 'headline_font_size':
@@ -389,6 +405,12 @@ function timeliner_option_tabs() {
 						'options' => timeliner_all_google_fonts(),
 					),
 					array(
+						'id' => 'typography_group_desktop',
+						'label' => __( 'Desktop Typography', 'timeliner' ),
+						'type' => 'info',
+						'content' => __( 'Used for larger screens (default breakpoint).', 'timeliner' ),
+					),
+					array(
 						'id' => 'title_font_size',
 						'label' => __( 'Site Title Size (px)', 'timeliner' ),
 						'type' => 'number',
@@ -415,6 +437,66 @@ function timeliner_option_tabs() {
 					array(
 						'id' => 'page_title_font_size',
 						'label' => __( 'Page Title Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'typography_group_tablet',
+						'label' => __( 'Tablet Typography', 'timeliner' ),
+						'type' => 'info',
+						'content' => __( 'Used for medium screens up to 1024px width.', 'timeliner' ),
+					),
+					array(
+						'id' => 'frontpage_title_font_size_tablet',
+						'label' => __( 'Front Page Title Size (Tablet, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'frontpage_subtitle_font_size_tablet',
+						'label' => __( 'Front Page Subtitle Size (Tablet, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '10 to 60', 'timeliner' ),
+					),
+					array(
+						'id' => 'post_title_font_size_tablet',
+						'label' => __( 'Post Title Size (Tablet, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'page_title_font_size_tablet',
+						'label' => __( 'Page Title Size (Tablet, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'typography_group_mobile',
+						'label' => __( 'Mobile Typography', 'timeliner' ),
+						'type' => 'info',
+						'content' => __( 'Used for screens up to 768px width.', 'timeliner' ),
+					),
+					array(
+						'id' => 'frontpage_title_font_size_mobile',
+						'label' => __( 'Front Page Title Size (Mobile, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'frontpage_subtitle_font_size_mobile',
+						'label' => __( 'Front Page Subtitle Size (Mobile, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '10 to 60', 'timeliner' ),
+					),
+					array(
+						'id' => 'post_title_font_size_mobile',
+						'label' => __( 'Post Title Size (Mobile, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'page_title_font_size_mobile',
+						'label' => __( 'Page Title Size (Mobile, px)', 'timeliner' ),
 						'type' => 'number',
 						'description' => __( '24 to 140', 'timeliner' ),
 					),

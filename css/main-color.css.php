@@ -23,6 +23,14 @@
 	$post_title_font_size = max( 24, min( 140, absint( timeliner_get_option( 'post_title_font_size' ) ) ) );
 	$page_title_font_size = max( 24, min( 140, absint( timeliner_get_option( 'page_title_font_size' ) ) ) );
 	$frontpage_subtitle_font_size = max( 10, min( 60, absint( timeliner_get_option( 'frontpage_subtitle_font_size' ) ) ) );
+	$frontpage_title_font_size_tablet = max( 24, min( 140, absint( timeliner_get_option( 'frontpage_title_font_size_tablet' ) ) ) );
+	$post_title_font_size_tablet = max( 24, min( 140, absint( timeliner_get_option( 'post_title_font_size_tablet' ) ) ) );
+	$page_title_font_size_tablet = max( 24, min( 140, absint( timeliner_get_option( 'page_title_font_size_tablet' ) ) ) );
+	$frontpage_subtitle_font_size_tablet = max( 10, min( 60, absint( timeliner_get_option( 'frontpage_subtitle_font_size_tablet' ) ) ) );
+	$frontpage_title_font_size_mobile = max( 24, min( 140, absint( timeliner_get_option( 'frontpage_title_font_size_mobile' ) ) ) );
+	$post_title_font_size_mobile = max( 24, min( 140, absint( timeliner_get_option( 'post_title_font_size_mobile' ) ) ) );
+	$page_title_font_size_mobile = max( 24, min( 140, absint( timeliner_get_option( 'page_title_font_size_mobile' ) ) ) );
+	$frontpage_subtitle_font_size_mobile = max( 10, min( 60, absint( timeliner_get_option( 'frontpage_subtitle_font_size_mobile' ) ) ) );
 	$headline_font_size = max( 16, min( 72, absint( timeliner_get_option( 'headline_font_size' ) ) ) );
 	$body_font_size = max( 12, min( 28, absint( timeliner_get_option( 'body_font_size' ) ) ) );
 	$title_font_color = sanitize_hex_color( timeliner_get_option( 'title_font_color' ) );
@@ -119,6 +127,46 @@ body.single-post .blog-title h1{
 
 body.page .blog-title h1{
 	font-size: <?php echo $page_title_font_size; ?>px;
+}
+
+@media only screen and (max-width: 1024px) {
+	body.home .blog-title h1,
+	body.blog .blog-title h1{
+		font-size: <?php echo $frontpage_title_font_size_tablet; ?>px;
+	}
+
+	body.home .blog-title small,
+	body.blog .blog-title small{
+		font-size: <?php echo $frontpage_subtitle_font_size_tablet; ?>px;
+	}
+
+	body.single-post .blog-title h1{
+		font-size: <?php echo $post_title_font_size_tablet; ?>px;
+	}
+
+	body.page .blog-title h1{
+		font-size: <?php echo $page_title_font_size_tablet; ?>px;
+	}
+}
+
+@media only screen and (max-width: 768px) {
+	body.home .blog-title h1,
+	body.blog .blog-title h1{
+		font-size: <?php echo $frontpage_title_font_size_mobile; ?>px;
+	}
+
+	body.home .blog-title small,
+	body.blog .blog-title small{
+		font-size: <?php echo $frontpage_subtitle_font_size_mobile; ?>px;
+	}
+
+	body.single-post .blog-title h1{
+		font-size: <?php echo $post_title_font_size_mobile; ?>px;
+	}
+
+	body.page .blog-title h1{
+		font-size: <?php echo $page_title_font_size_mobile; ?>px;
+	}
 }
 
 a, a:hover, a:focus, a:active, a:visited,

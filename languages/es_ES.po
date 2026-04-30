@@ -1854,3 +1854,45 @@ msgstr "10 a 60"
 
 msgid "If Privacy Mode is set to Strict, external fonts stay blocked regardless of this toggle."
 msgstr "Si el modo de privacidad está en Estricto, las fuentes externas seguirán bloqueadas independientemente de este ajuste."
+
+msgid "Desktop Typography"
+msgstr "Tipografía de escritorio"
+
+msgid "Used for larger screens (default breakpoint)."
+msgstr "Se usa para pantallas grandes (punto de quiebre predeterminado)."
+
+msgid "Tablet Typography"
+msgstr "Tipografía de tablet"
+
+msgid "Used for medium screens up to 1024px width."
+msgstr "Se usa para pantallas medianas de hasta 1024px de ancho."
+
+msgid "Front Page Title Size (Tablet, px)"
+msgstr "Tamaño del título de portada (Tablet, px)"
+
+msgid "Front Page Subtitle Size (Tablet, px)"
+msgstr "Tamaño del subtítulo de portada (Tablet, px)"
+
+msgid "Post Title Size (Tablet, px)"
+msgstr "Tamaño del título de entrada (Tablet, px)"
+
+msgid "Page Title Size (Tablet, px)"
+msgstr "Tamaño del título de página (Tablet, px)"
+
+msgid "Mobile Typography"
+msgstr "Tipografía móvil"
+
+msgid "Used for screens up to 768px width."
+msgstr "Se usa para pantallas de hasta 768px de ancho."
+
+msgid "Front Page Title Size (Mobile, px)"
+msgstr "Tamaño del título de portada (Móvil, px)"
+
+msgid "Front Page Subtitle Size (Mobile, px)"
+msgstr "Tamaño del subtítulo de portada (Móvil, px)"
+
+msgid "Post Title Size (Mobile, px)"
+msgstr "Tamaño del título de entrada (Móvil, px)"
+
+msgid "Page Title Size (Mobile, px)"
+msgstr "Tamaño del título de página (Móvil, px)"

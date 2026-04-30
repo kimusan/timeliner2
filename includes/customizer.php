@@ -276,6 +276,33 @@ function timeliner_customize_register( $wp_customize ) {
 		);
 	}
 
+	$wp_customize->add_setting(
+		'timeliner[hero_reveal_animation]',
+		array(
+			'type'              => 'option',
+			'capability'        => 'edit_theme_options',
+			'default'           => timeliner_defaults( 'hero_reveal_animation' ),
+			'sanitize_callback' => 'timeliner_customize_sanitize_select',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'timeliner_hero_reveal_animation_control',
+		array(
+			'label'       => __( 'Front Page Reveal Animation', 'timeliner' ),
+			'description' => __( 'Controls how the preloader reveals the front page hero section.', 'timeliner' ),
+			'section'     => 'timeliner_live_design',
+			'settings'    => 'timeliner[hero_reveal_animation]',
+			'type'        => 'select',
+			'choices'     => array(
+				'curtain'  => __( 'Curtain (Default)', 'timeliner' ),
+				'fade'     => __( 'Fade', 'timeliner' ),
+				'slide_up' => __( 'Slide Up', 'timeliner' ),
+				'instant'  => __( 'Instant', 'timeliner' ),
+			),
+		)
+	);
+
 	$wp_customize->add_section(
 		'timeliner_login_branding',
 		array(

@@ -19,6 +19,10 @@
 	/* TEXT FONT */
 	$text_font = timeliner_get_option( 'text_font' );//Roboto Slab
 	$title_font_size = max( 24, min( 120, absint( timeliner_get_option( 'title_font_size' ) ) ) );
+	$frontpage_title_font_size = max( 24, min( 140, absint( timeliner_get_option( 'frontpage_title_font_size' ) ) ) );
+	$post_title_font_size = max( 24, min( 140, absint( timeliner_get_option( 'post_title_font_size' ) ) ) );
+	$page_title_font_size = max( 24, min( 140, absint( timeliner_get_option( 'page_title_font_size' ) ) ) );
+	$frontpage_subtitle_font_size = max( 10, min( 60, absint( timeliner_get_option( 'frontpage_subtitle_font_size' ) ) ) );
 	$headline_font_size = max( 16, min( 72, absint( timeliner_get_option( 'headline_font_size' ) ) ) );
 	$body_font_size = max( 12, min( 28, absint( timeliner_get_option( 'body_font_size' ) ) ) );
 	$title_font_color = sanitize_hex_color( timeliner_get_option( 'title_font_color' ) );
@@ -97,6 +101,24 @@ p{
 
 .blog-title h1{
 	font-size: <?php echo $title_font_size; ?>px;
+}
+
+body.home .blog-title h1,
+body.blog .blog-title h1{
+	font-size: <?php echo $frontpage_title_font_size; ?>px;
+}
+
+body.home .blog-title small,
+body.blog .blog-title small{
+	font-size: <?php echo $frontpage_subtitle_font_size; ?>px;
+}
+
+body.single-post .blog-title h1{
+	font-size: <?php echo $post_title_font_size; ?>px;
+}
+
+body.page .blog-title h1{
+	font-size: <?php echo $page_title_font_size; ?>px;
 }
 
 a, a:hover, a:focus, a:active, a:visited,

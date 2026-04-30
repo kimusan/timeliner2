@@ -1833,3 +1833,24 @@ msgstr "Header-Navigationslayout"
 
 msgid "Controls how menu items and the right-side widget area are aligned."
 msgstr "Steuert, wie Menüpunkte und der rechte Widget-Bereich ausgerichtet sind."
+
+msgid "Front Page Title Size (px)"
+msgstr "Startseitentitelgröße (px)"
+
+msgid "Front Page Subtitle Size (px)"
+msgstr "Startseiten-Untertitelgröße (px)"
+
+msgid "Post Title Size (px)"
+msgstr "Beitragstitelgröße (px)"
+
+msgid "Page Title Size (px)"
+msgstr "Seitentitelgröße (px)"
+
+msgid "24 to 140"
+msgstr "24 bis 140"
+
+msgid "10 to 60"
+msgstr "10 bis 60"
+
+msgid "If Privacy Mode is set to Strict, external fonts stay blocked regardless of this toggle."
+msgstr "Wenn der Datenschutzmodus auf Strikt gesetzt ist, bleiben externe Schriftarten unabhängig von dieser Einstellung blockiert."

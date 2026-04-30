@@ -58,10 +58,7 @@ TOP BAR
 
 <?php
 $site_header_inner = timeliner_get_option( 'site_header_inner' );
-$header_layout_variant = timeliner_get_option( 'header_layout_variant' );
-if ( ! in_array( $header_layout_variant, array( 'classic', 'split', 'compact' ), true ) ) {
-	$header_layout_variant = 'classic';
-}
+$header_layout_variant = 'classic';
 $site_description = get_bloginfo( 'description', 'display' );
 $style = '';
 if( $site_header_inner == 'featured' ){

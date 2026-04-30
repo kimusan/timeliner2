@@ -17,6 +17,10 @@ function timeliner_default_options() {
 			'title_font' => 'Roboto+Slab',
 			'text_font' => 'Roboto+Slab',
 			'title_font_size' => '72',
+			'frontpage_title_font_size' => '72',
+			'post_title_font_size' => '72',
+			'page_title_font_size' => '72',
+			'frontpage_subtitle_font_size' => '16',
 			'headline_font_size' => '38',
 			'body_font_size' => '16',
 			'title_font_color' => '#E74C3C',
@@ -143,7 +147,7 @@ function timeliner_sanitize_options( $input ) {
 
 	foreach ( $defaults as $key => $default_value ) {
 		if ( in_array( $key, $checkbox_keys, true ) ) {
-			$output[ $key ] = isset( $input[ $key ] ) ? '1' : '0';
+			$output[ $key ] = ( isset( $input[ $key ] ) && '1' === (string) $input[ $key ] ) ? '1' : '0';
 			continue;
 		}
 
@@ -158,9 +162,6 @@ function timeliner_sanitize_options( $input ) {
 				break;
 				case 'site_header_inner':
 					$output[ $key ] = in_array( $value, array( 'main', 'featured' ), true ) ? $value : 'main';
-					break;
-				case 'header_layout_variant':
-					$output[ $key ] = in_array( $value, array( 'classic', 'split', 'compact' ), true ) ? $value : 'classic';
 					break;
 			case 'performance_privacy_mode_profile':
 				$output[ $key ] = in_array( $value, array( 'off', 'strict', 'mirror' ), true ) ? $value : 'off';
@@ -213,6 +214,14 @@ function timeliner_sanitize_options( $input ) {
 					break;
 				case 'title_font_size':
 					$output[ $key ] = (string) max( 24, min( 120, absint( $value ) ) );
+					break;
+				case 'frontpage_title_font_size':
+				case 'post_title_font_size':
+				case 'page_title_font_size':
+					$output[ $key ] = (string) max( 24, min( 140, absint( $value ) ) );
+					break;
+				case 'frontpage_subtitle_font_size':
+					$output[ $key ] = (string) max( 10, min( 60, absint( $value ) ) );
 					break;
 				case 'headline_font_size':
 					$output[ $key ] = (string) max( 16, min( 72, absint( $value ) ) );
@@ -315,17 +324,6 @@ function timeliner_option_tabs() {
 							'featured' => __( 'Featured Image', 'timeliner' ),
 						),
 					),
-					array(
-						'id' => 'header_layout_variant',
-						'label' => __( 'Header Navigation Layout', 'timeliner' ),
-						'type' => 'select',
-						'options' => array(
-							'classic' => __( 'Classic (Current Default)', 'timeliner' ),
-							'split' => __( 'Split Navigation', 'timeliner' ),
-							'compact' => __( 'Compact Centered', 'timeliner' ),
-						),
-						'description' => __( 'Controls how menu items and the right-side widget area are aligned.', 'timeliner' ),
-					),
 				),
 			),
 		'appearance' => array(
@@ -395,6 +393,30 @@ function timeliner_option_tabs() {
 						'label' => __( 'Site Title Size (px)', 'timeliner' ),
 						'type' => 'number',
 						'description' => __( '24 to 120', 'timeliner' ),
+					),
+					array(
+						'id' => 'frontpage_title_font_size',
+						'label' => __( 'Front Page Title Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'frontpage_subtitle_font_size',
+						'label' => __( 'Front Page Subtitle Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '10 to 60', 'timeliner' ),
+					),
+					array(
+						'id' => 'post_title_font_size',
+						'label' => __( 'Post Title Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
+					),
+					array(
+						'id' => 'page_title_font_size',
+						'label' => __( 'Page Title Size (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '24 to 140', 'timeliner' ),
 					),
 					array(
 						'id' => 'headline_font_size',
@@ -783,6 +805,7 @@ function timeliner_option_tabs() {
 					'id' => 'performance_disable_google_fonts',
 					'label' => __( 'Disable Google Fonts Loading', 'timeliner' ),
 					'type' => 'checkbox',
+					'description' => __( 'If Privacy Mode is set to Strict, external fonts stay blocked regardless of this toggle.', 'timeliner' ),
 				),
 				array(
 					'id' => 'performance_disable_modernizr',
@@ -1280,6 +1303,7 @@ function timeliner_render_option_field( $field ) {
 	} elseif ( 'color' === $type ) {
 		echo '<input type="text" class="timeliner-color-field" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( $value ) . '" data-default-color="' . esc_attr( timeliner_defaults( $id ) ) . '" />';
 	} elseif ( 'checkbox' === $type ) {
+		echo '<input type="hidden" name="' . esc_attr( $name ) . '" value="0" />';
 		echo '<label><input type="checkbox" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="1" ' . checked( $value, '1', false ) . ' /> ' . esc_html__( 'Enabled', 'timeliner' ) . '</label>';
 	} elseif ( 'mirror_action' === $type ) {
 		$mirror_url = wp_nonce_url(

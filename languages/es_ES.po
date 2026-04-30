@@ -1833,3 +1833,24 @@ msgstr "Diseño de navegación del encabezado"
 
 msgid "Controls how menu items and the right-side widget area are aligned."
 msgstr "Controla cómo se alinean los elementos del menú y el área de widgets de la derecha."
+
+msgid "Front Page Title Size (px)"
+msgstr "Tamaño del título de portada (px)"
+
+msgid "Front Page Subtitle Size (px)"
+msgstr "Tamaño del subtítulo de portada (px)"
+
+msgid "Post Title Size (px)"
+msgstr "Tamaño del título de entrada (px)"
+
+msgid "Page Title Size (px)"
+msgstr "Tamaño del título de página (px)"
+
+msgid "24 to 140"
+msgstr "24 a 140"
+
+msgid "10 to 60"
+msgstr "10 a 60"
+
+msgid "If Privacy Mode is set to Strict, external fonts stay blocked regardless of this toggle."
+msgstr "Si el modo de privacidad está en Estricto, las fuentes externas seguirán bloqueadas independientemente de este ajuste."

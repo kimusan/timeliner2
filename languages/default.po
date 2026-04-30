@@ -1834,3 +1834,24 @@ msgstr ""
 
 msgid "Controls how menu items and the right-side widget area are aligned."
 msgstr ""
+
+msgid "Front Page Title Size (px)"
+msgstr ""
+
+msgid "Front Page Subtitle Size (px)"
+msgstr ""
+
+msgid "Post Title Size (px)"
+msgstr ""
+
+msgid "Page Title Size (px)"
+msgstr ""
+
+msgid "24 to 140"
+msgstr ""
+
+msgid "10 to 60"
+msgstr ""
+
+msgid "If Privacy Mode is set to Strict, external fonts stay blocked regardless of this toggle."
+msgstr ""

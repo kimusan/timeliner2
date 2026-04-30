@@ -1833,3 +1833,24 @@ msgstr "Header-navigation layout"
 
 msgid "Controls how menu items and the right-side widget area are aligned."
 msgstr "Styrer hvordan menupunkter og widgetområdet i højre side justeres."
+
+msgid "Front Page Title Size (px)"
+msgstr "Forsidetitel størrelse (px)"
+
+msgid "Front Page Subtitle Size (px)"
+msgstr "Forside-undertekst størrelse (px)"
+
+msgid "Post Title Size (px)"
+msgstr "Indlægstitel størrelse (px)"
+
+msgid "Page Title Size (px)"
+msgstr "Sidetitel størrelse (px)"
+
+msgid "24 to 140"
+msgstr "24 til 140"
+
+msgid "10 to 60"
+msgstr "10 til 60"
+
+msgid "If Privacy Mode is set to Strict, external fonts stay blocked regardless of this toggle."
+msgstr "Hvis privatlivsprofilen er sat til Strict, forbliver eksterne skrifttyper blokeret uanset denne indstilling."

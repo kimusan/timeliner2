@@ -34,6 +34,14 @@ function timeliner_customize_sanitize_range_24_120( $value ) {
 	return (string) max( 24, min( 120, absint( $value ) ) );
 }
 
+function timeliner_customize_sanitize_range_24_140( $value ) {
+	return (string) max( 24, min( 140, absint( $value ) ) );
+}
+
+function timeliner_customize_sanitize_range_10_60( $value ) {
+	return (string) max( 10, min( 60, absint( $value ) ) );
+}
+
 function timeliner_customize_sanitize_range_120_420( $value ) {
 	return (string) max( 120, min( 420, absint( $value ) ) );
 }
@@ -107,32 +115,6 @@ function timeliner_customize_register( $wp_customize ) {
 				'text'      => __( 'Only Text', 'timeliner' ),
 				'logo'      => __( 'Only Logo', 'timeliner' ),
 				'logo_text' => __( 'Logo And Text', 'timeliner' ),
-			),
-		)
-	);
-
-	$wp_customize->add_setting(
-		'timeliner[header_layout_variant]',
-		array(
-			'type'              => 'option',
-			'capability'        => 'edit_theme_options',
-			'default'           => timeliner_defaults( 'header_layout_variant' ),
-			'sanitize_callback' => 'timeliner_customize_sanitize_select',
-			'transport'         => 'refresh',
-		)
-	);
-	$wp_customize->add_control(
-		'timeliner_header_layout_variant_control',
-		array(
-			'label'    => __( 'Header Navigation Layout', 'timeliner' ),
-			'description' => __( 'Controls how menu items and the right-side widget area are aligned.', 'timeliner' ),
-			'section'  => 'timeliner_live_design',
-			'settings' => 'timeliner[header_layout_variant]',
-			'type'     => 'select',
-			'choices'  => array(
-				'classic' => __( 'Classic (Current Default)', 'timeliner' ),
-				'split'   => __( 'Split Navigation', 'timeliner' ),
-				'compact' => __( 'Compact Centered', 'timeliner' ),
 			),
 		)
 	);
@@ -221,6 +203,34 @@ function timeliner_customize_register( $wp_customize ) {
 			'sanitize'    => 'timeliner_customize_sanitize_range_24_120',
 			'min'         => 24,
 			'max'         => 120,
+		),
+		'frontpage_title_font_size' => array(
+			'label'       => __( 'Front Page Title Size (px)', 'timeliner' ),
+			'description' => __( '24 to 140', 'timeliner' ),
+			'sanitize'    => 'timeliner_customize_sanitize_range_24_140',
+			'min'         => 24,
+			'max'         => 140,
+		),
+		'frontpage_subtitle_font_size' => array(
+			'label'       => __( 'Front Page Subtitle Size (px)', 'timeliner' ),
+			'description' => __( '10 to 60', 'timeliner' ),
+			'sanitize'    => 'timeliner_customize_sanitize_range_10_60',
+			'min'         => 10,
+			'max'         => 60,
+		),
+		'post_title_font_size' => array(
+			'label'       => __( 'Post Title Size (px)', 'timeliner' ),
+			'description' => __( '24 to 140', 'timeliner' ),
+			'sanitize'    => 'timeliner_customize_sanitize_range_24_140',
+			'min'         => 24,
+			'max'         => 140,
+		),
+		'page_title_font_size' => array(
+			'label'       => __( 'Page Title Size (px)', 'timeliner' ),
+			'description' => __( '24 to 140', 'timeliner' ),
+			'sanitize'    => 'timeliner_customize_sanitize_range_24_140',
+			'min'         => 24,
+			'max'         => 140,
 		),
 		'headline_font_size' => array(
 			'label'       => __( 'Headlines Base Size (px)', 'timeliner' ),

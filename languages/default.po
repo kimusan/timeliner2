@@ -1927,3 +1927,6 @@ msgstr ""
 
 msgid "Controls how the preloader reveals the front page hero section."
 msgstr ""
+
+msgid "Slide Down"
+msgstr ""

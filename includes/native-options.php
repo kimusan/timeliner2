@@ -180,7 +180,10 @@ function timeliner_sanitize_options( $input ) {
 				$output[ $key ] = in_array( $value, array( 'off', 'strict', 'mirror' ), true ) ? $value : 'off';
 				break;
 			case 'hero_reveal_animation':
-				$output[ $key ] = in_array( $value, array( 'curtain', 'fade', 'slide_up', 'instant' ), true ) ? $value : 'curtain';
+				if ( 'fade' === $value ) {
+					$value = 'slide_down';
+				}
+				$output[ $key ] = in_array( $value, array( 'curtain', 'slide_up', 'slide_down', 'instant' ), true ) ? $value : 'curtain';
 				break;
 			case 'image_loading_mode':
 				$output[ $key ] = in_array( $value, array( 'lazy', 'eager', 'auto' ), true ) ? $value : 'lazy';
@@ -941,8 +944,8 @@ function timeliner_option_tabs() {
 					'type' => 'select',
 					'options' => array(
 						'curtain' => __( 'Curtain (Default)', 'timeliner' ),
-						'fade' => __( 'Fade', 'timeliner' ),
 						'slide_up' => __( 'Slide Up', 'timeliner' ),
+						'slide_down' => __( 'Slide Down', 'timeliner' ),
 						'instant' => __( 'Instant', 'timeliner' ),
 					),
 					'description' => __( 'Controls how the preloader reveals the front page hero section.', 'timeliner' ),

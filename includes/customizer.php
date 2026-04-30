@@ -296,8 +296,8 @@ function timeliner_customize_register( $wp_customize ) {
 			'type'        => 'select',
 			'choices'     => array(
 				'curtain'  => __( 'Curtain (Default)', 'timeliner' ),
-				'fade'     => __( 'Fade', 'timeliner' ),
 				'slide_up' => __( 'Slide Up', 'timeliner' ),
+				'slide_down' => __( 'Slide Down', 'timeliner' ),
 				'instant'  => __( 'Instant', 'timeliner' ),
 			),
 		)

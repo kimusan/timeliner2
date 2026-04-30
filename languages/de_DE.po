@@ -1926,3 +1926,6 @@ msgstr "Sofort"
 
 msgid "Controls how the preloader reveals the front page hero section."
 msgstr "Steuert, wie der Preloader den Hero-Bereich der Startseite freigibt."
+
+msgid "Slide Down"
+msgstr "Nach unten schieben"

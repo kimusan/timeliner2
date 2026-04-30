@@ -1926,3 +1926,6 @@ msgstr "Instantáneo"
 
 msgid "Controls how the preloader reveals the front page hero section."
 msgstr "Controla cómo el preloader revela la sección hero de la portada."
+
+msgid "Slide Down"
+msgstr "Deslizar hacia abajo"

@@ -1926,3 +1926,6 @@ msgstr "Øjeblikkelig"
 
 msgid "Controls how the preloader reveals the front page hero section."
 msgstr "Styrer hvordan preloaderen afslører hero-sektionen på forsiden."
+
+msgid "Slide Down"
+msgstr "Skub ned"

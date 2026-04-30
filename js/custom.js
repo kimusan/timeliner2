@@ -1,12 +1,13 @@
 jQuery(document).ready(function($){
 	"use strict";
 	var loaded = false;
+	var pageInitTime = Date.now();
 	var ajaxUrl = ( window.timelinerData && window.timelinerData.ajaxUrl ) ? window.timelinerData.ajaxUrl : '';
 	var ajaxNonce = ( window.timelinerData && window.timelinerData.nonce ) ? window.timelinerData.nonce : '';
 	
 	function hide_loader(){
 		if( !loaded ){
-			var isFrontPage = $('body').hasClass('home') || $('body').hasClass('blog');
+			var isFrontPage = $('body').hasClass('home') || $('body').hasClass('blog') || $('body').hasClass('front-page');
 			var revealMode = ( window.timelinerData && window.timelinerData.heroRevealAnimation ) ? window.timelinerData.heroRevealAnimation : 'curtain';
 			if( !isFrontPage ){
 				revealMode = 'curtain';
@@ -37,7 +38,14 @@ jQuery(document).ready(function($){
 	}
 	
 	$(window).on('load', function(){
-		hide_loader();
+		var elapsed = Date.now() - pageInitTime;
+		var minShow = 450;
+		if( elapsed < minShow ){
+			setTimeout(hide_loader, minShow - elapsed);
+		}
+		else{
+			hide_loader();
+		}
 	});	
 	
 	setTimeout(function(){ hide_loader() }, 10000);

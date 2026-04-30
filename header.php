@@ -39,7 +39,15 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
-<?php if ( ! timeliner_option_enabled( 'performance_disable_preloader' ) ) : ?>
+<?php
+$hero_reveal_animation = timeliner_get_option( 'hero_reveal_animation' );
+if ( ! in_array( $hero_reveal_animation, array( 'curtain', 'fade', 'slide_up', 'instant' ), true ) ) {
+	$hero_reveal_animation = 'curtain';
+}
+$show_frontpage_reveal = ( is_front_page() || is_home() ) && 'instant' !== $hero_reveal_animation;
+$show_preloader = ! timeliner_option_enabled( 'performance_disable_preloader' ) || $show_frontpage_reveal;
+?>
+<?php if ( $show_preloader ) : ?>
 <div class="spinner-wrap">
 	<div class="leftside"></div>
 	<div class="rightside"></div>

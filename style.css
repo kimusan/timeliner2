@@ -857,14 +857,17 @@ table td{
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	gap: 14px;
 }
 
 #navigation.header-layout-classic{
 	justify-content: center;
+	flex-wrap: wrap;
 }
 
 #navigation.header-layout-split{
 	justify-content: space-between;
+	flex-wrap: nowrap;
 }
 
 #navigation.header-layout-split .navbar .nav.navbar-nav{
@@ -877,6 +880,7 @@ table td{
 	max-width: 920px;
 	margin-left: auto;
 	margin-right: auto;
+	gap: 10px;
 }
 
 #navigation.header-layout-compact .nav.navbar-nav > li > a{
@@ -940,16 +944,24 @@ table td{
 }
 
 #navigation .navbar{
+	flex: 0 1 auto;
+}
+
+#navigation.header-layout-split .navbar{
 	flex: 1 1 auto;
 }
 
 .timeliner-top-menu-widget{
 	float: none;
-	margin-top: 8px;
-	margin-left: auto;
+	margin-top: 0px;
+	margin-left: 0px;
 	max-width: 320px;
 	text-align: right;
 	flex: 0 0 auto;
+}
+
+#navigation.header-layout-classic .timeliner-top-menu-widget{
+	margin-left: 14px;
 }
 
 #navigation.header-layout-split .timeliner-top-menu-widget{
@@ -957,7 +969,8 @@ table td{
 }
 
 #navigation.header-layout-compact .timeliner-top-menu-widget{
-	max-width: 260px;
+	max-width: 240px;
+	margin-left: 10px;
 }
 
 .timeliner-top-menu-widget .top-menu-widget-item{

@@ -317,13 +317,14 @@ function timeliner_option_tabs() {
 					),
 					array(
 						'id' => 'header_layout_variant',
-						'label' => __( 'Header Layout Variant', 'timeliner' ),
+						'label' => __( 'Header Navigation Layout', 'timeliner' ),
 						'type' => 'select',
 						'options' => array(
 							'classic' => __( 'Classic (Current Default)', 'timeliner' ),
 							'split' => __( 'Split Navigation', 'timeliner' ),
 							'compact' => __( 'Compact Centered', 'timeliner' ),
 						),
+						'description' => __( 'Controls how menu items and the right-side widget area are aligned.', 'timeliner' ),
 					),
 				),
 			),

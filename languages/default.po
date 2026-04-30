@@ -1828,3 +1828,9 @@ msgstr ""
 
 msgid "Show Language Selector"
 msgstr ""
+
+msgid "Header Navigation Layout"
+msgstr ""
+
+msgid "Controls how menu items and the right-side widget area are aligned."
+msgstr ""

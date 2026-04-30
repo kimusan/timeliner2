@@ -124,7 +124,8 @@ function timeliner_customize_register( $wp_customize ) {
 	$wp_customize->add_control(
 		'timeliner_header_layout_variant_control',
 		array(
-			'label'    => __( 'Header Layout Variant', 'timeliner' ),
+			'label'    => __( 'Header Navigation Layout', 'timeliner' ),
+			'description' => __( 'Controls how menu items and the right-side widget area are aligned.', 'timeliner' ),
 			'section'  => 'timeliner_live_design',
 			'settings' => 'timeliner[header_layout_variant]',
 			'type'     => 'select',

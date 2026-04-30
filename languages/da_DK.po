@@ -1908,3 +1908,21 @@ msgstr "Basisstørrelse for overskrifter (Mobil, px)"
 
 msgid "Body Text Size (Mobile, px)"
 msgstr "Brødtekst størrelse (Mobil, px)"
+
+msgid "Front Page Reveal Animation"
+msgstr "Forside-afsløringsanimation"
+
+msgid "Curtain (Default)"
+msgstr "Gardin (Standard)"
+
+msgid "Fade"
+msgstr "Fade"
+
+msgid "Slide Up"
+msgstr "Skub op"
+
+msgid "Instant"
+msgstr "Øjeblikkelig"
+
+msgid "Controls how the preloader reveals the front page hero section."
+msgstr "Styrer hvordan preloaderen afslører hero-sektionen på forsiden."

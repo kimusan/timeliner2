@@ -1908,3 +1908,21 @@ msgstr "Tamaño base de titulares (Móvil, px)"
 
 msgid "Body Text Size (Mobile, px)"
 msgstr "Tamaño del texto del cuerpo (Móvil, px)"
+
+msgid "Front Page Reveal Animation"
+msgstr "Animación de revelado de portada"
+
+msgid "Curtain (Default)"
+msgstr "Cortina (Predeterminado)"
+
+msgid "Fade"
+msgstr "Desvanecer"
+
+msgid "Slide Up"
+msgstr "Deslizar hacia arriba"
+
+msgid "Instant"
+msgstr "Instantáneo"
+
+msgid "Controls how the preloader reveals the front page hero section."
+msgstr "Controla cómo el preloader revela la sección hero de la portada."

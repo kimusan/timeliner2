@@ -1909,3 +1909,21 @@ msgstr ""
 
 msgid "Body Text Size (Mobile, px)"
 msgstr ""
+
+msgid "Front Page Reveal Animation"
+msgstr ""
+
+msgid "Curtain (Default)"
+msgstr ""
+
+msgid "Fade"
+msgstr ""
+
+msgid "Slide Up"
+msgstr ""
+
+msgid "Instant"
+msgstr ""
+
+msgid "Controls how the preloader reveals the front page hero section."
+msgstr ""

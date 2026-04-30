@@ -80,6 +80,7 @@ function timeliner_default_options() {
 		'performance_disable_google_fonts' => '0',
 		'performance_disable_modernizr' => '0',
 		'performance_disable_preloader' => '0',
+		'hero_reveal_animation' => 'curtain',
 		'performance_privacy_mode_profile' => 'off',
 		'performance_optimize_asset_loading' => '1',
 		'performance_disable_gallery_assets' => '0',
@@ -177,6 +178,9 @@ function timeliner_sanitize_options( $input ) {
 					break;
 			case 'performance_privacy_mode_profile':
 				$output[ $key ] = in_array( $value, array( 'off', 'strict', 'mirror' ), true ) ? $value : 'off';
+				break;
+			case 'hero_reveal_animation':
+				$output[ $key ] = in_array( $value, array( 'curtain', 'fade', 'slide_up', 'instant' ), true ) ? $value : 'curtain';
 				break;
 			case 'image_loading_mode':
 				$output[ $key ] = in_array( $value, array( 'lazy', 'eager', 'auto' ), true ) ? $value : 'lazy';
@@ -930,6 +934,18 @@ function timeliner_option_tabs() {
 					'id' => 'performance_disable_preloader',
 					'label' => __( 'Disable Preloader Animation', 'timeliner' ),
 					'type' => 'checkbox',
+				),
+				array(
+					'id' => 'hero_reveal_animation',
+					'label' => __( 'Front Page Reveal Animation', 'timeliner' ),
+					'type' => 'select',
+					'options' => array(
+						'curtain' => __( 'Curtain (Default)', 'timeliner' ),
+						'fade' => __( 'Fade', 'timeliner' ),
+						'slide_up' => __( 'Slide Up', 'timeliner' ),
+						'instant' => __( 'Instant', 'timeliner' ),
+					),
+					'description' => __( 'Controls how the preloader reveals the front page hero section.', 'timeliner' ),
 				),
 				array(
 					'id' => 'performance_optimize_asset_loading',

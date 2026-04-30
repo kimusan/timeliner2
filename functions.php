@@ -1249,6 +1249,7 @@ function timeliner_scripts_styles(){
 		array(
 			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
 			'nonce'   => wp_create_nonce( 'timeliner_ajax' ),
+			'heroRevealAnimation' => timeliner_get_option( 'hero_reveal_animation' ),
 			'liveSearch' => array(
 				'noResults' => __( 'No results found.', 'timeliner' ),
 				'typeMore' => __( 'Type at least %d characters to search.', 'timeliner' ),

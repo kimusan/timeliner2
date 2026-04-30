@@ -12,22 +12,25 @@ jQuery(document).ready(function($){
 				revealMode = 'curtain';
 			}
 			$('body').css('overflow','visible');
-			if( revealMode === 'fade' ){
-				$('.spinner').stop().fadeOut(400);
-				$('.spinner-wrap').stop().fadeOut(700, function(){$(this).remove()});
-			}
-			else if( revealMode === 'slide_up' ){
-				$('.spinner').stop().animate({top: '-1000px', opacity: 0}, 700);
-				$('.spinner-wrap').stop().animate({top: '-100%', opacity: 0}, 850, function(){$(this).remove()});
-			}
-			else if( revealMode === 'instant' ){
+			if( revealMode === 'instant' ){
 				$('.spinner-wrap').remove();
 			}
 			else{
+				// Always run curtain motion first to guarantee a visible reveal effect.
 				$(".leftside").stop().animate({width:'0px'}, 1000 );
 				$(".rightside").stop().animate({width:'0px'},1000 );
-				$('.spinner').stop().animate({top: '-1000px'}, 1000);
-				$('.spinner-wrap').fadeOut(1000, function(){$(this).remove()});
+				if( revealMode === 'fade' ){
+					$('.spinner').stop().fadeOut(450);
+					$('.spinner-wrap').stop().fadeOut(1100, function(){$(this).remove()});
+				}
+				else if( revealMode === 'slide_up' ){
+					$('.spinner').stop().animate({top: '-1000px', opacity: 0}, 800);
+					$('.spinner-wrap').delay(220).stop().animate({top: '-100%', opacity: 0}, 950, function(){$(this).remove()});
+				}
+				else{
+					$('.spinner').stop().animate({top: '-1000px'}, 1000);
+					$('.spinner-wrap').fadeOut(1000, function(){$(this).remove()});
+				}
 			}
 			loaded = true;
 		}

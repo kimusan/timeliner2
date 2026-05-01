@@ -99,13 +99,17 @@ if( $site_header_inner == 'featured' ){
 									'walker' 			=> new timeliner_walker
 								) );
 							}
-
-								?>
+							if ( is_active_sidebar( 'top-menu-right' ) ) {
+								echo '<div class="timeliner-top-menu-widget timeliner-top-menu-widget-mobile">';
+								dynamic_sidebar( 'top-menu-right' );
+								echo '</div>';
+							}
+							?>
 							</div>
 						</div>
 						<?php
 						if ( is_active_sidebar( 'top-menu-right' ) ) {
-							echo '<div class="timeliner-top-menu-widget">';
+							echo '<div class="timeliner-top-menu-widget timeliner-top-menu-widget-desktop">';
 							dynamic_sidebar( 'top-menu-right' );
 							echo '</div>';
 						}

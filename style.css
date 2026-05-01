@@ -967,6 +967,10 @@ table td{
 	flex: 0 0 auto;
 }
 
+.timeliner-top-menu-widget-mobile{
+	display: none;
+}
+
 #navigation.header-layout-classic .timeliner-top-menu-widget{
 	margin-left: 12px;
 	max-width: 280px;
@@ -1121,6 +1125,16 @@ a.post-title:focus,
 		margin: 10px auto 0px;
 		margin-left: auto;
 		max-width: 100%;
+		text-align: center;
+	}
+	.timeliner-top-menu-widget-desktop{
+		display: none;
+	}
+	.navbar-collapse .timeliner-top-menu-widget-mobile{
+		display: block;
+		width: 100%;
+		max-width: 100%;
+		margin: 10px 0px 0px;
 		text-align: center;
 	}
 	.timeliner-top-menu-widget .top-menu-widget-item{

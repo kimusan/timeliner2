@@ -1092,12 +1092,18 @@ a.post-title:focus,
 	.navbar-collapse{
 		max-height: none;
 	}
+	.navbar-collapse.in,
+	.navbar-collapse.collapsing{
+		max-height: none !important;
+	}
 	.navbar-collapse.collapse.in{
 		position: fixed;
 		top: 0;
 		right: 0;
 		bottom: 0;
 		left: 0;
+		height: 100vh !important;
+		height: 100dvh !important;
 		z-index: 1200;
 		padding: 78px 18px 20px;
 		background: rgba(0, 0, 0, 0.78);
@@ -1120,6 +1126,9 @@ a.post-title:focus,
 		color: #ffffff;
 		background: transparent;
 		z-index: 1210;
+	}
+	body.timeliner-mobile-menu-open{
+		overflow: hidden;
 	}
 	.navbar-collapse.collapse.in .nav.navbar-nav{
 		float: none;

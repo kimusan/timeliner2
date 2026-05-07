@@ -434,4 +434,14 @@ jQuery(document).ready(function($){
 		calc_height();
 	});
 
+	$('.navbar-collapse').on('shown.bs.collapse', function(){
+		if( $(window).width() <= 768 ){
+			$('body').addClass('timeliner-mobile-menu-open');
+		}
+	});
+
+	$('.navbar-collapse').on('hidden.bs.collapse', function(){
+		$('body').removeClass('timeliner-mobile-menu-open');
+	});
+
 });

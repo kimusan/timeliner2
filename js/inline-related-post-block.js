@@ -36,6 +36,8 @@
 			linkText: { type: 'string', default: '' },
 			showExcerpt: { type: 'boolean', default: false },
 			showThumbnail: { type: 'boolean', default: false },
+			thumbnailSize: { type: 'string', default: 'small' },
+			thumbnailPosition: { type: 'string', default: 'top' },
 			variant: { type: 'string', default: 'card' },
 		},
 		supports: {
@@ -110,8 +112,10 @@
 			}
 
 			var introText = attributes.introText || __( 'Did you see my post:', 'timeliner' );
+			var thumbSize = attributes.thumbnailSize === 'medium' ? 'medium' : 'small';
+			var thumbPosition = attributes.thumbnailPosition === 'left' ? 'left' : 'top';
 			var blockProps = useBlockProps( {
-				className: 'timeliner-inline-related-post timeliner-inline-related-post--' + ( attributes.variant || 'card' ),
+				className: 'timeliner-inline-related-post timeliner-inline-related-post--' + ( attributes.variant || 'card' ) + ' timeliner-inline-related-post--thumb-size-' + thumbSize + ' timeliner-inline-related-post--thumb-position-' + thumbPosition,
 				onMouseDown: function () {
 					selectBlock( props.clientId );
 				},
@@ -230,6 +234,32 @@
 								setAttributes( { showThumbnail: !! value } );
 							},
 						} ),
+						attributes.showThumbnail
+							? createElement( SelectControl, {
+								label: __( 'Thumbnail size', 'timeliner' ),
+								value: thumbSize,
+								options: [
+									{ label: __( 'Small', 'timeliner' ), value: 'small' },
+									{ label: __( 'Medium', 'timeliner' ), value: 'medium' },
+								],
+								onChange: function ( value ) {
+									setAttributes( { thumbnailSize: value === 'medium' ? 'medium' : 'small' } );
+								},
+							} )
+							: null,
+						attributes.showThumbnail
+							? createElement( SelectControl, {
+								label: __( 'Thumbnail position', 'timeliner' ),
+								value: thumbPosition,
+								options: [
+									{ label: __( 'Top', 'timeliner' ), value: 'top' },
+									{ label: __( 'Left', 'timeliner' ), value: 'left' },
+								],
+								onChange: function ( value ) {
+									setAttributes( { thumbnailPosition: value === 'left' ? 'left' : 'top' } );
+								},
+							} )
+							: null,
 						createElement( SelectControl, {
 							label: __( 'Style', 'timeliner' ),
 							value: attributes.variant || 'card',
@@ -252,7 +282,7 @@
 							null,
 							attributes.showThumbnail && selectedMedia && selectedMedia.source_url
 								? createElement( 'img', {
-									className: 'timeliner-inline-related-post__thumb',
+									className: 'timeliner-inline-related-post__thumb timeliner-inline-related-post__thumb--' + thumbSize,
 									src: selectedMedia.media_details && selectedMedia.media_details.sizes && selectedMedia.media_details.sizes.thumbnail ? selectedMedia.media_details.sizes.thumbnail.source_url : selectedMedia.source_url,
 									alt: previewTitle || __( 'Selected post image', 'timeliner' ),
 								} )

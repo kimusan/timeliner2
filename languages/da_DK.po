@@ -2013,3 +2013,21 @@ msgstr "Valgt indlægsbillede"
 
 msgid "Show thumbnail"
 msgstr "Vis miniature"
+
+msgid "Thumbnail size"
+msgstr "Miniaturestørrelse"
+
+msgid "Small"
+msgstr "Lille"
+
+msgid "Medium"
+msgstr "Mellem"
+
+msgid "Thumbnail position"
+msgstr "Miniatureplacering"
+
+msgid "Top"
+msgstr "Top"
+
+msgid "Left"
+msgstr "Venstre"

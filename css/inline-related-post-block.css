@@ -46,6 +46,44 @@
 	margin: 0 0 0.75rem;
 }
 
+.timeliner-inline-related-post__thumb--small {
+	width: 84px;
+	height: 84px;
+}
+
+.timeliner-inline-related-post__thumb--medium {
+	width: 120px;
+	height: 120px;
+}
+
+.timeliner-inline-related-post--thumb-position-left {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	grid-template-areas:
+		"thumb intro"
+		"thumb link"
+		"thumb excerpt";
+	column-gap: 0.95rem;
+	align-items: start;
+}
+
+.timeliner-inline-related-post--thumb-position-left .timeliner-inline-related-post__thumb {
+	grid-area: thumb;
+	margin: 0;
+}
+
+.timeliner-inline-related-post--thumb-position-left .timeliner-inline-related-post__intro {
+	grid-area: intro;
+}
+
+.timeliner-inline-related-post--thumb-position-left .timeliner-inline-related-post__link {
+	grid-area: link;
+}
+
+.timeliner-inline-related-post--thumb-position-left .timeliner-inline-related-post__excerpt {
+	grid-area: excerpt;
+}
+
 .timeliner-inline-related-post--minimal {
 	padding: 0.75rem 0;
 	background: transparent;

@@ -2014,3 +2014,21 @@ msgstr ""
 
 msgid "Show thumbnail"
 msgstr ""
+
+msgid "Thumbnail size"
+msgstr ""
+
+msgid "Small"
+msgstr ""
+
+msgid "Medium"
+msgstr ""
+
+msgid "Thumbnail position"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Left"
+msgstr ""

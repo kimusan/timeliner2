@@ -2013,3 +2013,21 @@ msgstr "Imagen de la entrada seleccionada"
 
 msgid "Show thumbnail"
 msgstr "Mostrar miniatura"
+
+msgid "Thumbnail size"
+msgstr "Tamaño de miniatura"
+
+msgid "Small"
+msgstr "Pequeño"
+
+msgid "Medium"
+msgstr "Mediano"
+
+msgid "Thumbnail position"
+msgstr "Posición de miniatura"
+
+msgid "Top"
+msgstr "Arriba"
+
+msgid "Left"
+msgstr "Izquierda"

@@ -2013,3 +2013,21 @@ msgstr "Bild des ausgewählten Beitrags"
 
 msgid "Show thumbnail"
 msgstr "Miniatur anzeigen"
+
+msgid "Thumbnail size"
+msgstr "Miniaturgröße"
+
+msgid "Small"
+msgstr "Klein"
+
+msgid "Medium"
+msgstr "Mittel"
+
+msgid "Thumbnail position"
+msgstr "Miniaturposition"
+
+msgid "Top"
+msgstr "Oben"
+
+msgid "Left"
+msgstr "Links"

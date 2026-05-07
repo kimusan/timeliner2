@@ -2388,6 +2388,14 @@ function timeliner_register_inline_related_post_block() {
 					'type' => 'boolean',
 					'default' => false,
 				),
+				'thumbnailSize' => array(
+					'type' => 'string',
+					'default' => 'small',
+				),
+				'thumbnailPosition' => array(
+					'type' => 'string',
+					'default' => 'top',
+				),
 				'variant' => array(
 					'type' => 'string',
 					'default' => 'card',
@@ -2426,6 +2434,8 @@ function timeliner_render_inline_related_post_block( $attributes ) {
 
 	$show_excerpt = ! empty( $attributes['showExcerpt'] );
 	$show_thumbnail = ! empty( $attributes['showThumbnail'] );
+	$thumbnail_size = isset( $attributes['thumbnailSize'] ) && 'medium' === $attributes['thumbnailSize'] ? 'medium' : 'small';
+	$thumbnail_position = isset( $attributes['thumbnailPosition'] ) && 'left' === $attributes['thumbnailPosition'] ? 'left' : 'top';
 	$excerpt = '';
 	if ( $show_excerpt ) {
 		$excerpt_source = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
@@ -2435,9 +2445,9 @@ function timeliner_render_inline_related_post_block( $attributes ) {
 	if ( $show_thumbnail && has_post_thumbnail( $post ) ) {
 		$thumbnail_html = get_the_post_thumbnail(
 			$post,
-			'thumbnail',
+			'medium' === $thumbnail_size ? 'medium' : 'thumbnail',
 			array(
-				'class' => 'timeliner-inline-related-post__thumb',
+				'class' => 'timeliner-inline-related-post__thumb timeliner-inline-related-post__thumb--' . $thumbnail_size,
 				'alt'   => $link_text,
 			)
 		);
@@ -2448,7 +2458,7 @@ function timeliner_render_inline_related_post_block( $attributes ) {
 		return '';
 	}
 
-	$classes = 'timeliner-inline-related-post timeliner-inline-related-post--' . $variant;
+	$classes = 'timeliner-inline-related-post timeliner-inline-related-post--' . $variant . ' timeliner-inline-related-post--thumb-size-' . $thumbnail_size . ' timeliner-inline-related-post--thumb-position-' . $thumbnail_position;
 
 	ob_start();
 	?>

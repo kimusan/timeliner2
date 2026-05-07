@@ -88,7 +88,7 @@ if( $site_header_inner == 'featured' ){
 					</button>
 					<div class="navbar navbar-default" role="navigation">
 						<div class="collapse navbar-collapse">
-							<button class="navbar-toggle button-white menu timeliner-mobile-menu-close" data-toggle="collapse" data-target=".navbar-collapse">
+							<button class="timeliner-mobile-menu-close" type="button" data-toggle="collapse" data-target=".navbar-collapse" aria-label="<?php echo esc_attr__( 'Close menu', 'timeliner' ); ?>">
 								<span class="sr-only"><?php esc_html_e( 'Close menu', 'timeliner' ); ?></span>
 								<i class="fa fa-times fa-2x" aria-hidden="true"></i>
 							</button>

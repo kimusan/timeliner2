@@ -2328,4 +2328,115 @@ function timeliner_login_show_language_selector() {
 	return '1' === (string) $show;
 }
 add_filter( 'login_display_language_dropdown', 'timeliner_login_show_language_selector' );
+
+function timeliner_register_inline_related_post_block() {
+	$style_handle = 'timeliner-inline-related-post-block';
+	$editor_script_handle = 'timeliner-inline-related-post-block-editor';
+
+	wp_register_style(
+		$style_handle,
+		get_template_directory_uri() . '/css/inline-related-post-block.css',
+		array(),
+		timeliner_asset_version( 'css/inline-related-post-block.css' )
+	);
+
+	wp_register_script(
+		$editor_script_handle,
+		get_template_directory_uri() . '/js/inline-related-post-block.js',
+		array( 'wp-blocks', 'wp-i18n', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-data' ),
+		timeliner_asset_version( 'js/inline-related-post-block.js' ),
+		true
+	);
+	if ( function_exists( 'wp_set_script_translations' ) ) {
+		wp_set_script_translations( $editor_script_handle, 'timeliner', get_template_directory() . '/languages' );
+	}
+
+	register_block_type(
+		'timeliner/inline-related-post',
+		array(
+			'api_version' => 2,
+			'editor_script' => $editor_script_handle,
+			'style' => $style_handle,
+			'editor_style' => $style_handle,
+			'render_callback' => 'timeliner_render_inline_related_post_block',
+			'attributes' => array(
+				'postId' => array(
+					'type' => 'number',
+					'default' => 0,
+				),
+				'introText' => array(
+					'type' => 'string',
+					'default' => 'Did you see my post:',
+				),
+				'linkText' => array(
+					'type' => 'string',
+					'default' => '',
+				),
+				'showExcerpt' => array(
+					'type' => 'boolean',
+					'default' => false,
+				),
+				'variant' => array(
+					'type' => 'string',
+					'default' => 'card',
+				),
+			),
+		)
+	);
+}
+add_action( 'init', 'timeliner_register_inline_related_post_block' );
+
+function timeliner_render_inline_related_post_block( $attributes ) {
+	$post_id = isset( $attributes['postId'] ) ? absint( $attributes['postId'] ) : 0;
+	if ( $post_id <= 0 ) {
+		return '';
+	}
+
+	$post = get_post( $post_id );
+	if ( ! $post || 'publish' !== $post->post_status ) {
+		return '';
+	}
+
+	$intro_text = isset( $attributes['introText'] ) ? sanitize_text_field( $attributes['introText'] ) : '';
+	if ( '' === $intro_text ) {
+		$intro_text = __( 'Did you see my post:', 'timeliner' );
+	}
+
+	$link_text = isset( $attributes['linkText'] ) ? sanitize_text_field( $attributes['linkText'] ) : '';
+	if ( '' === $link_text ) {
+		$link_text = get_the_title( $post );
+	}
+
+	$variant = isset( $attributes['variant'] ) ? sanitize_key( $attributes['variant'] ) : 'card';
+	if ( ! in_array( $variant, array( 'card', 'minimal' ), true ) ) {
+		$variant = 'card';
+	}
+
+	$show_excerpt = ! empty( $attributes['showExcerpt'] );
+	$excerpt = '';
+	if ( $show_excerpt ) {
+		$excerpt_source = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
+		$excerpt = wp_trim_words( wp_strip_all_tags( $excerpt_source ), 22, '…' );
+	}
+
+	$post_url = get_permalink( $post );
+	if ( ! $post_url ) {
+		return '';
+	}
+
+	$classes = 'timeliner-inline-related-post timeliner-inline-related-post--' . $variant;
+
+	ob_start();
+	?>
+	<div class="<?php echo esc_attr( $classes ); ?>">
+		<p class="timeliner-inline-related-post__intro"><?php echo esc_html( $intro_text ); ?></p>
+		<a class="timeliner-inline-related-post__link" href="<?php echo esc_url( $post_url ); ?>"><?php echo esc_html( $link_text ); ?></a>
+		<?php if ( '' !== $excerpt ) : ?>
+			<p class="timeliner-inline-related-post__excerpt"><?php echo esc_html( $excerpt ); ?></p>
+		<?php endif; ?>
+	</div>
+	<?php
+
+	return (string) ob_get_clean();
+}
 ?>

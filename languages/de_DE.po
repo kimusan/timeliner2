@@ -1929,3 +1929,57 @@ msgstr "Steuert, wie der Preloader den Hero-Bereich der Startseite freigibt."
 
 msgid "Slide Down"
 msgstr "Nach unten schieben"
+
+msgid "Inline Related Post"
+msgstr "Inline-Ähnlicher Beitrag"
+
+msgid "Insert a styled inline link to another post."
+msgstr "Fügt einen gestalteten Inline-Link zu einem anderen Beitrag ein."
+
+msgid "Select a post…"
+msgstr "Beitrag auswählen…"
+
+msgid "(No title) #%d"
+msgstr "(Kein Titel) #%d"
+
+msgid "Did you see my post:"
+msgstr "Hast du meinen Beitrag gesehen:"
+
+msgid "Related Post"
+msgstr "Ähnlicher Beitrag"
+
+msgid "Choose post"
+msgstr "Beitrag wählen"
+
+msgid "Intro text"
+msgstr "Einleitungstext"
+
+msgid "Shown above the post link."
+msgstr "Wird über dem Beitragslink angezeigt."
+
+msgid "Custom link text"
+msgstr "Benutzerdefinierter Linktext"
+
+msgid "Leave empty to use the selected post title."
+msgstr "Leer lassen, um den Titel des ausgewählten Beitrags zu verwenden."
+
+msgid "Show excerpt"
+msgstr "Auszug anzeigen"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Card"
+msgstr "Karte"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Selected post title"
+msgstr "Gewählter Beitragstitel"
+
+msgid "Excerpt preview appears on the frontend."
+msgstr "Die Auszugsvorschau erscheint im Frontend."
+
+msgid "Select a post in block settings to show an inline related-post card."
+msgstr "Wähle in den Blockeinstellungen einen Beitrag, um eine Inline-Karte für ähnliche Beiträge anzuzeigen."

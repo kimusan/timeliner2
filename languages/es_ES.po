@@ -1929,3 +1929,57 @@ msgstr "Controla cómo el preloader revela la sección hero de la portada."
 
 msgid "Slide Down"
 msgstr "Deslizar hacia abajo"
+
+msgid "Inline Related Post"
+msgstr "Entrada relacionada en línea"
+
+msgid "Insert a styled inline link to another post."
+msgstr "Inserta un enlace en línea con estilo hacia otra entrada."
+
+msgid "Select a post…"
+msgstr "Selecciona una entrada…"
+
+msgid "(No title) #%d"
+msgstr "(Sin título) #%d"
+
+msgid "Did you see my post:"
+msgstr "¿Viste mi entrada?:"
+
+msgid "Related Post"
+msgstr "Entrada relacionada"
+
+msgid "Choose post"
+msgstr "Elegir entrada"
+
+msgid "Intro text"
+msgstr "Texto introductorio"
+
+msgid "Shown above the post link."
+msgstr "Se muestra encima del enlace de la entrada."
+
+msgid "Custom link text"
+msgstr "Texto de enlace personalizado"
+
+msgid "Leave empty to use the selected post title."
+msgstr "Déjalo vacío para usar el título de la entrada seleccionada."
+
+msgid "Show excerpt"
+msgstr "Mostrar extracto"
+
+msgid "Style"
+msgstr "Estilo"
+
+msgid "Card"
+msgstr "Tarjeta"
+
+msgid "Minimal"
+msgstr "Mínimo"
+
+msgid "Selected post title"
+msgstr "Título de entrada seleccionada"
+
+msgid "Excerpt preview appears on the frontend."
+msgstr "La vista previa del extracto aparece en el frontend."
+
+msgid "Select a post in block settings to show an inline related-post card."
+msgstr "Selecciona una entrada en la configuración del bloque para mostrar una tarjeta de entrada relacionada en línea."

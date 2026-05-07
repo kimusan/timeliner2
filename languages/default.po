@@ -1930,3 +1930,57 @@ msgstr ""
 
 msgid "Slide Down"
 msgstr ""
+
+msgid "Inline Related Post"
+msgstr ""
+
+msgid "Insert a styled inline link to another post."
+msgstr ""
+
+msgid "Select a post…"
+msgstr ""
+
+msgid "(No title) #%d"
+msgstr ""
+
+msgid "Did you see my post:"
+msgstr ""
+
+msgid "Related Post"
+msgstr ""
+
+msgid "Choose post"
+msgstr ""
+
+msgid "Intro text"
+msgstr ""
+
+msgid "Shown above the post link."
+msgstr ""
+
+msgid "Custom link text"
+msgstr ""
+
+msgid "Leave empty to use the selected post title."
+msgstr ""
+
+msgid "Show excerpt"
+msgstr ""
+
+msgid "Style"
+msgstr ""
+
+msgid "Card"
+msgstr ""
+
+msgid "Minimal"
+msgstr ""
+
+msgid "Selected post title"
+msgstr ""
+
+msgid "Excerpt preview appears on the frontend."
+msgstr ""
+
+msgid "Select a post in block settings to show an inline related-post card."
+msgstr ""

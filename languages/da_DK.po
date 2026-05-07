@@ -1929,3 +1929,57 @@ msgstr "Styrer hvordan preloaderen afslører hero-sektionen på forsiden."
 
 msgid "Slide Down"
 msgstr "Skub ned"
+
+msgid "Inline Related Post"
+msgstr "Indlejret relateret indlæg"
+
+msgid "Insert a styled inline link to another post."
+msgstr "Indsæt et stilfuldt inline-link til et andet indlæg."
+
+msgid "Select a post…"
+msgstr "Vælg et indlæg…"
+
+msgid "(No title) #%d"
+msgstr "(Ingen titel) #%d"
+
+msgid "Did you see my post:"
+msgstr "Har du set mit indlæg:"
+
+msgid "Related Post"
+msgstr "Relateret indlæg"
+
+msgid "Choose post"
+msgstr "Vælg indlæg"
+
+msgid "Intro text"
+msgstr "Intro-tekst"
+
+msgid "Shown above the post link."
+msgstr "Vises over indlæggets link."
+
+msgid "Custom link text"
+msgstr "Brugerdefineret linktekst"
+
+msgid "Leave empty to use the selected post title."
+msgstr "Lad stå tom for at bruge titlen på det valgte indlæg."
+
+msgid "Show excerpt"
+msgstr "Vis uddrag"
+
+msgid "Style"
+msgstr "Stil"
+
+msgid "Card"
+msgstr "Kort"
+
+msgid "Minimal"
+msgstr "Minimal"
+
+msgid "Selected post title"
+msgstr "Valgt indlægstitel"
+
+msgid "Excerpt preview appears on the frontend."
+msgstr "Forhåndsvisning af uddrag vises på forsiden."
+
+msgid "Select a post in block settings to show an inline related-post card."
+msgstr "Vælg et indlæg i blokindstillinger for at vise et indlejret relateret-indlæg-kort."

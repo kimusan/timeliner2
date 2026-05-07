@@ -8,11 +8,19 @@
 	var ToggleControl = components.ToggleControl;
 	var Placeholder = components.Placeholder;
 	var Spinner = components.Spinner;
+	var Button = components.Button;
 	var createElement = element.createElement;
 	var useState = element.useState;
 	var __ = i18n.__;
 	var sprintf = i18n.sprintf;
 	var useSelect = data.useSelect;
+
+	function cleanTitle( post ) {
+		if ( post && post.title && post.title.rendered ) {
+			return post.title.rendered.replace( /<[^>]*>/g, '' );
+		}
+		return '';
+	}
 
 	registerBlockType( 'timeliner/inline-related-post', {
 		title: __( 'Inline Related Post', 'timeliner' ),
@@ -21,6 +29,8 @@
 		category: 'widgets',
 		attributes: {
 			postId: { type: 'number', default: 0 },
+			postType: { type: 'string', default: 'post' },
+			categoryId: { type: 'number', default: 0 },
 			introText: { type: 'string', default: 'Did you see my post:' },
 			linkText: { type: 'string', default: '' },
 			showExcerpt: { type: 'boolean', default: false },
@@ -36,17 +46,39 @@
 			var postSearch = _useState[ 0 ];
 			var setPostSearch = _useState[ 1 ];
 
-			var posts = useSelect(
+			var selectedPostType = attributes.postType || 'post';
+			var selectedCategoryId = parseInt( attributes.categoryId || 0, 10 ) || 0;
+
+			var categoryTerms = useSelect(
 				function ( select ) {
-					return select( 'core' ).getEntityRecords( 'postType', 'post', {
-						per_page: 20,
-						search: postSearch || undefined,
-						status: 'publish',
-						_orderby: 'date',
-						order: 'desc',
+					if ( selectedPostType !== 'post' ) {
+						return [];
+					}
+					return select( 'core' ).getEntityRecords( 'taxonomy', 'category', {
+						per_page: 100,
+						orderby: 'name',
+						order: 'asc',
+						hide_empty: false,
 					} );
 				},
-				[ postSearch ]
+				[ selectedPostType ]
+			);
+
+			var posts = useSelect(
+				function ( select ) {
+					var query = {
+						per_page: 12,
+						search: postSearch || undefined,
+						status: 'publish',
+						orderby: 'date',
+						order: 'desc',
+					};
+					if ( selectedPostType === 'post' && selectedCategoryId > 0 ) {
+						query.categories = [ selectedCategoryId ];
+					}
+					return select( 'core' ).getEntityRecords( 'postType', selectedPostType, query );
+				},
+				[ postSearch, selectedPostType, selectedCategoryId ]
 			);
 
 			var selectedPost = useSelect(
@@ -54,46 +86,42 @@
 					if ( ! attributes.postId ) {
 						return null;
 					}
-					return select( 'core' ).getEntityRecord( 'postType', 'post', attributes.postId );
+					return select( 'core' ).getEntityRecord( 'postType', selectedPostType, attributes.postId );
 				},
-				[ attributes.postId ]
+				[ attributes.postId, selectedPostType ]
 			);
 
-			var postOptions = [
-				{ label: __( 'Select a post…', 'timeliner' ), value: 0 },
-			];
-
-			if ( Array.isArray( posts ) ) {
-				posts.forEach( function ( post ) {
-					var cleanTitle = post && post.title && post.title.rendered ? post.title.rendered.replace( /<[^>]*>/g, '' ) : '';
-					postOptions.push( {
-						label: cleanTitle || sprintf( __( '(No title) #%d', 'timeliner' ), post.id ),
-						value: post.id,
-					} );
-				} );
-			}
-			if (
-				attributes.postId &&
-				selectedPost &&
-				! postOptions.some( function ( option ) {
-					return Number( option.value ) === Number( attributes.postId );
-				} )
-			) {
-				postOptions.push( {
-					label: ( selectedPost.title && selectedPost.title.rendered ? selectedPost.title.rendered.replace( /<[^>]*>/g, '' ) : sprintf( __( '(No title) #%d', 'timeliner' ), selectedPost.id ) ) + ' ' + __( '(currently selected)', 'timeliner' ),
-					value: selectedPost.id,
-				} );
-			}
+			var selectedMedia = useSelect(
+				function ( select ) {
+					if ( ! selectedPost || ! selectedPost.featured_media ) {
+						return null;
+					}
+					return select( 'core' ).getMedia( selectedPost.featured_media );
+				},
+				[ selectedPost ? selectedPost.featured_media : 0 ]
+			);
 
 			var previewTitle = attributes.linkText;
-			if ( ! previewTitle && selectedPost && selectedPost.title && selectedPost.title.rendered ) {
-				previewTitle = selectedPost.title.rendered.replace( /<[^>]*>/g, '' );
+			if ( ! previewTitle && selectedPost ) {
+				previewTitle = cleanTitle( selectedPost );
 			}
 
 			var introText = attributes.introText || __( 'Did you see my post:', 'timeliner' );
 			var blockProps = useBlockProps( {
 				className: 'timeliner-inline-related-post timeliner-inline-related-post--' + ( attributes.variant || 'card' ),
 			} );
+
+			var categoryOptions = [
+				{ label: __( 'All categories', 'timeliner' ), value: 0 },
+			];
+			if ( Array.isArray( categoryTerms ) ) {
+				categoryTerms.forEach( function ( term ) {
+					categoryOptions.push( {
+						label: term.name,
+						value: term.id,
+					} );
+				} );
+			}
 
 			return createElement(
 				element.Fragment,
@@ -104,6 +132,32 @@
 					createElement(
 						PanelBody,
 						{ title: __( 'Related Post', 'timeliner' ), initialOpen: true },
+						createElement( SelectControl, {
+							label: __( 'Post type', 'timeliner' ),
+							value: selectedPostType,
+							options: [
+								{ label: __( 'Posts', 'timeliner' ), value: 'post' },
+								{ label: __( 'Pages', 'timeliner' ), value: 'page' },
+							],
+							onChange: function ( value ) {
+								var nextType = value || 'post';
+								setAttributes( {
+									postType: nextType,
+									categoryId: 0,
+									postId: 0,
+								} );
+							},
+						} ),
+						selectedPostType === 'post'
+							? createElement( SelectControl, {
+								label: __( 'Category filter', 'timeliner' ),
+								value: selectedCategoryId,
+								options: categoryOptions,
+								onChange: function ( value ) {
+									setAttributes( { categoryId: parseInt( value, 10 ) || 0 } );
+								},
+							} )
+							: null,
 						createElement( TextControl, {
 							label: __( 'Search posts', 'timeliner' ),
 							value: postSearch,
@@ -112,15 +166,34 @@
 								setPostSearch( value || '' );
 							},
 						} ),
-						createElement( SelectControl, {
-							label: __( 'Choose post', 'timeliner' ),
-							value: attributes.postId || 0,
-							options: postOptions,
-							onChange: function ( value ) {
-								var id = parseInt( value, 10 ) || 0;
-								setAttributes( { postId: id } );
-							},
-						} ),
+						createElement( 'div', { className: 'timeliner-related-post-typeahead' },
+							posts === null
+								? createElement( Spinner )
+								: ( Array.isArray( posts ) && posts.length > 0
+									? posts.map( function ( post ) {
+										var title = cleanTitle( post ) || sprintf( __( '(No title) #%d', 'timeliner' ), post.id );
+										var isSelected = Number( attributes.postId ) === Number( post.id );
+										return createElement(
+											Button,
+											{
+												key: post.id,
+												variant: isSelected ? 'primary' : 'secondary',
+												className: 'timeliner-related-post-typeahead__item',
+												onClick: function () {
+													setAttributes( { postId: post.id } );
+												},
+											},
+											title
+										);
+									} )
+									: createElement( 'p', { className: 'timeliner-related-post-typeahead__empty' }, __( 'No matching posts found.', 'timeliner' ) )
+								)
+						),
+						selectedPost
+							? createElement( 'p', { className: 'timeliner-related-post-typeahead__selected' },
+								sprintf( __( 'Selected: %s', 'timeliner' ), cleanTitle( selectedPost ) || sprintf( __( '(No title) #%d', 'timeliner' ), selectedPost.id ) )
+							)
+							: null,
 						createElement( TextControl, {
 							label: __( 'Intro text', 'timeliner' ),
 							value: attributes.introText || '',
@@ -161,6 +234,13 @@
 					? createElement(
 						'div',
 						blockProps,
+						selectedMedia && selectedMedia.source_url
+							? createElement( 'img', {
+								className: 'timeliner-inline-related-post__thumb',
+								src: selectedMedia.media_details && selectedMedia.media_details.sizes && selectedMedia.media_details.sizes.thumbnail ? selectedMedia.media_details.sizes.thumbnail.source_url : selectedMedia.source_url,
+								alt: previewTitle || __( 'Selected post image', 'timeliner' ),
+							} )
+							: null,
 						createElement( 'p', { className: 'timeliner-inline-related-post__intro' }, introText ),
 						createElement( 'p', { className: 'timeliner-inline-related-post__link' }, previewTitle || __( 'Selected post title', 'timeliner' ) ),
 						attributes.showExcerpt

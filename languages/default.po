@@ -1993,3 +1993,21 @@ msgstr ""
 
 msgid "Type to search older posts by title/content."
 msgstr ""
+
+msgid "All categories"
+msgstr ""
+
+msgid "Post type"
+msgstr ""
+
+msgid "Category filter"
+msgstr ""
+
+msgid "No matching posts found."
+msgstr ""
+
+msgid "Selected: %s"
+msgstr ""
+
+msgid "Selected post image"
+msgstr ""

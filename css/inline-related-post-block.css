@@ -37,6 +37,15 @@
 	color: rgba(255, 255, 255, 0.86);
 }
 
+.timeliner-inline-related-post__thumb {
+	display: block;
+	width: 84px;
+	height: 84px;
+	object-fit: cover;
+	border-radius: 10px;
+	margin: 0 0 0.75rem;
+}
+
 .timeliner-inline-related-post--minimal {
 	padding: 0.75rem 0;
 	background: transparent;
@@ -56,4 +65,33 @@
 
 .editor-styles-wrapper .timeliner-inline-related-post {
 	max-width: 100%;
+}
+
+.timeliner-related-post-typeahead {
+	margin: 0.5rem 0 0.75rem;
+	padding: 0.55rem;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	background: #fff;
+	max-height: 220px;
+	overflow: auto;
+}
+
+.timeliner-related-post-typeahead__item {
+	display: block;
+	width: 100%;
+	text-align: left;
+	justify-content: flex-start;
+	margin: 0 0 0.4rem;
+}
+
+.timeliner-related-post-typeahead__item:last-child {
+	margin-bottom: 0;
+}
+
+.timeliner-related-post-typeahead__empty,
+.timeliner-related-post-typeahead__selected {
+	margin: 0.3rem 0 0;
+	font-size: 12px;
+	color: #50575e;
 }

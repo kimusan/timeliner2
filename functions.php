@@ -2364,6 +2364,14 @@ function timeliner_register_inline_related_post_block() {
 					'type' => 'number',
 					'default' => 0,
 				),
+				'postType' => array(
+					'type' => 'string',
+					'default' => 'post',
+				),
+				'categoryId' => array(
+					'type' => 'number',
+					'default' => 0,
+				),
 				'introText' => array(
 					'type' => 'string',
 					'default' => 'Did you see my post:',

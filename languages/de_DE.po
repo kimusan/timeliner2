@@ -1992,3 +1992,21 @@ msgstr "Beiträge suchen"
 
 msgid "Type to search older posts by title/content."
 msgstr "Tippe, um ältere Beiträge nach Titel/Inhalt zu suchen."
+
+msgid "All categories"
+msgstr "Alle Kategorien"
+
+msgid "Post type"
+msgstr "Beitragstyp"
+
+msgid "Category filter"
+msgstr "Kategoriefilter"
+
+msgid "No matching posts found."
+msgstr "Keine passenden Beiträge gefunden."
+
+msgid "Selected: %s"
+msgstr "Ausgewählt: %s"
+
+msgid "Selected post image"
+msgstr "Bild des ausgewählten Beitrags"

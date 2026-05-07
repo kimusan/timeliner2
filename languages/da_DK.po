@@ -1992,3 +1992,21 @@ msgstr "Søg i indlæg"
 
 msgid "Type to search older posts by title/content."
 msgstr "Skriv for at søge i ældre indlæg efter titel/indhold."
+
+msgid "All categories"
+msgstr "Alle kategorier"
+
+msgid "Post type"
+msgstr "Indholdstype"
+
+msgid "Category filter"
+msgstr "Kategorifilter"
+
+msgid "No matching posts found."
+msgstr "Ingen matchende indlæg fundet."
+
+msgid "Selected: %s"
+msgstr "Valgt: %s"
+
+msgid "Selected post image"
+msgstr "Valgt indlægsbillede"

@@ -1984,3 +1984,12 @@ msgstr ""
 
 msgid "Select a post in block settings to show an inline related-post card."
 msgstr ""
+
+msgid "(currently selected)"
+msgstr ""
+
+msgid "Search posts"
+msgstr ""
+
+msgid "Type to search older posts by title/content."
+msgstr ""

@@ -1983,3 +1983,12 @@ msgstr "Forhåndsvisning af uddrag vises på forsiden."
 
 msgid "Select a post in block settings to show an inline related-post card."
 msgstr "Vælg et indlæg i blokindstillinger for at vise et indlejret relateret-indlæg-kort."
+
+msgid "(currently selected)"
+msgstr "(valgt nu)"
+
+msgid "Search posts"
+msgstr "Søg i indlæg"
+
+msgid "Type to search older posts by title/content."
+msgstr "Skriv for at søge i ældre indlæg efter titel/indhold."

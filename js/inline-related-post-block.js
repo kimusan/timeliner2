@@ -9,7 +9,7 @@
 	var Placeholder = components.Placeholder;
 	var Spinner = components.Spinner;
 	var createElement = element.createElement;
-	var useMemo = element.useMemo;
+	var useState = element.useState;
 	var __ = i18n.__;
 	var sprintf = i18n.sprintf;
 	var useSelect = data.useSelect;
@@ -32,21 +32,21 @@
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
-			var searchTerm = useMemo( function () {
-				return attributes.linkText && attributes.postId === 0 ? attributes.linkText : '';
-			}, [ attributes.linkText, attributes.postId ] );
+			var _useState = useState( '' );
+			var postSearch = _useState[ 0 ];
+			var setPostSearch = _useState[ 1 ];
 
 			var posts = useSelect(
 				function ( select ) {
 					return select( 'core' ).getEntityRecords( 'postType', 'post', {
 						per_page: 20,
-						search: searchTerm || undefined,
+						search: postSearch || undefined,
 						status: 'publish',
 						_orderby: 'date',
 						order: 'desc',
 					} );
 				},
-				[ searchTerm ]
+				[ postSearch ]
 			);
 
 			var selectedPost = useSelect(
@@ -72,6 +72,18 @@
 					} );
 				} );
 			}
+			if (
+				attributes.postId &&
+				selectedPost &&
+				! postOptions.some( function ( option ) {
+					return Number( option.value ) === Number( attributes.postId );
+				} )
+			) {
+				postOptions.push( {
+					label: ( selectedPost.title && selectedPost.title.rendered ? selectedPost.title.rendered.replace( /<[^>]*>/g, '' ) : sprintf( __( '(No title) #%d', 'timeliner' ), selectedPost.id ) ) + ' ' + __( '(currently selected)', 'timeliner' ),
+					value: selectedPost.id,
+				} );
+			}
 
 			var previewTitle = attributes.linkText;
 			if ( ! previewTitle && selectedPost && selectedPost.title && selectedPost.title.rendered ) {
@@ -92,6 +104,14 @@
 					createElement(
 						PanelBody,
 						{ title: __( 'Related Post', 'timeliner' ), initialOpen: true },
+						createElement( TextControl, {
+							label: __( 'Search posts', 'timeliner' ),
+							value: postSearch,
+							help: __( 'Type to search older posts by title/content.', 'timeliner' ),
+							onChange: function ( value ) {
+								setPostSearch( value || '' );
+							},
+						} ),
 						createElement( SelectControl, {
 							label: __( 'Choose post', 'timeliner' ),
 							value: attributes.postId || 0,

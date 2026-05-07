@@ -1983,3 +1983,12 @@ msgstr "Die Auszugsvorschau erscheint im Frontend."
 
 msgid "Select a post in block settings to show an inline related-post card."
 msgstr "Wähle in den Blockeinstellungen einen Beitrag, um eine Inline-Karte für ähnliche Beiträge anzuzeigen."
+
+msgid "(currently selected)"
+msgstr "(derzeit ausgewählt)"
+
+msgid "Search posts"
+msgstr "Beiträge suchen"
+
+msgid "Type to search older posts by title/content."
+msgstr "Tippe, um ältere Beiträge nach Titel/Inhalt zu suchen."

@@ -202,6 +202,7 @@ jQuery(document).ready(function($){
 			var $results = $widget.find('.timeliner-live-search-results');
 			var debounceTimer = null;
 			var requestIndex = 0;
+			var interactingWithResults = false;
 			var minChars = parseInt( $widget.data('min-chars'), 10 ) || 2;
 			var limit = parseInt( $widget.data('limit'), 10 ) || 5;
 			var postType = $widget.data('post-type') || 'post';
@@ -297,9 +298,19 @@ jQuery(document).ready(function($){
 				}
 			});
 
+			$results.on('touchstart mousedown', function(){
+				interactingWithResults = true;
+			});
+
+			$results.on('touchend mouseup', function(){
+				setTimeout(function(){
+					interactingWithResults = false;
+				}, 0);
+			});
+
 			$widget.on('focusout', function(){
 				setTimeout(function(){
-					if( !$widget.find(':focus').length ){
+					if( !$widget.find(':focus').length && !interactingWithResults ){
 						clearResults();
 					}
 				}, 120);

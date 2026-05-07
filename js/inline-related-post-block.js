@@ -35,6 +35,7 @@
 			introText: { type: 'string', default: 'Did you see my post:' },
 			linkText: { type: 'string', default: '' },
 			showExcerpt: { type: 'boolean', default: false },
+			showThumbnail: { type: 'boolean', default: false },
 			variant: { type: 'string', default: 'card' },
 		},
 		supports: {
@@ -222,6 +223,13 @@
 								setAttributes( { showExcerpt: !! value } );
 							},
 						} ),
+						createElement( ToggleControl, {
+							label: __( 'Show thumbnail', 'timeliner' ),
+							checked: !! attributes.showThumbnail,
+							onChange: function ( value ) {
+								setAttributes( { showThumbnail: !! value } );
+							},
+						} ),
 						createElement( SelectControl, {
 							label: __( 'Style', 'timeliner' ),
 							value: attributes.variant || 'card',
@@ -242,7 +250,7 @@
 						? createElement(
 							element.Fragment,
 							null,
-							selectedMedia && selectedMedia.source_url
+							attributes.showThumbnail && selectedMedia && selectedMedia.source_url
 								? createElement( 'img', {
 									className: 'timeliner-inline-related-post__thumb',
 									src: selectedMedia.media_details && selectedMedia.media_details.sizes && selectedMedia.media_details.sizes.thumbnail ? selectedMedia.media_details.sizes.thumbnail.source_url : selectedMedia.source_url,

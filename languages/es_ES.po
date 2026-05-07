@@ -2010,3 +2010,6 @@ msgstr "Seleccionado: %s"
 
 msgid "Selected post image"
 msgstr "Imagen de la entrada seleccionada"
+
+msgid "Show thumbnail"
+msgstr "Mostrar miniatura"

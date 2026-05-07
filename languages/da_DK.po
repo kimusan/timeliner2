@@ -2010,3 +2010,6 @@ msgstr "Valgt: %s"
 
 msgid "Selected post image"
 msgstr "Valgt indlægsbillede"
+
+msgid "Show thumbnail"
+msgstr "Vis miniature"

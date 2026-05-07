@@ -2011,3 +2011,6 @@ msgstr ""
 
 msgid "Selected post image"
 msgstr ""
+
+msgid "Show thumbnail"
+msgstr ""

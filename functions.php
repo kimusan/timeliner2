@@ -2384,6 +2384,10 @@ function timeliner_register_inline_related_post_block() {
 					'type' => 'boolean',
 					'default' => false,
 				),
+				'showThumbnail' => array(
+					'type' => 'boolean',
+					'default' => false,
+				),
 				'variant' => array(
 					'type' => 'string',
 					'default' => 'card',
@@ -2421,10 +2425,22 @@ function timeliner_render_inline_related_post_block( $attributes ) {
 	}
 
 	$show_excerpt = ! empty( $attributes['showExcerpt'] );
+	$show_thumbnail = ! empty( $attributes['showThumbnail'] );
 	$excerpt = '';
 	if ( $show_excerpt ) {
 		$excerpt_source = has_excerpt( $post ) ? $post->post_excerpt : $post->post_content;
 		$excerpt = wp_trim_words( wp_strip_all_tags( $excerpt_source ), 22, '…' );
+	}
+	$thumbnail_html = '';
+	if ( $show_thumbnail && has_post_thumbnail( $post ) ) {
+		$thumbnail_html = get_the_post_thumbnail(
+			$post,
+			'thumbnail',
+			array(
+				'class' => 'timeliner-inline-related-post__thumb',
+				'alt'   => $link_text,
+			)
+		);
 	}
 
 	$post_url = get_permalink( $post );
@@ -2437,6 +2453,9 @@ function timeliner_render_inline_related_post_block( $attributes ) {
 	ob_start();
 	?>
 	<div class="<?php echo esc_attr( $classes ); ?>">
+		<?php if ( '' !== $thumbnail_html ) : ?>
+			<?php echo wp_kses_post( $thumbnail_html ); ?>
+		<?php endif; ?>
 		<p class="timeliner-inline-related-post__intro"><?php echo esc_html( $intro_text ); ?></p>
 		<a class="timeliner-inline-related-post__link" href="<?php echo esc_url( $post_url ); ?>"><?php echo esc_html( $link_text ); ?></a>
 		<?php if ( '' !== $excerpt ) : ?>

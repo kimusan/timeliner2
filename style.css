@@ -1140,6 +1140,15 @@ a.post-title:focus,
 	.timeliner-top-menu-widget .top-menu-widget-item{
 		justify-content: center;
 	}
+	.timeliner-live-search-results{
+		position: relative;
+		top: auto;
+		left: auto;
+		right: auto;
+		margin-top: 8px;
+		max-height: 260px;
+		z-index: 1;
+	}
 }
 
 .current-caret{

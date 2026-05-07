@@ -206,9 +206,48 @@ jQuery(document).ready(function($){
 			var minChars = parseInt( $widget.data('min-chars'), 10 ) || 2;
 			var limit = parseInt( $widget.data('limit'), 10 ) || 5;
 			var postType = $widget.data('post-type') || 'post';
+			var isTopMenuMobileWidget = $widget.closest('.timeliner-top-menu-widget-mobile').length > 0;
+
+			function resetMobileFixedResults(){
+				$results
+					.removeClass('timeliner-live-search-results-fixed')
+					.css({
+						position: '',
+						left: '',
+						right: '',
+						top: '',
+						bottom: '',
+						maxHeight: ''
+					});
+			}
+
+			function applyMobileFixedResultsPosition(){
+				if( !isTopMenuMobileWidget || $(window).width() > 768 || !$results.hasClass('is-open') ){
+					resetMobileFixedResults();
+					return;
+				}
+				var inputRect = $input.length ? $input[0].getBoundingClientRect() : null;
+				if( !inputRect ){
+					return;
+				}
+				var viewportHeight = window.innerHeight || document.documentElement.clientHeight || 640;
+				var top = Math.max( 60, Math.round( inputRect.bottom + 8 ) );
+				var maxHeight = Math.max( 140, Math.round( viewportHeight - top - 12 ) );
+				$results
+					.addClass('timeliner-live-search-results-fixed')
+					.css({
+						position: 'fixed',
+						left: '12px',
+						right: '12px',
+						top: top + 'px',
+						bottom: 'auto',
+						maxHeight: maxHeight + 'px'
+					});
+			}
 
 			function clearResults(){
 				$results.removeClass('is-open is-loading').empty();
+				resetMobileFixedResults();
 			}
 
 			function renderResults(items){
@@ -228,6 +267,7 @@ jQuery(document).ready(function($){
 				});
 				html += '</ul>';
 				$results.html(html).addClass('is-open').removeClass('is-loading');
+				applyMobileFixedResultsPosition();
 			}
 
 			function renderMessage(message){
@@ -235,6 +275,7 @@ jQuery(document).ready(function($){
 					.html('<div class="timeliner-live-search-message">' + timelinerEscapeHtml(message) + '</div>')
 					.addClass('is-open')
 					.removeClass('is-loading');
+				applyMobileFixedResultsPosition();
 			}
 
 			function performSearch(){
@@ -253,6 +294,7 @@ jQuery(document).ready(function($){
 				}
 
 				$results.addClass('is-open is-loading').html('');
+				applyMobileFixedResultsPosition();
 				$.ajax({
 					url: ajaxUrl,
 					method: "POST",
@@ -314,6 +356,10 @@ jQuery(document).ready(function($){
 						clearResults();
 					}
 				}, 120);
+			});
+
+			$(window).on('resize scroll orientationchange', function(){
+				applyMobileFixedResultsPosition();
 			});
 		});
 	}
@@ -432,16 +478,6 @@ jQuery(document).ready(function($){
 
 	$(window).resize(function(){
 		calc_height();
-	});
-
-	$('.navbar-collapse').on('shown.bs.collapse', function(){
-		if( $(window).width() <= 768 ){
-			$('body').addClass('timeliner-mobile-menu-open');
-		}
-	});
-
-	$('.navbar-collapse').on('hidden.bs.collapse', function(){
-		$('body').removeClass('timeliner-mobile-menu-open');
 	});
 
 });

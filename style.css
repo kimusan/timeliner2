@@ -1089,68 +1089,6 @@ a.post-title:focus,
 	.navbar-default .navbar-nav .open .dropdown-menu > li > a{
 		background: #ffffff;
 	}
-	.navbar-collapse{
-		max-height: none;
-	}
-	.navbar-collapse.in,
-	.navbar-collapse.collapsing{
-		max-height: none !important;
-	}
-	.navbar-collapse.collapse.in{
-		position: fixed;
-		top: 0;
-		right: 0;
-		bottom: 0;
-		left: 0;
-		height: 100vh !important;
-		height: 100dvh !important;
-		z-index: 1200;
-		padding: 78px 18px 20px;
-		background: rgba(0, 0, 0, 0.78);
-		backdrop-filter: blur(10px);
-		-webkit-backdrop-filter: blur(10px);
-		overflow-y: auto;
-		-webkit-overflow-scrolling: touch;
-	}
-	.timeliner-mobile-menu-close{
-		display: none;
-	}
-	.navbar-collapse.collapse.in .timeliner-mobile-menu-close{
-		display: block;
-		position: fixed;
-		top: 16px;
-		right: 14px;
-		margin: 0;
-		border: 0;
-		padding: 8px;
-		width: auto;
-		height: auto;
-		line-height: 1;
-		float: none;
-		color: #ffffff;
-		background: transparent;
-		box-shadow: none;
-		z-index: 1210;
-		cursor: pointer;
-	}
-	body.timeliner-mobile-menu-open{
-		overflow: hidden;
-	}
-	.navbar-collapse.collapse.in .nav.navbar-nav{
-		float: none;
-		margin: 0;
-	}
-	.navbar-collapse.collapse.in .nav.navbar-nav > li{
-		float: none;
-		margin: 0;
-	}
-	.navbar-collapse.collapse.in .nav.navbar-nav > li > a{
-		color: #ffffff;
-		padding: 12px 10px;
-	}
-	.navbar-collapse.collapse.in .timeliner-top-menu-widget-mobile{
-		margin-top: 16px;
-	}
 
 	.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover, 
 	.navbar-default .navbar-nav .open .dropdown-menu > li > a:focus,
@@ -1201,16 +1139,6 @@ a.post-title:focus,
 	}
 	.timeliner-top-menu-widget .top-menu-widget-item{
 		justify-content: center;
-	}
-	.timeliner-live-search-results{
-		position: relative;
-		top: auto;
-		left: auto;
-		right: auto;
-		margin-top: 8px;
-		max-height: none;
-		overflow-y: visible;
-		z-index: 1;
 	}
 }
 
@@ -1842,6 +1770,11 @@ a img.aligncenter {
 	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
 	text-align: left;
 	z-index: 999;
+}
+
+.timeliner-live-search-results.timeliner-live-search-results-fixed{
+	z-index: 5000;
+	-webkit-overflow-scrolling: touch;
 }
 
 .timeliner-live-search-results.is-open{

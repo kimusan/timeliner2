@@ -1089,6 +1089,36 @@ a.post-title:focus,
 	.navbar-default .navbar-nav .open .dropdown-menu > li > a{
 		background: #ffffff;
 	}
+	.navbar-collapse{
+		max-height: none;
+	}
+	.navbar-collapse.collapse.in{
+		position: fixed;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		z-index: 1200;
+		padding: 78px 18px 20px;
+		background: rgba(0, 0, 0, 0.9);
+		overflow-y: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+	.navbar-collapse.collapse.in .nav.navbar-nav{
+		float: none;
+		margin: 0;
+	}
+	.navbar-collapse.collapse.in .nav.navbar-nav > li{
+		float: none;
+		margin: 0;
+	}
+	.navbar-collapse.collapse.in .nav.navbar-nav > li > a{
+		color: #ffffff;
+		padding: 12px 10px;
+	}
+	.navbar-collapse.collapse.in .timeliner-top-menu-widget-mobile{
+		margin-top: 16px;
+	}
 
 	.navbar-default .navbar-nav .open .dropdown-menu > li > a:hover, 
 	.navbar-default .navbar-nav .open .dropdown-menu > li > a:focus,
@@ -1146,7 +1176,8 @@ a.post-title:focus,
 		left: auto;
 		right: auto;
 		margin-top: 8px;
-		max-height: 260px;
+		max-height: none;
+		overflow-y: visible;
 		z-index: 1;
 	}
 }

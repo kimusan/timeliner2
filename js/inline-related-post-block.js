@@ -14,6 +14,7 @@
 	var __ = i18n.__;
 	var sprintf = i18n.sprintf;
 	var useSelect = data.useSelect;
+	var useDispatch = data.useDispatch;
 
 	function cleanTitle( post ) {
 		if ( post && post.title && post.title.rendered ) {
@@ -42,6 +43,7 @@
 		edit: function ( props ) {
 			var attributes = props.attributes;
 			var setAttributes = props.setAttributes;
+			var selectBlock = useDispatch( 'core/block-editor' ).selectBlock;
 			var _useState = useState( '' );
 			var postSearch = _useState[ 0 ];
 			var setPostSearch = _useState[ 1 ];
@@ -109,6 +111,9 @@
 			var introText = attributes.introText || __( 'Did you see my post:', 'timeliner' );
 			var blockProps = useBlockProps( {
 				className: 'timeliner-inline-related-post timeliner-inline-related-post--' + ( attributes.variant || 'card' ),
+				onMouseDown: function () {
+					selectBlock( props.clientId );
+				},
 			} );
 
 			var categoryOptions = [
@@ -230,31 +235,35 @@
 						} )
 					)
 				),
-				attributes.postId
-					? createElement(
-						'div',
-						blockProps,
-						selectedMedia && selectedMedia.source_url
-							? createElement( 'img', {
-								className: 'timeliner-inline-related-post__thumb',
-								src: selectedMedia.media_details && selectedMedia.media_details.sizes && selectedMedia.media_details.sizes.thumbnail ? selectedMedia.media_details.sizes.thumbnail.source_url : selectedMedia.source_url,
-								alt: previewTitle || __( 'Selected post image', 'timeliner' ),
-							} )
-							: null,
-						createElement( 'p', { className: 'timeliner-inline-related-post__intro' }, introText ),
-						createElement( 'p', { className: 'timeliner-inline-related-post__link' }, previewTitle || __( 'Selected post title', 'timeliner' ) ),
-						attributes.showExcerpt
-							? createElement( 'p', { className: 'timeliner-inline-related-post__excerpt' }, __( 'Excerpt preview appears on the frontend.', 'timeliner' ) )
-							: null
-					)
-					: createElement(
-						Placeholder,
-						{
-							label: __( 'Inline Related Post', 'timeliner' ),
-							instructions: __( 'Select a post in block settings to show an inline related-post card.', 'timeliner' ),
-						},
-						posts === null ? createElement( Spinner ) : null
-					)
+				createElement(
+					'div',
+					blockProps,
+					attributes.postId
+						? createElement(
+							element.Fragment,
+							null,
+							selectedMedia && selectedMedia.source_url
+								? createElement( 'img', {
+									className: 'timeliner-inline-related-post__thumb',
+									src: selectedMedia.media_details && selectedMedia.media_details.sizes && selectedMedia.media_details.sizes.thumbnail ? selectedMedia.media_details.sizes.thumbnail.source_url : selectedMedia.source_url,
+									alt: previewTitle || __( 'Selected post image', 'timeliner' ),
+								} )
+								: null,
+							createElement( 'p', { className: 'timeliner-inline-related-post__intro' }, introText ),
+							createElement( 'p', { className: 'timeliner-inline-related-post__link' }, previewTitle || __( 'Selected post title', 'timeliner' ) ),
+							attributes.showExcerpt
+								? createElement( 'p', { className: 'timeliner-inline-related-post__excerpt' }, __( 'Excerpt preview appears on the frontend.', 'timeliner' ) )
+								: null
+						)
+						: createElement(
+							Placeholder,
+							{
+								label: __( 'Inline Related Post', 'timeliner' ),
+								instructions: __( 'Select a post in block settings to show an inline related-post card.', 'timeliner' ),
+							},
+							posts === null ? createElement( Spinner ) : null
+						)
+				)
 			);
 		},
 		save: function () {

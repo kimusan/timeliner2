@@ -1100,9 +1100,26 @@ a.post-title:focus,
 		left: 0;
 		z-index: 1200;
 		padding: 78px 18px 20px;
-		background: rgba(0, 0, 0, 0.9);
+		background: rgba(0, 0, 0, 0.78);
+		backdrop-filter: blur(10px);
+		-webkit-backdrop-filter: blur(10px);
 		overflow-y: auto;
 		-webkit-overflow-scrolling: touch;
+	}
+	.timeliner-mobile-menu-close{
+		display: none;
+	}
+	.navbar-collapse.collapse.in .timeliner-mobile-menu-close{
+		display: block;
+		position: fixed;
+		top: 16px;
+		right: 14px;
+		margin: 0;
+		border: 0;
+		padding: 8px;
+		color: #ffffff;
+		background: transparent;
+		z-index: 1210;
 	}
 	.navbar-collapse.collapse.in .nav.navbar-nav{
 		float: none;

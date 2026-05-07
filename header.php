@@ -88,6 +88,10 @@ if( $site_header_inner == 'featured' ){
 					</button>
 					<div class="navbar navbar-default" role="navigation">
 						<div class="collapse navbar-collapse">
+							<button class="navbar-toggle button-white menu timeliner-mobile-menu-close" data-toggle="collapse" data-target=".navbar-collapse">
+								<span class="sr-only"><?php esc_html_e( 'Close menu', 'timeliner' ); ?></span>
+								<i class="fa fa-times fa-2x" aria-hidden="true"></i>
+							</button>
 							<?php
 							if ( ( $locations = get_nav_menu_locations() ) && isset( $locations[ 'top-navigation' ] ) ) {
 								wp_nav_menu( array(

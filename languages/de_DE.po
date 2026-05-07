@@ -2031,3 +2031,6 @@ msgstr "Oben"
 
 msgid "Left"
 msgstr "Links"
+
+msgid "Close menu"
+msgstr "Menü schließen"

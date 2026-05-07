@@ -2031,3 +2031,6 @@ msgstr "Arriba"
 
 msgid "Left"
 msgstr "Izquierda"
+
+msgid "Close menu"
+msgstr "Cerrar menú"

@@ -2032,3 +2032,6 @@ msgstr ""
 
 msgid "Left"
 msgstr ""
+
+msgid "Close menu"
+msgstr ""

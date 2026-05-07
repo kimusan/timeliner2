@@ -2031,3 +2031,6 @@ msgstr "Top"
 
 msgid "Left"
 msgstr "Venstre"
+
+msgid "Close menu"
+msgstr "Luk menu"

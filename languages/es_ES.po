@@ -2109,3 +2109,18 @@ msgstr "Mostrar casilla \"No volver a mostrar\""
 
 msgid "Do not show this again"
 msgstr "No volver a mostrar esto"
+
+msgid "Popup Background Color"
+msgstr "Color de fondo del popup"
+
+msgid "Popup Border Color"
+msgstr "Color de borde del popup"
+
+msgid "Popup Text Color"
+msgstr "Color de texto del popup"
+
+msgid "Popup Width (Desktop, px)"
+msgstr "Ancho del popup (Escritorio, px)"
+
+msgid "260 to 720"
+msgstr "260 a 720"

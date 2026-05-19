@@ -2109,3 +2109,18 @@ msgstr "Checkbox \"Nicht erneut anzeigen\" anzeigen"
 
 msgid "Do not show this again"
 msgstr "Nicht erneut anzeigen"
+
+msgid "Popup Background Color"
+msgstr "Popup-Hintergrundfarbe"
+
+msgid "Popup Border Color"
+msgstr "Popup-Rahmenfarbe"
+
+msgid "Popup Text Color"
+msgstr "Popup-Textfarbe"
+
+msgid "Popup Width (Desktop, px)"
+msgstr "Popup-Breite (Desktop, px)"
+
+msgid "260 to 720"
+msgstr "260 bis 720"

@@ -2109,3 +2109,18 @@ msgstr "Vis afkrydsningsfeltet \"Vis ikke igen\""
 
 msgid "Do not show this again"
 msgstr "Vis ikke dette igen"
+
+msgid "Popup Background Color"
+msgstr "Popup-baggrundsfarve"
+
+msgid "Popup Border Color"
+msgstr "Popup-kantfarve"
+
+msgid "Popup Text Color"
+msgstr "Popup-tekstfarve"
+
+msgid "Popup Width (Desktop, px)"
+msgstr "Popup-bredde (desktop, px)"
+
+msgid "260 to 720"
+msgstr "260 til 720"

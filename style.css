@@ -1837,15 +1837,19 @@ a img.aligncenter {
 }
 
 .timeliner-slidein-popup{
+	--timeliner-popup-bg: rgba(0, 0, 0, 0.86);
+	--timeliner-popup-border: rgba(255, 255, 255, 0.24);
+	--timeliner-popup-text: #ffffff;
+	--timeliner-popup-width: 360px;
 	position: fixed;
 	right: 18px;
 	bottom: 18px;
-	width: 360px;
+	width: var(--timeliner-popup-width);
 	max-width: calc(100vw - 24px);
-	background: rgba(0, 0, 0, 0.86);
-	color: #ffffff;
+	background: var(--timeliner-popup-bg);
+	color: var(--timeliner-popup-text);
 	border-radius: 12px;
-	border: 1px solid rgba(255, 255, 255, 0.24);
+	border: 1px solid var(--timeliner-popup-border);
 	box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
 	padding: 16px 14px 14px;
 	z-index: 6500;
@@ -1869,13 +1873,13 @@ a img.aligncenter {
 	padding: 2px 6px;
 	font-size: 28px;
 	line-height: 1;
-	color: #ffffff;
+	color: var(--timeliner-popup-text);
 	background: transparent;
 	cursor: pointer;
 }
 
 .timeliner-slidein-popup-inner p{
-	color: rgba(255, 255, 255, 0.94);
+	color: var(--timeliner-popup-text);
 }
 
 .timeliner-slidein-popup .widget{
@@ -1891,7 +1895,7 @@ a img.aligncenter {
 
 .timeliner-slidein-popup .timeliner-slidein-popup-title,
 .timeliner-slidein-popup .widget-title{
-	color: #ffffff;
+	color: var(--timeliner-popup-text);
 	margin-right: 26px;
 }
 
@@ -1901,7 +1905,7 @@ a img.aligncenter {
 	gap: 8px;
 	margin-top: 12px;
 	font-size: 13px;
-	color: rgba(255, 255, 255, 0.92);
+	color: var(--timeliner-popup-text);
 }
 
 .timeliner-slidein-popup-optout input{

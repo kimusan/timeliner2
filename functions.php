@@ -1275,6 +1275,10 @@ function timeliner_scripts_styles(){
 				'triggerMode' => in_array( timeliner_get_option( 'popup_slidein_trigger_mode' ), array( 'delay', 'scroll', 'exit_intent' ), true ) ? timeliner_get_option( 'popup_slidein_trigger_mode' ) : 'delay',
 				'scrollPercent' => max( 10, min( 95, absint( timeliner_get_option( 'popup_slidein_scroll_percent' ) ) ) ),
 				'exitIntentSensitivity' => max( 0, min( 80, absint( timeliner_get_option( 'popup_slidein_exit_intent_sensitivity' ) ) ) ),
+				'desktopWidth' => max( 260, min( 720, absint( timeliner_get_option( 'popup_slidein_desktop_width' ) ) ) ),
+				'bgColor' => sanitize_hex_color( (string) timeliner_get_option( 'popup_slidein_bg_color' ) ),
+				'borderColor' => sanitize_hex_color( (string) timeliner_get_option( 'popup_slidein_border_color' ) ),
+				'textColor' => sanitize_hex_color( (string) timeliner_get_option( 'popup_slidein_text_color' ) ),
 			),
 		)
 	);

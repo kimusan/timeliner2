@@ -95,6 +95,10 @@ function timeliner_default_options() {
 		'popup_slidein_scroll_percent' => '45',
 		'popup_slidein_exit_intent_sensitivity' => '24',
 		'popup_slidein_show_dont_show_checkbox' => '1',
+		'popup_slidein_desktop_width' => '360',
+		'popup_slidein_bg_color' => '#000000',
+		'popup_slidein_border_color' => '#ffffff',
+		'popup_slidein_text_color' => '#ffffff',
 		'image_loading_mode' => 'lazy',
 		'image_decoding_mode' => 'async',
 			'image_fetchpriority_mode' => 'high_first',
@@ -229,6 +233,15 @@ function timeliner_sanitize_options( $input ) {
 					break;
 				case 'popup_slidein_exit_intent_sensitivity':
 					$output[ $key ] = (string) max( 0, min( 80, absint( $value ) ) );
+					break;
+				case 'popup_slidein_desktop_width':
+					$output[ $key ] = (string) max( 260, min( 720, absint( $value ) ) );
+					break;
+				case 'popup_slidein_bg_color':
+				case 'popup_slidein_border_color':
+				case 'popup_slidein_text_color':
+					$sanitized_popup_color = sanitize_hex_color( $value );
+					$output[ $key ] = $sanitized_popup_color ? $sanitized_popup_color : $default_value;
 					break;
 				case 'timeline_navigation_mode':
 					$output[ $key ] = in_array( $value, array( 'load_more', 'pagination' ), true ) ? $value : 'load_more';
@@ -946,6 +959,27 @@ function timeliner_option_tabs() {
 						'label' => __( 'Dismiss Timeout (days)', 'timeliner' ),
 						'type' => 'number',
 						'description' => __( '1 to 365', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_slidein_desktop_width',
+						'label' => __( 'Popup Width (Desktop, px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '260 to 720', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_slidein_bg_color',
+						'label' => __( 'Popup Background Color', 'timeliner' ),
+						'type' => 'color',
+					),
+					array(
+						'id' => 'popup_slidein_border_color',
+						'label' => __( 'Popup Border Color', 'timeliner' ),
+						'type' => 'color',
+					),
+					array(
+						'id' => 'popup_slidein_text_color',
+						'label' => __( 'Popup Text Color', 'timeliner' ),
+						'type' => 'color',
 					),
 					array(
 						'id' => 'popup_slidein_content_version',

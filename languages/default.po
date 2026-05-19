@@ -2110,3 +2110,18 @@ msgstr ""
 
 msgid "Do not show this again"
 msgstr ""
+
+msgid "Popup Background Color"
+msgstr ""
+
+msgid "Popup Border Color"
+msgstr ""
+
+msgid "Popup Text Color"
+msgstr ""
+
+msgid "Popup Width (Desktop, px)"
+msgstr ""
+
+msgid "260 to 720"
+msgstr ""

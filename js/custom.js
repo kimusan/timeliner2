@@ -389,6 +389,10 @@ jQuery(document).ready(function($){
 		var triggerMode = popupData.triggerMode || 'delay';
 		var deviceTarget = popupData.deviceTarget || 'both';
 		var scrollPercent = parseInt( popupData.scrollPercent, 10 ) || 45;
+		var desktopWidth = parseInt( popupData.desktopWidth, 10 ) || 360;
+		var bgColor = popupData.bgColor || '#000000';
+		var borderColor = popupData.borderColor || '#ffffff';
+		var textColor = popupData.textColor || '#ffffff';
 		var exitIntentSensitivity = parseInt( popupData.exitIntentSensitivity, 10 );
 		if( isNaN( exitIntentSensitivity ) ){
 			exitIntentSensitivity = 24;
@@ -396,6 +400,17 @@ jQuery(document).ready(function($){
 		var storageKey = 'timeliner_slidein_popup_state';
 		var now = Date.now();
 		var shownOnce = false;
+
+		if( desktopWidth < 260 ){
+			desktopWidth = 260;
+		}
+		if( desktopWidth > 720 ){
+			desktopWidth = 720;
+		}
+		popup.style.setProperty('--timeliner-popup-width', desktopWidth + 'px');
+		popup.style.setProperty('--timeliner-popup-bg', bgColor);
+		popup.style.setProperty('--timeliner-popup-border', borderColor);
+		popup.style.setProperty('--timeliner-popup-text', textColor);
 
 		function readState(){
 			try{

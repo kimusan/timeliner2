@@ -128,11 +128,12 @@ function timeliner_widgets_init(){
 	register_sidebar(array(
 		'name' => __('Slide-in Popup', 'timeliner') ,
 		'id' => 'slide-in-popup',
-		'before_widget' => '<div class="timeliner-slidein-popup-widget %2$s" >',
-		'after_widget' => '</div>',
+		'before_widget' => '<section id="%1$s" class="timeliner-slidein-popup-widget widget %2$s">',
+		'after_widget' => '</section>',
 		'before_title' => '<h6 class="timeliner-slidein-popup-title">',
 		'after_title' => '</h6>',
-		'description' => __('Widget area shown in the front-page slide-in popup.', 'timeliner')
+		'description' => __('Widget area shown in the front-page slide-in popup.', 'timeliner'),
+		'show_in_rest' => true,
 	));			
 }
 

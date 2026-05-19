@@ -2034,3 +2034,36 @@ msgstr "Izquierda"
 
 msgid "Close menu"
 msgstr "Cerrar menú"
+
+msgid "Slide-in Popup"
+msgstr "Popup deslizante"
+
+msgid "Widget area shown in the front-page slide-in popup."
+msgstr "Área de widgets mostrada en el popup deslizante de la portada."
+
+msgid "Close popup"
+msgstr "Cerrar popup"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Enable Front Page Slide-in Popup"
+msgstr "Activar popup deslizante en portada"
+
+msgid "Popup Delay (seconds)"
+msgstr "Retraso del popup (segundos)"
+
+msgid "Dismiss Timeout (days)"
+msgstr "Tiempo de ocultación (días)"
+
+msgid "Content Version Key"
+msgstr "Clave de versión de contenido"
+
+msgid "Change this value when popup content changes to show it again immediately."
+msgstr "Cambia este valor cuando cambie el contenido del popup para mostrarlo de nuevo inmediatamente."
+
+msgid "Widget Area"
+msgstr "Área de widgets"
+
+msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
+msgstr "Añade widgets en Apariencia > Widgets dentro del área \"Popup deslizante\"."

@@ -2034,3 +2034,36 @@ msgstr "Links"
 
 msgid "Close menu"
 msgstr "Menü schließen"
+
+msgid "Slide-in Popup"
+msgstr "Slide-in-Popup"
+
+msgid "Widget area shown in the front-page slide-in popup."
+msgstr "Widget-Bereich, der im Slide-in-Popup der Startseite angezeigt wird."
+
+msgid "Close popup"
+msgstr "Popup schließen"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Enable Front Page Slide-in Popup"
+msgstr "Slide-in-Popup auf der Startseite aktivieren"
+
+msgid "Popup Delay (seconds)"
+msgstr "Popup-Verzögerung (Sekunden)"
+
+msgid "Dismiss Timeout (days)"
+msgstr "Ausblend-Timeout (Tage)"
+
+msgid "Content Version Key"
+msgstr "Inhaltsversionsschlüssel"
+
+msgid "Change this value when popup content changes to show it again immediately."
+msgstr "Ändere diesen Wert, wenn sich der Popup-Inhalt ändert, damit es sofort wieder angezeigt wird."
+
+msgid "Widget Area"
+msgstr "Widget-Bereich"
+
+msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
+msgstr "Füge Widgets unter Design > Widgets im Bereich \"Slide-in-Popup\" hinzu."

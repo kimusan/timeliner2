@@ -2035,3 +2035,36 @@ msgstr ""
 
 msgid "Close menu"
 msgstr ""
+
+msgid "Slide-in Popup"
+msgstr ""
+
+msgid "Widget area shown in the front-page slide-in popup."
+msgstr ""
+
+msgid "Close popup"
+msgstr ""
+
+msgid "Popup"
+msgstr ""
+
+msgid "Enable Front Page Slide-in Popup"
+msgstr ""
+
+msgid "Popup Delay (seconds)"
+msgstr ""
+
+msgid "Dismiss Timeout (days)"
+msgstr ""
+
+msgid "Content Version Key"
+msgstr ""
+
+msgid "Change this value when popup content changes to show it again immediately."
+msgstr ""
+
+msgid "Widget Area"
+msgstr ""
+
+msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
+msgstr ""

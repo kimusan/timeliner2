@@ -86,6 +86,10 @@ function timeliner_default_options() {
 		'performance_disable_gallery_assets' => '0',
 		'performance_disable_slider_assets' => '0',
 		'performance_preload_key_images' => '0',
+		'popup_slidein_enable' => '0',
+		'popup_slidein_delay_seconds' => '12',
+		'popup_slidein_dismiss_days' => '30',
+		'popup_slidein_content_version' => 'v1',
 		'image_loading_mode' => 'lazy',
 		'image_decoding_mode' => 'async',
 			'image_fetchpriority_mode' => 'high_first',
@@ -152,8 +156,9 @@ function timeliner_sanitize_options( $input ) {
 		'performance_disable_preloader',
 		'performance_optimize_asset_loading',
 		'performance_disable_gallery_assets',
-			'performance_disable_slider_assets',
+		'performance_disable_slider_assets',
 			'performance_preload_key_images',
+			'popup_slidein_enable',
 			'timeline_enable_year_filter',
 			'related_enable_on_single',
 		);
@@ -196,6 +201,16 @@ function timeliner_sanitize_options( $input ) {
 				break;
 				case 'image_skip_lazy_first_count':
 					$output[ $key ] = (string) max( 0, min( 5, absint( $value ) ) );
+					break;
+				case 'popup_slidein_delay_seconds':
+					$output[ $key ] = (string) max( 1, min( 120, absint( $value ) ) );
+					break;
+				case 'popup_slidein_dismiss_days':
+					$output[ $key ] = (string) max( 1, min( 365, absint( $value ) ) );
+					break;
+				case 'popup_slidein_content_version':
+					$sanitized_version = sanitize_key( $value );
+					$output[ $key ] = '' !== $sanitized_version ? $sanitized_version : 'v1';
 					break;
 				case 'timeline_navigation_mode':
 					$output[ $key ] = in_array( $value, array( 'load_more', 'pagination' ), true ) ? $value : 'load_more';
@@ -859,6 +874,40 @@ function timeliner_option_tabs() {
 						'label' => __( 'Related Section Heading', 'timeliner' ),
 						'type' => 'text',
 						'description' => __( 'Leave empty to use default heading.', 'timeliner' ),
+					),
+				),
+			),
+			'popup' => array(
+				'title' => __( 'Popup', 'timeliner' ),
+				'fields' => array(
+					array(
+						'id' => 'popup_slidein_enable',
+						'label' => __( 'Enable Front Page Slide-in Popup', 'timeliner' ),
+						'type' => 'checkbox',
+					),
+					array(
+						'id' => 'popup_slidein_delay_seconds',
+						'label' => __( 'Popup Delay (seconds)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '1 to 120', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_slidein_dismiss_days',
+						'label' => __( 'Dismiss Timeout (days)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '1 to 365', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_slidein_content_version',
+						'label' => __( 'Content Version Key', 'timeliner' ),
+						'type' => 'text',
+						'description' => __( 'Change this value when popup content changes to show it again immediately.', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_widget_hint',
+						'label' => __( 'Widget Area', 'timeliner' ),
+						'type' => 'info',
+						'content' => __( 'Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area.', 'timeliner' ),
 					),
 				),
 			),

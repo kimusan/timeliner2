@@ -2034,3 +2034,36 @@ msgstr "Venstre"
 
 msgid "Close menu"
 msgstr "Luk menu"
+
+msgid "Slide-in Popup"
+msgstr "Slide-ind popup"
+
+msgid "Widget area shown in the front-page slide-in popup."
+msgstr "Widgetområde vist i slide-ind popup på forsiden."
+
+msgid "Close popup"
+msgstr "Luk popup"
+
+msgid "Popup"
+msgstr "Popup"
+
+msgid "Enable Front Page Slide-in Popup"
+msgstr "Aktivér slide-ind popup på forsiden"
+
+msgid "Popup Delay (seconds)"
+msgstr "Popup-forsinkelse (sekunder)"
+
+msgid "Dismiss Timeout (days)"
+msgstr "Skjul-timeout (dage)"
+
+msgid "Content Version Key"
+msgstr "Nøgle for indholdsversion"
+
+msgid "Change this value when popup content changes to show it again immediately."
+msgstr "Skift denne værdi når popup-indholdet ændres for at vise den igen med det samme."
+
+msgid "Widget Area"
+msgstr "Widgetområde"
+
+msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
+msgstr "Tilføj widgets under Udseende > Widgets i området \"Slide-ind popup\"."

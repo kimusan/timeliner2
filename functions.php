@@ -123,6 +123,16 @@ function timeliner_widgets_init(){
 		'before_title' => '<span class="screen-reader-text">',
 		'after_title' => '</span>',
 		'description' => __('Appears on the right side of the top menu bar.', 'timeliner')
+	));
+
+	register_sidebar(array(
+		'name' => __('Slide-in Popup', 'timeliner') ,
+		'id' => 'slide-in-popup',
+		'before_widget' => '<div class="timeliner-slidein-popup-widget %2$s" >',
+		'after_widget' => '</div>',
+		'before_title' => '<h6 class="timeliner-slidein-popup-title">',
+		'after_title' => '</h6>',
+		'description' => __('Widget area shown in the front-page slide-in popup.', 'timeliner')
 	));			
 }
 
@@ -1255,11 +1265,42 @@ function timeliner_scripts_styles(){
 				'typeMore' => __( 'Type at least %d characters to search.', 'timeliner' ),
 				'error' => __( 'Search is temporarily unavailable. Please try again.', 'timeliner' ),
 			),
+			'slideInPopup' => array(
+				'enabled' => timeliner_option_enabled( 'popup_slidein_enable' ) ? '1' : '0',
+				'delaySeconds' => max( 1, min( 120, absint( timeliner_get_option( 'popup_slidein_delay_seconds' ) ) ) ),
+				'dismissDays' => max( 1, min( 365, absint( timeliner_get_option( 'popup_slidein_dismiss_days' ) ) ) ),
+				'version' => sanitize_key( (string) timeliner_get_option( 'popup_slidein_content_version' ) ),
+			),
 		)
 	);
 
 }
 add_action('wp_enqueue_scripts', 'timeliner_scripts_styles', 2);
+
+function timeliner_render_slidein_popup() {
+	if ( ! timeliner_option_enabled( 'popup_slidein_enable' ) ) {
+		return;
+	}
+
+	if ( ! is_front_page() && ! is_home() ) {
+		return;
+	}
+
+	if ( ! is_active_sidebar( 'slide-in-popup' ) ) {
+		return;
+	}
+	?>
+	<div id="timeliner-slidein-popup" class="timeliner-slidein-popup" aria-hidden="true" hidden>
+		<button type="button" class="timeliner-slidein-popup-close" aria-label="<?php echo esc_attr__( 'Close popup', 'timeliner' ); ?>">
+			<span aria-hidden="true">&times;</span>
+		</button>
+		<div class="timeliner-slidein-popup-inner">
+			<?php dynamic_sidebar( 'slide-in-popup' ); ?>
+		</div>
+	</div>
+	<?php
+}
+add_action( 'wp_footer', 'timeliner_render_slidein_popup', 25 );
 
 function timeliner_add_main_style(){
 	wp_enqueue_style(

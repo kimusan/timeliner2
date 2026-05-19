@@ -366,6 +366,104 @@ jQuery(document).ready(function($){
 
 	initLiveSearchWidgets();
 
+	function initSlideInPopup(){
+		var popupData = ( window.timelinerData && window.timelinerData.slideInPopup ) ? window.timelinerData.slideInPopup : null;
+		if( !popupData || popupData.enabled !== '1' ){
+			return;
+		}
+
+		var popup = document.getElementById('timeliner-slidein-popup');
+		if( !popup ){
+			return;
+		}
+
+		var delaySeconds = parseInt( popupData.delaySeconds, 10 );
+		if( !delaySeconds || delaySeconds < 1 ){
+			delaySeconds = 12;
+		}
+		var dismissDays = parseInt( popupData.dismissDays, 10 );
+		if( !dismissDays || dismissDays < 1 ){
+			dismissDays = 30;
+		}
+		var version = popupData.version || 'v1';
+		var storageKey = 'timeliner_slidein_popup_state';
+		var now = Date.now();
+
+		function readState(){
+			try{
+				var raw = window.localStorage.getItem(storageKey);
+				if( !raw ){
+					return null;
+				}
+				return JSON.parse(raw);
+			}
+			catch(_e){
+				return null;
+			}
+		}
+
+		function writeState(reason){
+			try{
+				window.localStorage.setItem(storageKey, JSON.stringify({
+					version: version,
+					reason: reason || 'dismissed',
+					timestamp: Date.now()
+				}));
+			}
+			catch(_e){
+				// Ignore storage errors and allow popup to reappear.
+			}
+		}
+
+		function shouldShowPopup(){
+			var state = readState();
+			if( !state || !state.timestamp ){
+				return true;
+			}
+			if( state.version !== version ){
+				return true;
+			}
+			var maxAgeMs = dismissDays * 24 * 60 * 60 * 1000;
+			return ( now - state.timestamp ) >= maxAgeMs;
+		}
+
+		function hidePopup(reason){
+			popup.classList.remove('is-visible');
+			popup.setAttribute('aria-hidden', 'true');
+			popup.setAttribute('hidden', 'hidden');
+			writeState(reason || 'closed');
+		}
+
+		function showPopup(){
+			popup.removeAttribute('hidden');
+			popup.setAttribute('aria-hidden', 'false');
+			setTimeout(function(){
+				popup.classList.add('is-visible');
+			}, 20);
+		}
+
+		var closeBtn = popup.querySelector('.timeliner-slidein-popup-close');
+		if( closeBtn ){
+			closeBtn.addEventListener('click', function(){
+				hidePopup('close_button');
+			});
+		}
+
+		$(popup).on('submit', 'form', function(){
+			hidePopup('form_submit');
+		});
+
+		$(popup).on('click', '.subscribe, .send-contact, .submit_form', function(){
+			hidePopup('action_click');
+		});
+
+		if( shouldShowPopup() ){
+			setTimeout(showPopup, delaySeconds * 1000);
+		}
+	}
+
+	initSlideInPopup();
+
 	/* SUBMIT FORMS */
 	$('.submit_form').click(function(){
 		$(this).parents('form').submit();

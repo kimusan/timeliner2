@@ -1836,6 +1836,75 @@ a img.aligncenter {
 	max-width: 100%;
 }
 
+.timeliner-slidein-popup{
+	position: fixed;
+	right: 18px;
+	bottom: 18px;
+	width: 360px;
+	max-width: calc(100vw - 24px);
+	background: rgba(0, 0, 0, 0.86);
+	color: #ffffff;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, 0.24);
+	box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35);
+	padding: 16px 14px 14px;
+	z-index: 6500;
+	opacity: 0;
+	transform: translate3d(0, 28px, 0);
+	pointer-events: none;
+	transition: opacity 0.26s ease, transform 0.26s ease;
+}
+
+.timeliner-slidein-popup.is-visible{
+	opacity: 1;
+	transform: translate3d(0, 0, 0);
+	pointer-events: auto;
+}
+
+.timeliner-slidein-popup-close{
+	position: absolute;
+	top: 6px;
+	right: 8px;
+	border: 0;
+	padding: 2px 6px;
+	font-size: 28px;
+	line-height: 1;
+	color: #ffffff;
+	background: transparent;
+	cursor: pointer;
+}
+
+.timeliner-slidein-popup-inner p{
+	color: rgba(255, 255, 255, 0.94);
+}
+
+.timeliner-slidein-popup .widget{
+	background: transparent;
+	box-shadow: none;
+	border: 0;
+	margin: 0;
+}
+
+.timeliner-slidein-popup .widget + .widget{
+	margin-top: 10px;
+}
+
+.timeliner-slidein-popup .timeliner-slidein-popup-title,
+.timeliner-slidein-popup .widget-title{
+	color: #ffffff;
+	margin-right: 26px;
+}
+
+@media only screen and (max-width: 768px){
+	.timeliner-slidein-popup{
+		right: 12px;
+		left: 12px;
+		bottom: 12px;
+		width: auto;
+		max-width: none;
+	}
+}
+
 .alert{
 	border-radius: 0px;
 	-moz-border-radius: 0px;

@@ -386,8 +386,16 @@ jQuery(document).ready(function($){
 			dismissDays = 30;
 		}
 		var version = popupData.version || 'v1';
+		var triggerMode = popupData.triggerMode || 'delay';
+		var deviceTarget = popupData.deviceTarget || 'both';
+		var scrollPercent = parseInt( popupData.scrollPercent, 10 ) || 45;
+		var exitIntentSensitivity = parseInt( popupData.exitIntentSensitivity, 10 );
+		if( isNaN( exitIntentSensitivity ) ){
+			exitIntentSensitivity = 24;
+		}
 		var storageKey = 'timeliner_slidein_popup_state';
 		var now = Date.now();
+		var shownOnce = false;
 
 		function readState(){
 			try{
@@ -435,6 +443,10 @@ jQuery(document).ready(function($){
 		}
 
 		function showPopup(){
+			if( shownOnce ){
+				return;
+			}
+			shownOnce = true;
 			popup.removeAttribute('hidden');
 			popup.setAttribute('aria-hidden', 'false');
 			setTimeout(function(){
@@ -445,7 +457,8 @@ jQuery(document).ready(function($){
 		var closeBtn = popup.querySelector('.timeliner-slidein-popup-close');
 		if( closeBtn ){
 			closeBtn.addEventListener('click', function(){
-				hidePopup('close_button');
+				var optOutInput = popup.querySelector('.timeliner-slidein-popup-optout-input');
+				hidePopup( optOutInput && optOutInput.checked ? 'optout_close' : 'close_button' );
 			});
 		}
 
@@ -457,8 +470,65 @@ jQuery(document).ready(function($){
 			hidePopup('action_click');
 		});
 
-		if( shouldShowPopup() ){
-			setTimeout(showPopup, delaySeconds * 1000);
+		$(popup).on('change', '.timeliner-slidein-popup-optout-input', function(){
+			if( this.checked ){
+				hidePopup('optout_checkbox');
+			}
+		});
+
+		function isDeviceAllowed(){
+			var mobile = $(window).width() <= 768;
+			if( deviceTarget === 'desktop' && mobile ){
+				return false;
+			}
+			if( deviceTarget === 'mobile' && !mobile ){
+				return false;
+			}
+			return true;
+		}
+
+		function bindScrollTrigger(){
+			var triggered = false;
+			$(window).on('scroll.timelinerPopup', function(){
+				if( triggered || shownOnce ){
+					return;
+				}
+				var docHeight = $(document).height() - $(window).height();
+				if( docHeight <= 0 ){
+					return;
+				}
+				var current = $(window).scrollTop();
+				var currentPercent = ( current / docHeight ) * 100;
+				if( currentPercent >= scrollPercent ){
+					triggered = true;
+					showPopup();
+				}
+			});
+		}
+
+		function bindExitIntentTrigger(){
+			var triggered = false;
+			$(document).on('mouseleave.timelinerPopup', function(e){
+				if( triggered || shownOnce ){
+					return;
+				}
+				if( typeof e.clientY === 'number' && e.clientY <= exitIntentSensitivity ){
+					triggered = true;
+					showPopup();
+				}
+			});
+		}
+
+		if( shouldShowPopup() && isDeviceAllowed() ){
+			if( triggerMode === 'scroll' ){
+				bindScrollTrigger();
+			}
+			else if( triggerMode === 'exit_intent' ){
+				bindExitIntentTrigger();
+			}
+			else{
+				setTimeout(showPopup, delaySeconds * 1000);
+			}
 		}
 	}
 

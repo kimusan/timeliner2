@@ -1270,6 +1270,10 @@ function timeliner_scripts_styles(){
 				'delaySeconds' => max( 1, min( 120, absint( timeliner_get_option( 'popup_slidein_delay_seconds' ) ) ) ),
 				'dismissDays' => max( 1, min( 365, absint( timeliner_get_option( 'popup_slidein_dismiss_days' ) ) ) ),
 				'version' => sanitize_key( (string) timeliner_get_option( 'popup_slidein_content_version' ) ),
+				'deviceTarget' => in_array( timeliner_get_option( 'popup_slidein_device_target' ), array( 'both', 'desktop', 'mobile' ), true ) ? timeliner_get_option( 'popup_slidein_device_target' ) : 'both',
+				'triggerMode' => in_array( timeliner_get_option( 'popup_slidein_trigger_mode' ), array( 'delay', 'scroll', 'exit_intent' ), true ) ? timeliner_get_option( 'popup_slidein_trigger_mode' ) : 'delay',
+				'scrollPercent' => max( 10, min( 95, absint( timeliner_get_option( 'popup_slidein_scroll_percent' ) ) ) ),
+				'exitIntentSensitivity' => max( 0, min( 80, absint( timeliner_get_option( 'popup_slidein_exit_intent_sensitivity' ) ) ) ),
 			),
 		)
 	);
@@ -1296,6 +1300,12 @@ function timeliner_render_slidein_popup() {
 		</button>
 		<div class="timeliner-slidein-popup-inner">
 			<?php dynamic_sidebar( 'slide-in-popup' ); ?>
+			<?php if ( timeliner_option_enabled( 'popup_slidein_show_dont_show_checkbox' ) ) : ?>
+				<label class="timeliner-slidein-popup-optout">
+					<input type="checkbox" class="timeliner-slidein-popup-optout-input" value="1" />
+					<span><?php echo esc_html__( 'Do not show this again', 'timeliner' ); ?></span>
+				</label>
+			<?php endif; ?>
 		</div>
 	</div>
 	<?php

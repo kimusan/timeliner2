@@ -90,6 +90,11 @@ function timeliner_default_options() {
 		'popup_slidein_delay_seconds' => '12',
 		'popup_slidein_dismiss_days' => '30',
 		'popup_slidein_content_version' => 'v1',
+		'popup_slidein_device_target' => 'both',
+		'popup_slidein_trigger_mode' => 'delay',
+		'popup_slidein_scroll_percent' => '45',
+		'popup_slidein_exit_intent_sensitivity' => '24',
+		'popup_slidein_show_dont_show_checkbox' => '1',
 		'image_loading_mode' => 'lazy',
 		'image_decoding_mode' => 'async',
 			'image_fetchpriority_mode' => 'high_first',
@@ -159,6 +164,7 @@ function timeliner_sanitize_options( $input ) {
 		'performance_disable_slider_assets',
 			'performance_preload_key_images',
 			'popup_slidein_enable',
+			'popup_slidein_show_dont_show_checkbox',
 			'timeline_enable_year_filter',
 			'related_enable_on_single',
 		);
@@ -211,6 +217,18 @@ function timeliner_sanitize_options( $input ) {
 				case 'popup_slidein_content_version':
 					$sanitized_version = sanitize_key( $value );
 					$output[ $key ] = '' !== $sanitized_version ? $sanitized_version : 'v1';
+					break;
+				case 'popup_slidein_device_target':
+					$output[ $key ] = in_array( $value, array( 'both', 'desktop', 'mobile' ), true ) ? $value : 'both';
+					break;
+				case 'popup_slidein_trigger_mode':
+					$output[ $key ] = in_array( $value, array( 'delay', 'scroll', 'exit_intent' ), true ) ? $value : 'delay';
+					break;
+				case 'popup_slidein_scroll_percent':
+					$output[ $key ] = (string) max( 10, min( 95, absint( $value ) ) );
+					break;
+				case 'popup_slidein_exit_intent_sensitivity':
+					$output[ $key ] = (string) max( 0, min( 80, absint( $value ) ) );
 					break;
 				case 'timeline_navigation_mode':
 					$output[ $key ] = in_array( $value, array( 'load_more', 'pagination' ), true ) ? $value : 'load_more';
@@ -892,6 +910,38 @@ function timeliner_option_tabs() {
 						'description' => __( '1 to 120', 'timeliner' ),
 					),
 					array(
+						'id' => 'popup_slidein_device_target',
+						'label' => __( 'Device Target', 'timeliner' ),
+						'type' => 'select',
+						'options' => array(
+							'both' => __( 'Desktop and Mobile', 'timeliner' ),
+							'desktop' => __( 'Desktop Only', 'timeliner' ),
+							'mobile' => __( 'Mobile Only', 'timeliner' ),
+						),
+					),
+					array(
+						'id' => 'popup_slidein_trigger_mode',
+						'label' => __( 'Trigger Mode', 'timeliner' ),
+						'type' => 'select',
+						'options' => array(
+							'delay' => __( 'Time Delay', 'timeliner' ),
+							'scroll' => __( 'Scroll Depth', 'timeliner' ),
+							'exit_intent' => __( 'Exit Intent', 'timeliner' ),
+						),
+					),
+					array(
+						'id' => 'popup_slidein_scroll_percent',
+						'label' => __( 'Scroll Trigger (%)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '10 to 95', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_slidein_exit_intent_sensitivity',
+						'label' => __( 'Exit Intent Top Zone (px)', 'timeliner' ),
+						'type' => 'number',
+						'description' => __( '0 to 80', 'timeliner' ),
+					),
+					array(
 						'id' => 'popup_slidein_dismiss_days',
 						'label' => __( 'Dismiss Timeout (days)', 'timeliner' ),
 						'type' => 'number',
@@ -908,6 +958,11 @@ function timeliner_option_tabs() {
 						'label' => __( 'Widget Area', 'timeliner' ),
 						'type' => 'info',
 						'content' => __( 'Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area.', 'timeliner' ),
+					),
+					array(
+						'id' => 'popup_slidein_show_dont_show_checkbox',
+						'label' => __( 'Show \"Do not show again\" checkbox', 'timeliner' ),
+						'type' => 'checkbox',
 					),
 				),
 			),

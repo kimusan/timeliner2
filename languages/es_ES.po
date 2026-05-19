@@ -2067,3 +2067,45 @@ msgstr "Área de widgets"
 
 msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
 msgstr "Añade widgets en Apariencia > Widgets dentro del área \"Popup deslizante\"."
+
+msgid "Device Target"
+msgstr "Objetivo de dispositivo"
+
+msgid "Desktop and Mobile"
+msgstr "Escritorio y móvil"
+
+msgid "Desktop Only"
+msgstr "Solo escritorio"
+
+msgid "Mobile Only"
+msgstr "Solo móvil"
+
+msgid "Trigger Mode"
+msgstr "Modo de activación"
+
+msgid "Time Delay"
+msgstr "Retraso temporal"
+
+msgid "Scroll Depth"
+msgstr "Profundidad de scroll"
+
+msgid "Exit Intent"
+msgstr "Intención de salida"
+
+msgid "Scroll Trigger (%)"
+msgstr "Activador por scroll (%)"
+
+msgid "10 to 95"
+msgstr "10 a 95"
+
+msgid "Exit Intent Top Zone (px)"
+msgstr "Zona superior de intención de salida (px)"
+
+msgid "0 to 80"
+msgstr "0 a 80"
+
+msgid "Show \"Do not show again\" checkbox"
+msgstr "Mostrar casilla \"No volver a mostrar\""
+
+msgid "Do not show this again"
+msgstr "No volver a mostrar esto"

@@ -2068,3 +2068,45 @@ msgstr ""
 
 msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
 msgstr ""
+
+msgid "Device Target"
+msgstr ""
+
+msgid "Desktop and Mobile"
+msgstr ""
+
+msgid "Desktop Only"
+msgstr ""
+
+msgid "Mobile Only"
+msgstr ""
+
+msgid "Trigger Mode"
+msgstr ""
+
+msgid "Time Delay"
+msgstr ""
+
+msgid "Scroll Depth"
+msgstr ""
+
+msgid "Exit Intent"
+msgstr ""
+
+msgid "Scroll Trigger (%)"
+msgstr ""
+
+msgid "10 to 95"
+msgstr ""
+
+msgid "Exit Intent Top Zone (px)"
+msgstr ""
+
+msgid "0 to 80"
+msgstr ""
+
+msgid "Show \"Do not show again\" checkbox"
+msgstr ""
+
+msgid "Do not show this again"
+msgstr ""

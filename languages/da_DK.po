@@ -2067,3 +2067,45 @@ msgstr "Widgetområde"
 
 msgid "Add widgets under Appearance > Widgets in the \"Slide-in Popup\" area."
 msgstr "Tilføj widgets under Udseende > Widgets i området \"Slide-ind popup\"."
+
+msgid "Device Target"
+msgstr "Målenhed"
+
+msgid "Desktop and Mobile"
+msgstr "Desktop og mobil"
+
+msgid "Desktop Only"
+msgstr "Kun desktop"
+
+msgid "Mobile Only"
+msgstr "Kun mobil"
+
+msgid "Trigger Mode"
+msgstr "Trigger-tilstand"
+
+msgid "Time Delay"
+msgstr "Tidsforsinkelse"
+
+msgid "Scroll Depth"
+msgstr "Scroll-dybde"
+
+msgid "Exit Intent"
+msgstr "Exit intent"
+
+msgid "Scroll Trigger (%)"
+msgstr "Scroll-trigger (%)"
+
+msgid "10 to 95"
+msgstr "10 til 95"
+
+msgid "Exit Intent Top Zone (px)"
+msgstr "Exit intent topzone (px)"
+
+msgid "0 to 80"
+msgstr "0 til 80"
+
+msgid "Show \"Do not show again\" checkbox"
+msgstr "Vis afkrydsningsfeltet \"Vis ikke igen\""
+
+msgid "Do not show this again"
+msgstr "Vis ikke dette igen"
